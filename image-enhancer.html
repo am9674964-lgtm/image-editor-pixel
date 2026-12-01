@@ -836,8 +836,7 @@ function clearResult() {
     $("enhancedInfo").textContent =
         "Adjust settings to preview";
 
-    $("downloadBtn").disabled = true;
-
+    $("downloadBtn").disabled = busy || !originalImage;
 }
 
 function updateValues() {
