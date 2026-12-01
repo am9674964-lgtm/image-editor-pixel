@@ -1,0 +1,606 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>About Us | Image Editor Pixel</title>
+
+<meta name="description" content="Learn about Image Editor Pixel, a free online platform for image editing, conversion, compression, resizing and background removal.">
+
+<meta name="robots" content="index, follow">
+
+<style>
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    background: #f8fafc;
+    color: #172033;
+    line-height: 1.8;
+}
+
+header {
+    background: white;
+    padding: 20px 6%;
+    border-bottom: 1px solid #e2e8f0;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 15px;
+}
+
+header a {
+    text-decoration: none;
+    color: #475569;
+}
+
+.logo {
+    font-size: 24px;
+    font-weight: bold;
+    color: #4f46e5;
+}
+
+nav {
+    display: flex;
+    gap: 25px;
+    flex-wrap: wrap;
+}
+
+nav a:hover {
+    color: #4f46e5;
+}
+
+.hero {
+    text-align: center;
+    padding: 65px 20px;
+    background: linear-gradient(
+        135deg, #eef2ff, #f3e8ff
+    );
+}
+
+.hero h1 {
+    font-size: clamp(30px, 5vw, 46px);
+    margin-bottom: 15px;
+}
+
+.hero p {
+    max-width: 650px;
+    margin: auto;
+    color: #64748b;
+    font-size: 17px;
+}
+
+.container {
+    max-width: 1050px;
+    margin: 40px auto;
+    padding: 0 20px;
+}
+
+.section {
+    background: white;
+    border: 1px solid #e2e8f0;
+    border-radius: 18px;
+    padding: 30px;
+    margin-bottom: 25px;
+    box-shadow: 0 5px 25px #00000005;
+}
+
+.section h2 {
+    font-size: 25px;
+    margin-bottom: 15px;
+}
+
+.section p {
+    color: #475569;
+    margin-bottom: 12px;
+}
+
+.tools-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 15px;
+    margin-top: 25px;
+}
+
+.tool-card {
+    text-decoration: none;
+    color: #172033;
+    background: #f8fafc;
+    border: 1px solid #e2e8f0;
+    border-radius: 12px;
+    padding: 20px 12px;
+    text-align: center;
+    transition: 0.2s;
+}
+
+.tool-card:hover {
+    border-color: #818cf8;
+    background: #eef2ff;
+    transform: translateY(-3px);
+}
+
+.tool-icon {
+    font-size: 32px;
+    margin-bottom: 10px;
+}
+
+.tool-card h3 {
+    font-size: 15px;
+}
+
+.features-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 18px;
+    margin-top: 20px;
+}
+
+.feature {
+    padding: 20px;
+    background: #f8fafc;
+    border-radius: 12px;
+}
+
+.feature h3 {
+    color: #4f46e5;
+    font-size: 18px;
+    margin-bottom: 8px;
+}
+
+.feature p {
+    font-size: 14px;
+    margin: 0;
+}
+
+.cta {
+    background: linear-gradient(
+        135deg, #4f46e5, #7c3aed
+    );
+    color: white;
+    text-align: center;
+    padding: 45px 20px;
+    border-radius: 18px;
+    margin-top: 30px;
+}
+
+.cta h2 {
+    font-size: 28px;
+    margin-bottom: 12px;
+}
+
+.cta p {
+    color: #e0e7ff;
+    margin-bottom: 25px;
+}
+
+.btn {
+    display: inline-block;
+    background: white;
+    color: #4f46e5;
+    text-decoration: none;
+    padding: 13px 25px;
+    border-radius: 9px;
+    font-weight: bold;
+}
+
+.btn:hover {
+    background: #eef2ff;
+}
+
+.contact-link {
+    color: #4f46e5;
+    font-weight: bold;
+}
+
+footer {
+    background: #111827;
+    color: #cbd5e1;
+    padding: 35px 20px;
+    text-align: center;
+    line-height: 2;
+}
+
+footer h3 {
+    color: white;
+    margin-bottom: 10px;
+}
+
+footer a {
+    color: #cbd5e1;
+    text-decoration: none;
+    margin: 8px;
+}
+
+footer a:hover {
+    color: white;
+}
+
+footer p {
+    margin-top: 15px;
+    font-size: 14px;
+}
+
+@media(max-width: 800px) {
+
+    .tools-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+@media(max-width: 600px) {
+
+    header {
+        justify-content: center;
+    }
+
+    nav {
+        gap: 18px;
+        justify-content: center;
+    }
+
+    .section {
+        padding: 20px;
+    }
+
+    .features-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .hero {
+        padding: 45px 20px;
+    }
+}
+
+</style>
+</head>
+
+<body>
+
+<header>
+
+    <a href="index.html" class="logo">
+        ◈ Image Editor Pixel
+    </a>
+
+    <nav>
+        <a href="index.html">Home</a>
+        <a href="index.html#tools">All Tools</a>
+        <a href="about.html" aria-current="page">About</a>
+        <a href="contact.html">Contact</a>
+    </nav>
+
+</header>
+
+<section class="hero">
+
+    <h1>About Image Editor Pixel</h1>
+
+    <p>
+        Making everyday image editing simple,
+        accessible and convenient for everyone.
+    </p>
+
+</section>
+
+<main class="container">
+
+    <section class="section">
+
+        <h2>Who We Are</h2>
+
+        <p>
+            Image Editor Pixel is an online platform
+            designed to make everyday image editing
+            and conversion easier.
+        </p>
+
+        <p>
+            Our goal is to provide useful image tools
+            that anyone can access directly through
+            a web browser, without installing
+            complicated software or creating an account.
+        </p>
+
+        <p>
+            Whether you are a student, content creator,
+            photographer, business owner or someone
+            looking to edit a personal photo,
+            Image Editor Pixel offers tools for
+            a variety of everyday image editing needs.
+        </p>
+
+    </section>
+
+    <section class="section">
+
+        <h2>Our Mission</h2>
+
+        <p>
+            We believe that essential image editing
+            tools should be accessible to everyone.
+        </p>
+
+        <p>
+            Our mission is to simplify image editing
+            through easy-to-use online tools,
+            practical features and a user-friendly
+            experience across different devices.
+        </p>
+
+        <p>
+            We aim to improve our tools over time
+            while focusing on usability,
+            performance and user privacy.
+        </p>
+
+    </section>
+
+    <section class="section">
+
+        <h2>Explore Our Image Tools</h2>
+
+        <p>
+            Discover our collection of online
+            image editing and conversion tools.
+        </p>
+
+        <div class="tools-grid">
+
+            <a href="image-to-pdf.html" class="tool-card">
+                <div class="tool-icon">📄</div>
+                <h3>Image to PDF</h3>
+            </a>
+
+            <a href="image-compressor.html" class="tool-card">
+                <div class="tool-icon">📦</div>
+                <h3>Image Compressor</h3>
+            </a>
+
+            <a href="image-resizer.html" class="tool-card">
+                <div class="tool-icon">📐</div>
+                <h3>Image Resizer</h3>
+            </a>
+
+            <a href="image-enhancer.html" class="tool-card">
+                <div class="tool-icon">✨</div>
+                <h3>HD Image Enhancer</h3>
+            </a>
+
+            <a href="jpg-to-png.html" class="tool-card">
+                <div class="tool-icon">🔄</div>
+                <h3>JPG to PNG</h3>
+            </a>
+
+            <a href="png-to-jpg.html" class="tool-card">
+                <div class="tool-icon">🖼️</div>
+                <h3>PNG to JPG</h3>
+            </a>
+
+            <a href="background-remover.html" class="tool-card">
+                <div class="tool-icon">✂️</div>
+                <h3>Background Remover</h3>
+            </a>
+
+            <a href="watermark-remover.html" class="tool-card">
+                <div class="tool-icon">🪄</div>
+                <h3>Watermark Remover</h3>
+            </a>
+
+        </div>
+
+    </section>
+
+    <section class="section">
+
+        <h2>Why Choose Image Editor Pixel?</h2>
+
+        <div class="features-grid">
+
+            <div class="feature">
+
+                <h3>💰 Free to Use</h3>
+
+                <p>
+                    Access our current image editing
+                    tools without subscription fees.
+                </p>
+
+            </div>
+
+            <div class="feature">
+
+                <h3>⚡ Easy to Use</h3>
+
+                <p>
+                    Simple interfaces designed for
+                    convenient everyday image editing.
+                </p>
+
+            </div>
+
+            <div class="feature">
+
+                <h3>🔒 Privacy Focused</h3>
+
+                <p>
+                    Our current tools are designed
+                    to process images locally
+                    inside your browser.
+                </p>
+
+            </div>
+
+            <div class="feature">
+
+                <h3>📱 Mobile Friendly</h3>
+
+                <p>
+                    Access image tools from compatible
+                    smartphones, tablets and computers.
+                </p>
+
+            </div>
+
+            <div class="feature">
+
+                <h3>👤 No Registration</h3>
+
+                <p>
+                    Use our current image tools
+                    without creating an account.
+                </p>
+
+            </div>
+
+            <div class="feature">
+
+                <h3>🌐 Browser Based</h3>
+
+                <p>
+                    Edit images directly through
+                    a compatible web browser.
+                </p>
+
+            </div>
+
+        </div>
+
+    </section>
+
+    <section class="section">
+
+        <h2>Our Commitment to Privacy</h2>
+
+        <p>
+            We understand the importance of protecting
+            your personal images and information.
+        </p>
+
+        <p>
+            Our current image editing tools are
+            designed to process selected images
+            locally on your device rather than
+            uploading them to our own servers.
+        </p>
+
+        <p>
+            Some tools require external JavaScript
+            libraries or AI model files. These resources
+            may involve connections to third-party
+            content delivery services.
+        </p>
+
+        <p>
+            Learn more by reading our
+
+            <a href="privacy-policy.html"
+               class="contact-link">
+                Privacy Policy
+            </a>.
+        </p>
+
+    </section>
+
+    <section class="section">
+
+        <h2>Responsible Image Editing</h2>
+
+        <p>
+            We encourage users to edit images responsibly
+            and respect copyright, ownership and
+            intellectual property rights.
+        </p>
+
+        <p>
+            Our watermark removal and image restoration
+            tools are intended for images that users
+            own or have permission to modify.
+        </p>
+
+    </section>
+
+    <section class="section">
+
+        <h2>Our Future Plans</h2>
+
+        <p>
+            We aim to continue improving Image Editor Pixel
+            by exploring new image editing features,
+            better performance and additional tools
+            based on user feedback.
+        </p>
+
+        <p>
+            We welcome suggestions that can help
+            make our platform more useful and accessible.
+        </p>
+
+    </section>
+
+    <section class="section">
+
+        <h2>Contact Us</h2>
+
+        <p>
+            Have a question, suggestion or feedback?
+            We would like to hear from you.
+        </p>
+
+        <p>
+            Visit our
+
+            <a href="contact.html" class="contact-link">
+                Contact Us page
+            </a>
+
+            to get in touch.
+        </p>
+
+    </section>
+
+    <section class="cta">
+
+        <h2>Start Editing Your Images</h2>
+
+        <p>
+            Explore our free online image tools.
+            No registration required.
+        </p>
+
+        <a href="index.html" class="btn">
+            Explore All Tools →
+        </a>
+
+    </section>
+
+</main>
+
+<footer>
+
+    <h3>Image Editor Pixel</h3>
+
+    <div>
+        <a href="index.html">Home</a>
+        <a href="about.html">About Us</a>
+        <a href="contact.html">Contact Us</a>
+        <a href="privacy-policy.html">Privacy Policy</a>
+        <a href="terms.html">Terms</a>
+        <a href="disclaimer.html">Disclaimer</a>
+    </div>
+
+    <p>
+        © 2026 Image Editor Pixel. All Rights Reserved.
+    </p>
+
+</footer>
+
+</body>
+</html>
