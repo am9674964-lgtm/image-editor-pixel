@@ -1,0 +1,1172 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Free AI Background Remover Online | Image Editor Pixel</title>
+
+<meta name="description" content="Remove image backgrounds automatically with AI. Create transparent PNG images and change photo backgrounds online.">
+
+<meta name="robots" content="index, follow">
+
+<style>
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    background: #f8fafc;
+    color: #172033;
+}
+
+header {
+    background: white;
+    padding: 20px 6%;
+    border-bottom: 1px solid #e2e8f0;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 15px;
+}
+
+header a {
+    color: #475569;
+    text-decoration: none;
+}
+
+.logo {
+    font-size: 24px;
+    font-weight: bold;
+    color: #4f46e5;
+}
+
+.hero {
+    text-align: center;
+    padding: 50px 20px;
+    background: linear-gradient(135deg, #eef2ff, #ecfdf5);
+}
+
+.hero h1 {
+    font-size: clamp(28px, 5vw, 42px);
+    margin-bottom: 15px;
+}
+
+.hero p {
+    color: #64748b;
+    line-height: 1.7;
+}
+
+.container {
+    max-width: 1050px;
+    margin: 30px auto;
+    padding: 0 20px;
+}
+
+.editor {
+    background: white;
+    padding: 25px;
+    border: 1px solid #e2e8f0;
+    border-radius: 20px;
+    box-shadow: 0 5px 25px #00000008;
+}
+
+.upload-area {
+    border: 2px dashed #818cf8;
+    background: #f5f3ff;
+    text-align: center;
+    padding: 45px 15px;
+    border-radius: 16px;
+}
+
+.upload-area.active {
+    background: #ddd6fe;
+}
+
+.upload-icon {
+    font-size: 50px;
+    margin-bottom: 15px;
+}
+
+.upload-area p {
+    color: #64748b;
+    margin: 15px 0;
+    line-height: 1.7;
+}
+
+button {
+    background: #4f46e5;
+    color: white;
+    border: none;
+    padding: 14px 22px;
+    border-radius: 9px;
+    font-size: 15px;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+button:hover:not(:disabled) {
+    background: #4338ca;
+}
+
+button:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+}
+
+#fileInput {
+    display: none;
+}
+
+.preview-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 20px;
+    margin-top: 25px;
+}
+
+.preview-card {
+    border: 1px solid #e2e8f0;
+    border-radius: 14px;
+    padding: 15px;
+    text-align: center;
+    min-width: 0;
+}
+
+.preview-card h3 {
+    margin-bottom: 15px;
+}
+
+.preview-box {
+    height: 320px;
+    border-radius: 10px;
+    overflow: hidden;
+    display: grid;
+    place-items: center;
+    background: #f1f5f9;
+}
+
+.checker {
+    background-color: white;
+    background-image:
+        linear-gradient(45deg, #ddd 25%, transparent 25%),
+        linear-gradient(-45deg, #ddd 25%, transparent 25%),
+        linear-gradient(45deg, transparent 75%, #ddd 75%),
+        linear-gradient(-45deg, transparent 75%, #ddd 75%);
+    background-size: 20px 20px;
+    background-position:
+        0 0, 0 10px, 10px -10px, -10px 0;
+}
+
+.preview-box img {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    min-height: 0;
+}
+
+.preview-card p {
+    margin-top: 12px;
+    font-size: 14px;
+    color: #64748b;
+    line-height: 1.7;
+}
+
+.settings {
+    margin-top: 25px;
+    padding: 20px;
+    background: #f8fafc;
+    border-radius: 12px;
+}
+
+.settings h3 {
+    margin-bottom: 15px;
+}
+
+.colors {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 12px;
+}
+
+.color-btn {
+    width: 46px;
+    height: 46px;
+    border: 2px solid #cbd5e1;
+    border-radius: 10px;
+    padding: 0;
+}
+
+.color-btn.selected {
+    outline: 3px solid #4f46e5;
+    outline-offset: 3px;
+}
+
+.color-btn:hover:not(:disabled) {
+    opacity: 0.8;
+}
+
+input[type="color"] {
+    width: 55px;
+    height: 46px;
+    border: 1px solid #cbd5e1;
+    border-radius: 8px;
+    background: white;
+    cursor: pointer;
+}
+
+#colorLabel {
+    margin-top: 15px;
+    color: #64748b;
+    font-size: 14px;
+}
+
+.actions {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 15px;
+    margin-top: 25px;
+}
+
+#downloadBtn {
+    background: #16a34a;
+}
+
+#downloadBtn:hover:not(:disabled) {
+    background: #15803d;
+}
+
+.progress-track {
+    margin-top: 20px;
+    height: 9px;
+    width: 100%;
+    overflow: hidden;
+    border-radius: 20px;
+    background: #e2e8f0;
+}
+
+#progressBar {
+    height: 100%;
+    width: 35%;
+    background: #4f46e5;
+    animation: loading 1.5s infinite ease-in-out;
+}
+
+@keyframes loading {
+    from {
+        transform: translateX(-100%);
+    }
+    to {
+        transform: translateX(300%);
+    }
+}
+
+#status {
+    text-align: center;
+    margin-top: 15px;
+    color: #475569;
+    line-height: 1.7;
+    overflow-wrap: anywhere;
+}
+
+.hidden {
+    display: none;
+}
+
+.notice {
+    margin-top: 20px;
+    padding: 15px;
+    background: #f8fafc;
+    border-radius: 10px;
+    color: #64748b;
+    font-size: 14px;
+    line-height: 1.7;
+}
+
+.content {
+    max-width: 850px;
+    margin: 50px auto;
+    padding: 0 20px;
+    line-height: 1.8;
+}
+
+.content h2 {
+    margin: 25px 0 15px;
+}
+
+.content ol {
+    padding-left: 25px;
+}
+
+details {
+    background: white;
+    border: 1px solid #e2e8f0;
+    border-radius: 10px;
+    padding: 18px;
+    margin-bottom: 12px;
+}
+
+summary {
+    cursor: pointer;
+    font-weight: bold;
+}
+
+details p {
+    margin-top: 10px;
+    color: #64748b;
+}
+
+footer {
+    background: #111827;
+    color: #cbd5e1;
+    padding: 35px 20px;
+    text-align: center;
+    line-height: 2;
+}
+
+footer a {
+    color: #cbd5e1;
+    text-decoration: none;
+    margin: 8px;
+}
+
+@media(max-width: 600px) {
+
+    header {
+        justify-content: center;
+    }
+
+    .preview-grid, .actions {
+        grid-template-columns: 1fr;
+    }
+
+    .editor {
+        padding: 15px;
+    }
+
+    .preview-box {
+        height: 250px;
+    }
+}
+
+@media(prefers-reduced-motion: reduce) {
+    #progressBar {
+        animation: none;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+
+    <a href="index.html" class="logo">
+        ◈ Image Editor Pixel
+    </a>
+
+    <a href="index.html">← All Tools</a>
+
+</header>
+
+<section class="hero">
+
+    <h1>AI Background Remover</h1>
+
+    <p>
+        Remove image backgrounds automatically
+        and create transparent PNG photos.
+    </p>
+
+</section>
+
+<main class="container">
+
+<div class="editor">
+
+    <div class="upload-area" id="dropArea">
+
+        <div class="upload-icon">✂️</div>
+
+        <h2>Upload Your Image</h2>
+
+        <p>
+            Drag & drop JPG, PNG or WebP images<br>
+            Maximum file size: 20 MB
+        </p>
+
+        <button id="chooseBtn">
+            Select Image
+        </button>
+
+        <input type="file" id="fileInput"
+               accept="image/jpeg,image/png,image/webp">
+
+    </div>
+
+    <div id="editorPanel" class="hidden">
+
+        <div class="preview-grid">
+
+            <div class="preview-card">
+
+                <h3>Original Image</h3>
+
+                <div class="preview-box checker">
+
+                    <img id="originalPreview"
+                         alt="Original image">
+
+                </div>
+
+                <p id="originalInfo"></p>
+
+            </div>
+
+            <div class="preview-card">
+
+                <h3>Background Removed</h3>
+
+                <div class="preview-box checker"
+                     id="resultBox">
+
+                    <span id="placeholder">
+                        Result will appear here
+                    </span>
+
+                    <img id="resultPreview"
+                         class="hidden"
+                         alt="Image with background removed">
+
+                </div>
+
+                <p id="resultInfo">
+                    Waiting for processing
+                </p>
+
+            </div>
+
+        </div>
+
+        <div class="settings hidden" id="backgroundSettings">
+
+            <h3>Change Background Color</h3>
+
+            <div class="colors">
+
+                <button class="color-btn checker selected"
+                        data-color="transparent"
+                        aria-label="Transparent background"
+                        title="Transparent">
+                </button>
+
+                <button class="color-btn"
+                        data-color="#ffffff"
+                        style="background:#ffffff"
+                        aria-label="White background">
+                </button>
+
+                <button class="color-btn"
+                        data-color="#000000"
+                        style="background:#000000"
+                        aria-label="Black background">
+                </button>
+
+                <button class="color-btn"
+                        data-color="#ef4444"
+                        style="background:#ef4444"
+                        aria-label="Red background">
+                </button>
+
+                <button class="color-btn"
+                        data-color="#3b82f6"
+                        style="background:#3b82f6"
+                        aria-label="Blue background">
+                </button>
+
+                <button class="color-btn"
+                        data-color="#22c55e"
+                        style="background:#22c55e"
+                        aria-label="Green background">
+                </button>
+
+                <button class="color-btn"
+                        data-color="#fef3c7"
+                        style="background:#fef3c7"
+                        aria-label="Cream background">
+                </button>
+
+                <input type="color"
+                       id="customColor"
+                       value="#ffffff"
+                       aria-label="Custom background color">
+
+            </div>
+
+            <p id="colorLabel">
+                Background: Transparent
+            </p>
+
+        </div>
+
+        <div class="progress-track hidden" id="progressTrack">
+
+            <div id="progressBar"></div>
+
+        </div>
+
+        <div class="actions">
+
+            <button id="removeBtn">
+                Remove Background
+            </button>
+
+            <button id="downloadBtn" disabled>
+                Download PNG
+            </button>
+
+        </div>
+
+        <div class="notice">
+
+            The first use requires downloading AI model
+            files. Processing time depends on your
+            internet connection and device performance.
+
+            Your image is processed locally by the
+            background removal library.
+
+        </div>
+
+    </div>
+
+    <p id="status" role="status" aria-live="polite"></p>
+
+</div>
+
+</main>
+
+<section class="content">
+
+    <h2>How to Remove Image Background Online?</h2>
+
+    <ol>
+        <li>Upload a JPG, PNG or WebP image.</li>
+        <li>Click Remove Background.</li>
+        <li>Wait for the AI model to process your image.</li>
+        <li>Choose a transparent or colored background.</li>
+        <li>Download your PNG image.</li>
+    </ol>
+
+    <h2>Free AI Background Remover</h2>
+
+    <p>
+        Image Editor Pixel helps you remove unwanted
+        backgrounds from portraits, product photos,
+        profile pictures and other images using
+        browser-based artificial intelligence.
+    </p>
+
+    <h2>Remove Background for Product Photography</h2>
+
+    <p>
+        Create clean product images with transparent
+        or solid white backgrounds for online stores,
+        social media and digital designs.
+    </p>
+
+    <h2>Frequently Asked Questions</h2>
+
+    <details>
+        <summary>Is this background remover free?</summary>
+        <p>
+            No payment or registration is required
+            to use this tool.
+        </p>
+    </details>
+
+    <details>
+        <summary>Can I download a transparent PNG?</summary>
+        <p>
+            Yes. Select the transparent background
+            option and download your PNG image.
+        </p>
+    </details>
+
+    <details>
+        <summary>Why is the first background removal slow?</summary>
+        <p>
+            The browser needs to download AI model files
+            before processing your first image.
+            Later operations may be faster if files are cached.
+        </p>
+    </details>
+
+    <details>
+        <summary>Can I change my photo background color?</summary>
+        <p>
+            Yes. After removing the original background,
+            choose a preset or custom background color.
+        </p>
+    </details>
+
+    <details>
+        <summary>Does AI remove every background perfectly?</summary>
+        <p>
+            No. Complex backgrounds, hair, shadows
+            and transparent objects may produce
+            imperfect results.
+        </p>
+    </details>
+
+    <details>
+        <summary>Are my images uploaded to a server?</summary>
+        <p>
+            The background removal model processes
+            images locally. An internet connection
+            is needed to load the external AI library
+            and model files.
+        </p>
+    </details>
+
+    <h2>Related Image Tools</h2>
+
+    <p>
+        <a href="image-enhancer.html">HD Image Enhancer</a> |
+        <a href="image-compressor.html">Image Compressor</a> |
+        <a href="image-resizer.html">Image Resizer</a> |
+        <a href="png-to-jpg.html">PNG to JPG</a>
+    </p>
+
+    <h2>Open Source AI Technology</h2>
+
+    <p>
+        Background removal powered by
+
+        <a href="https://github.com/imgly/background-removal-js"
+           target="_blank" rel="noopener noreferrer">
+            IMG.LY Background Removal
+        </a>,
+
+        available under the
+
+        <a href="https://www.gnu.org/licenses/agpl-3.0.html">
+            GNU AGPL license
+        </a>.
+    </p>
+
+</section>
+
+<footer>
+
+    <h3>Image Editor Pixel</h3>
+
+    <a href="index.html">Home</a>
+    <a href="about.html">About Us</a>
+    <a href="contact.html">Contact Us</a>
+    <a href="privacy-policy.html">Privacy Policy</a>
+    <a href="terms.html">Terms</a>
+
+    <p>© 2026 Image Editor Pixel</p>
+
+</footer>
+
+<script type="module">
+
+const $ = id => document.getElementById(id);
+
+let originalFile = null;
+let originalURL = null;
+let foregroundBlob = null;
+let foregroundURL = null;
+let foregroundImage = null;
+let backgroundColor = "transparent";
+let removeBackground = null;
+let busy = false;
+
+const MAX_FILE_SIZE = 20 * 1024 * 1024;
+const MAX_DIMENSION = 2048;
+
+$("chooseBtn").onclick = () => {
+    $("fileInput").click();
+};
+
+$("fileInput").onchange = async event => {
+
+    await loadImage(event.target.files[0]);
+
+    event.target.value = "";
+};
+
+$("dropArea").ondragover = event => {
+
+    event.preventDefault();
+
+    $("dropArea").classList.add("active");
+};
+
+$("dropArea").ondragleave = () => {
+
+    $("dropArea").classList.remove("active");
+};
+
+$("dropArea").ondrop = async event => {
+
+    event.preventDefault();
+
+    $("dropArea").classList.remove("active");
+
+    await loadImage(event.dataTransfer.files[0]);
+};
+
+function formatBytes(bytes) {
+
+    if (bytes < 1024) {
+        return bytes + " B";
+    }
+
+    if (bytes < 1048576) {
+        return (bytes / 1024).toFixed(2) + " KB";
+    }
+
+    return (bytes / 1048576).toFixed(2) + " MB";
+}
+
+function decodeImage(url) {
+
+    return new Promise((resolve, reject) => {
+
+        const img = new Image();
+
+        img.onload = () => resolve(img);
+
+        img.onerror = reject;
+
+        img.src = url;
+    });
+}
+
+function canvasToPNG(canvas) {
+
+    return new Promise((resolve, reject) => {
+
+        canvas.toBlob(blob => {
+
+            if (!blob) {
+
+                reject(new Error("Image export failed"));
+
+            } else {
+
+                resolve(blob);
+            }
+
+        }, "image/png");
+    });
+}
+
+function setBusy(value) {
+
+    busy = value;
+
+    $("chooseBtn").disabled = value;
+    $("fileInput").disabled = value;
+    $("removeBtn").disabled = value || !originalFile;
+    $("downloadBtn").disabled = value || !foregroundBlob;
+    $("customColor").disabled = value;
+
+    document.querySelectorAll("[data-color]").forEach(button => {
+
+        button.disabled = value;
+    });
+
+    $("progressTrack").classList.toggle("hidden", !value);
+}
+
+function clearResult() {
+
+    if (foregroundURL) {
+
+        URL.revokeObjectURL(foregroundURL);
+    }
+
+    foregroundBlob = null;
+    foregroundURL = null;
+    foregroundImage = null;
+
+    $("resultPreview").removeAttribute("src");
+
+    $("resultPreview").classList.add("hidden");
+
+    $("placeholder").classList.remove("hidden");
+
+    $("backgroundSettings").classList.add("hidden");
+
+    $("downloadBtn").disabled = true;
+
+    $("resultInfo").textContent = "Waiting for processing";
+
+    selectBackground("transparent");
+}
+
+async function loadImage(file) {
+
+    if (!file || busy) return;
+
+    if (!["image/jpeg", "image/png", "image/webp"].includes(file.type)) {
+
+        $("status").textContent =
+            "Please select a valid JPG, PNG or WebP image.";
+
+        return;
+    }
+
+    if (file.size > MAX_FILE_SIZE) {
+
+        $("status").textContent =
+            "Maximum file size is 20 MB.";
+
+        return;
+    }
+
+    setBusy(true);
+
+    const url = URL.createObjectURL(file);
+
+    try {
+
+        const img = await decodeImage(url);
+
+        if (originalURL) {
+
+            URL.revokeObjectURL(originalURL);
+        }
+
+        clearResult();
+
+        originalFile = file;
+
+        originalURL = url;
+
+        $("originalPreview").src = url;
+
+        $("originalInfo").textContent =
+            img.naturalWidth + " × " +
+            img.naturalHeight + " px • " +
+            formatBytes(file.size);
+
+        $("editorPanel").classList.remove("hidden");
+
+        $("status").textContent =
+            "Image ready. Click Remove Background.";
+
+    } catch (error) {
+
+        URL.revokeObjectURL(url);
+
+        $("status").textContent =
+            "Unable to open this image.";
+
+    } finally {
+
+        setBusy(false);
+    }
+}
+
+async function prepareImage() {
+
+    const img = await decodeImage(originalURL);
+
+    const scale = Math.min(
+
+        1,
+
+        MAX_DIMENSION / Math.max(
+            img.naturalWidth,
+            img.naturalHeight
+        )
+    );
+
+    const canvas = document.createElement("canvas");
+
+    canvas.width = Math.max(
+        1, Math.round(img.naturalWidth * scale)
+    );
+
+    canvas.height = Math.max(
+        1, Math.round(img.naturalHeight * scale)
+    );
+
+    try {
+
+        const ctx = canvas.getContext("2d");
+
+        ctx.imageSmoothingEnabled = true;
+
+        ctx.imageSmoothingQuality = "high";
+
+        ctx.drawImage(
+            img, 0, 0, canvas.width, canvas.height
+        );
+
+        return await canvasToPNG(canvas);
+
+    } finally {
+
+        canvas.width = 0;
+
+        canvas.height = 0;
+    }
+}
+
+$("removeBtn").onclick = async () => {
+
+    if (busy || !originalFile) return;
+
+    clearResult();
+
+    setBusy(true);
+
+    $("status").textContent =
+        "Loading AI model. First use may take a few minutes...";
+
+    try {
+
+        if (!removeBackground) {
+
+            const ai = await import(
+                "https://esm.sh/@imgly/background-removal@1.7.0?deps=onnxruntime-web@1.21.0-dev.20250206-d981b153d3"
+            );
+
+            removeBackground =
+                ai.removeBackground || ai.default;
+
+            if (typeof removeBackground !== "function") {
+
+                removeBackground = null;
+
+                throw new Error("AI library could not be loaded");
+            }
+        }
+
+        const inputBlob = await prepareImage();
+
+        $("status").textContent =
+            "AI is removing the background. Please wait...";
+
+        const result = await removeBackground(inputBlob, {
+
+            model: "isnet_quint8",
+
+            device: "cpu",
+
+            publicPath:
+                "https://staticimgly.com/@imgly/background-removal-data/1.7.0/dist/",
+
+            output: {
+                format: "image/png",
+                quality: 1,
+                type: "foreground"
+            },
+
+            progress: (key, current, total) => {
+
+                if (total > 0) {
+
+                    const percent = Math.round(
+                        current / total * 100
+                    );
+
+                    $("status").textContent =
+                        "Loading or processing AI resources: " +
+                        percent + "% of current resource";
+                }
+            }
+        });
+
+        if (!result || result.type !== "image/png") {
+
+            throw new Error("Invalid AI result");
+        }
+
+        foregroundBlob = result;
+
+        foregroundURL = URL.createObjectURL(result);
+
+        foregroundImage = await decodeImage(foregroundURL);
+
+        $("resultPreview").src = foregroundURL;
+
+        $("resultPreview").classList.remove("hidden");
+
+        $("placeholder").classList.add("hidden");
+
+        $("backgroundSettings").classList.remove("hidden");
+
+        $("resultInfo").textContent =
+            foregroundImage.naturalWidth + " × " +
+            foregroundImage.naturalHeight + " px • " +
+            formatBytes(result.size);
+
+        selectBackground("transparent");
+
+        $("status").textContent =
+            "Background removed. Your image is ready.";
+
+    } catch (error) {
+
+        clearResult();
+
+        $("status").textContent =
+            "Background removal failed. Check your internet connection, try Chrome or Edge, or use a smaller image.";
+
+        console.error("AI error:", error);
+
+    } finally {
+
+        setBusy(false);
+    }
+};
+
+function selectBackground(color) {
+
+    backgroundColor = color;
+
+    const resultBox = $("resultBox");
+
+    resultBox.classList.toggle(
+        "checker", color === "transparent"
+    );
+
+    resultBox.style.backgroundColor =
+        color === "transparent" ? "" : color;
+
+    $("colorLabel").textContent =
+        "Background: " +
+        (color === "transparent"
+            ? "Transparent"
+            : color.toUpperCase());
+
+    document.querySelectorAll("[data-color]").forEach(button => {
+
+        const selected = button.dataset.color === color;
+
+        button.classList.toggle("selected", selected);
+
+        button.setAttribute("aria-pressed", selected);
+    });
+}
+
+document.querySelectorAll("[data-color]").forEach(button => {
+
+    button.onclick = () => {
+
+        if (!busy && foregroundBlob) {
+
+            selectBackground(button.dataset.color);
+        }
+    };
+});
+
+$("customColor").oninput = () => {
+
+    if (!busy && foregroundBlob) {
+
+        selectBackground($("customColor").value);
+    }
+};
+
+function downloadBlob(blob, filename) {
+
+    const url = URL.createObjectURL(blob);
+
+    const link = document.createElement("a");
+
+    link.href = url;
+
+    link.download = filename;
+
+    document.body.appendChild(link);
+
+    link.click();
+
+    link.remove();
+
+    setTimeout(() => {
+
+        URL.revokeObjectURL(url);
+
+    }, 30000);
+}
+
+$("downloadBtn").onclick = async () => {
+
+    if (busy || !foregroundBlob) return;
+
+    if (backgroundColor === "transparent") {
+
+        downloadBlob(
+            foregroundBlob,
+            "Image-Editor-Pixel-No-Background.png"
+        );
+
+        return;
+    }
+
+    setBusy(true);
+
+    const canvas = document.createElement("canvas");
+
+    try {
+
+        canvas.width = foregroundImage.naturalWidth;
+
+        canvas.height = foregroundImage.naturalHeight;
+
+        const ctx = canvas.getContext("2d");
+
+        ctx.fillStyle = backgroundColor;
+
+        ctx.fillRect(
+            0, 0, canvas.width, canvas.height
+        );
+
+        ctx.drawImage(foregroundImage, 0, 0);
+
+        const blob = await canvasToPNG(canvas);
+
+        downloadBlob(
+            blob,
+            "Image-Editor-Pixel-New-Background.png"
+        );
+
+        $("status").textContent =
+            "Your PNG download is ready.";
+
+    } catch (error) {
+
+        $("status").textContent =
+            "Download failed. Please try again.";
+
+        console.error(error);
+
+    } finally {
+
+        canvas.width = 0;
+
+        canvas.height = 0;
+
+        setBusy(false);
+    }
+};
+
+</script>
+
+</body>
+</html>
