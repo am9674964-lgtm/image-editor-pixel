@@ -8,22 +8,26 @@
 <meta name="viewport"
       content="width=device-width, initial-scale=1.0">
 
-<title>About Us | Image Editor Pixel</title>
+<title>Terms of Use | Image Editor Pixel</title>
 
 <meta name="description"
-      content="Learn about Image Editor Pixel, a free online platform offering easy-to-use image editing, compression, resizing, conversion and background removal tools.">
+      content="Read the terms and conditions for using Image Editor Pixel's free online image editing, compression, resizing, conversion and background removal tools.">
 
 <meta name="robots" content="index, follow">
 
 <link rel="canonical"
-      href="https://image-editor-pixel.pages.dev/about">
+      href="https://image-editor-pixel.pages.dev/terms">
 
 <style>
 
 * {
+    box-sizing: border-box;
     margin: 0;
     padding: 0;
-    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
 }
 
 body {
@@ -67,15 +71,15 @@ nav a:hover {
 
 .hero {
     text-align: center;
-    padding: 70px 20px;
+    padding: 60px 20px;
     background: linear-gradient(
         135deg, #eef2ff, #f3e8ff
     );
 }
 
 .hero-icon {
-    font-size: 55px;
-    margin-bottom: 15px;
+    font-size: 48px;
+    margin-bottom: 10px;
 }
 
 .hero h1 {
@@ -84,174 +88,138 @@ nav a:hover {
 }
 
 .hero p {
-    max-width: 750px;
+    max-width: 700px;
     margin: auto;
     color: #64748b;
-    font-size: 18px;
+    font-size: 17px;
 }
 
 .container {
-    max-width: 1100px;
+    max-width: 950px;
     margin: 40px auto;
     padding: 0 20px;
 }
 
-.section {
+.terms {
     background: white;
     border: 1px solid #e2e8f0;
     border-radius: 18px;
     padding: 35px;
-    margin-bottom: 25px;
     box-shadow: 0 5px 25px #00000005;
 }
 
-.section h2 {
-    font-size: 26px;
-    margin-bottom: 15px;
-}
-
-.section p {
+.updated {
     color: #64748b;
+    font-size: 14px;
+    margin-bottom: 20px;
+}
+
+.intro {
+    background: #eef2ff;
+    border-left: 4px solid #4f46e5;
+    border-radius: 8px;
+    padding: 20px;
+    margin-bottom: 25px;
+}
+
+.toc {
+    background: #f8fafc;
+    border: 1px solid #e2e8f0;
+    border-radius: 12px;
+    padding: 25px;
+    margin: 25px 0;
+}
+
+.toc h2 {
+    margin-bottom: 12px;
+}
+
+.toc ol {
+    padding-left: 25px;
+}
+
+.toc a {
+    text-decoration: none;
+    color: #4f46e5;
+}
+
+.toc a:hover {
+    text-decoration: underline;
+}
+
+.terms-section {
+    margin-top: 30px;
+    padding-bottom: 25px;
+    border-bottom: 1px solid #e2e8f0;
+    scroll-margin-top: 20px;
+}
+
+.terms-section:last-of-type {
+    border-bottom: none;
+}
+
+.terms-section h2 {
+    font-size: 23px;
     margin-bottom: 15px;
 }
 
-.section p:last-child {
-    margin-bottom: 0;
+.terms-section h3 {
+    font-size: 18px;
+    margin: 20px 0 10px;
 }
 
-.section a {
+.terms-section p {
+    color: #475569;
+    margin-bottom: 12px;
+}
+
+.terms-section ul {
+    padding-left: 25px;
+    margin: 15px 0;
+    color: #475569;
+}
+
+.terms-section li {
+    margin-bottom: 8px;
+}
+
+.terms-section a {
     color: #4f46e5;
     overflow-wrap: anywhere;
 }
 
-.tools-grid {
-    display: grid;
-    grid-template-columns: repeat(4, 1fr);
-    gap: 18px;
-    margin-top: 25px;
+.notice {
+    background: #fff7ed;
+    border-left: 4px solid #f59e0b;
+    border-radius: 8px;
+    padding: 18px;
+    margin: 20px 0;
 }
 
-.tool-card {
-    background: #f8fafc;
-    border: 1px solid #e2e8f0;
-    border-radius: 14px;
-    padding: 22px 16px;
-    text-align: center;
-    text-decoration: none;
-    transition: 0.2s;
-}
-
-.tool-card:hover {
-    transform: translateY(-4px);
-    border-color: #4f46e5;
-    box-shadow: 0 8px 20px #4f46e512;
-}
-
-.tool-icon {
-    font-size: 35px;
-    margin-bottom: 10px;
-}
-
-.tool-card h3 {
-    color: #172033;
-    font-size: 17px;
-    margin-bottom: 8px;
-}
-
-.tool-card p {
-    font-size: 14px;
-    color: #64748b;
-    line-height: 1.6;
-}
-
-.features-grid {
-    display: grid;
-    grid-template-columns: repeat(3, 1fr);
-    gap: 18px;
-    margin-top: 25px;
-}
-
-.feature {
-    background: #f8fafc;
-    border-radius: 12px;
-    padding: 22px;
-}
-
-.feature-icon {
-    font-size: 30px;
-    margin-bottom: 10px;
-}
-
-.feature h3 {
-    font-size: 18px;
-    margin-bottom: 8px;
-}
-
-.feature p {
-    font-size: 14px;
+.notice p {
+    margin-bottom: 0;
 }
 
 .contact-box {
     background: #eef2ff;
-    border: 1px solid #e0e7ff;
-    padding: 25px;
     border-radius: 12px;
+    padding: 22px;
     margin-top: 20px;
 }
 
-.contact-box a {
+.back-top {
+    display: inline-block;
+    margin-top: 25px;
+    padding: 12px 20px;
+    border-radius: 8px;
+    background: #eef2ff;
     color: #4f46e5;
     text-decoration: none;
     font-weight: bold;
 }
 
-.contact-box a:hover {
-    text-decoration: underline;
-}
-
-.cta {
-    text-align: center;
-    background: linear-gradient(
-        135deg, #4f46e5, #7c3aed
-    );
-    color: white;
-    padding: 45px 25px;
-    border-radius: 18px;
-    margin-top: 30px;
-}
-
-.cta h2 {
-    font-size: 30px;
-    margin-bottom: 12px;
-}
-
-.cta p {
-    color: #e0e7ff;
-    margin-bottom: 25px;
-}
-
-.button {
-    display: inline-block;
-    padding: 14px 25px;
-    background: #4f46e5;
-    color: white !important;
-    border-radius: 9px;
-    text-decoration: none;
-    font-weight: bold;
-    transition: 0.2s;
-}
-
-.button:hover {
-    background: #4338ca;
-}
-
-.cta .button {
-    background: white;
-    color: #4f46e5 !important;
-}
-
-.cta .button:hover {
-    background: #eef2ff;
+.back-top:hover {
+    background: #e0e7ff;
 }
 
 footer {
@@ -283,18 +251,6 @@ footer p {
     font-size: 14px;
 }
 
-@media(max-width: 900px) {
-
-    .tools-grid {
-        grid-template-columns: repeat(2, 1fr);
-    }
-
-    .features-grid {
-        grid-template-columns: repeat(2, 1fr);
-    }
-
-}
-
 @media(max-width: 600px) {
 
     header {
@@ -310,33 +266,16 @@ footer p {
         padding: 45px 20px;
     }
 
-    .hero p {
-        font-size: 16px;
+    .terms {
+        padding: 20px;
     }
 
-    .section {
-        padding: 22px;
+    .terms-section h2 {
+        font-size: 20px;
     }
 
-    .section h2 {
-        font-size: 23px;
-    }
-
-    .tools-grid {
-        grid-template-columns: repeat(2, 1fr);
-        gap: 10px;
-    }
-
-    .tool-card {
-        padding: 18px 10px;
-    }
-
-    .features-grid {
-        grid-template-columns: 1fr;
-    }
-
-    .cta h2 {
-        font-size: 25px;
+    .toc {
+        padding: 18px;
     }
 
 }
@@ -345,7 +284,7 @@ footer p {
 
 </head>
 
-<body>
+<body id="top">
 
 <header>
 
@@ -369,342 +308,538 @@ footer p {
 
 <section class="hero">
 
-    <div class="hero-icon">🎨</div>
+    <div class="hero-icon">📜</div>
 
-    <h1>About Image Editor Pixel</h1>
+    <h1>Terms of Use</h1>
 
     <p>
-        Powerful image editing made simple.
-        Free, accessible and easy-to-use online
-        image tools for everyone.
+        Please read these terms and conditions
+        carefully before using Image Editor Pixel
+        and its online image editing tools.
     </p>
 
 </section>
 
 <main class="container">
 
-    <!-- WHO WE ARE -->
+<article class="terms">
 
-    <section class="section">
+    <p class="updated">
 
-        <h2>Who We Are</h2>
+        Last Updated: December 1, 2026
+
+    </p>
+
+    <div class="intro">
+
+        <strong>Welcome to Image Editor Pixel</strong>
 
         <p>
-            Image Editor Pixel is an online platform
-            designed to make everyday image editing
-            simple, convenient and accessible.
+            These Terms of Use explain the rules,
+            responsibilities and conditions that
+            apply when you access our website
+            or use our online image editing tools.
+        </p>
+
+    </div>
+
+    <div class="toc">
+
+        <h2>Table of Contents</h2>
+
+        <ol>
+
+            <li>
+                <a href="#acceptance">
+                    Acceptance of Terms
+                </a>
+            </li>
+
+            <li>
+                <a href="#services">
+                    Description of Services
+                </a>
+            </li>
+
+            <li>
+                <a href="#eligibility">
+                    Eligibility
+                </a>
+            </li>
+
+            <li>
+                <a href="#usage">
+                    Acceptable Use
+                </a>
+            </li>
+
+            <li>
+                <a href="#prohibited">
+                    Prohibited Activities
+                </a>
+            </li>
+
+            <li>
+                <a href="#ownership">
+                    Image Ownership and Copyright
+                </a>
+            </li>
+
+            <li>
+                <a href="#watermark">
+                    Watermark Removal Policy
+                </a>
+            </li>
+
+            <li>
+                <a href="#processing">
+                    Image Processing and Results
+                </a>
+            </li>
+
+            <li>
+                <a href="#privacy">
+                    Privacy and Data Protection
+                </a>
+            </li>
+
+            <li>
+                <a href="#thirdparty">
+                    Third-Party Services
+                </a>
+            </li>
+
+            <li>
+                <a href="#intellectual">
+                    Intellectual Property
+                </a>
+            </li>
+
+            <li>
+                <a href="#advertising">
+                    Advertising and Monetization
+                </a>
+            </li>
+
+            <li>
+                <a href="#availability">
+                    Service Availability
+                </a>
+            </li>
+
+            <li>
+                <a href="#warranty">
+                    Disclaimer of Warranties
+                </a>
+            </li>
+
+            <li>
+                <a href="#liability">
+                    Limitation of Liability
+                </a>
+            </li>
+
+            <li>
+                <a href="#termination">
+                    Restrictions and Termination
+                </a>
+            </li>
+
+            <li>
+                <a href="#changes">
+                    Changes to These Terms
+                </a>
+            </li>
+
+            <li>
+                <a href="#contact">
+                    Contact Information
+                </a>
+            </li>
+
+        </ol>
+
+    </div>
+
+    <!-- SECTION 1 -->
+
+    <section class="terms-section" id="acceptance">
+
+        <h2>1. Acceptance of Terms</h2>
+
+        <p>
+            By accessing or using Image Editor Pixel,
+            you agree to comply with these Terms of Use
+            and applicable laws and regulations.
         </p>
 
         <p>
-            We provide a collection of browser-based
-            image tools that help users convert,
-            compress, resize, enhance and edit images
-            without installing complicated software.
+            If you do not agree with these terms,
+            please discontinue using our website
+            and its services.
         </p>
 
         <p>
-            Whether you are a student, content creator,
-            photographer, designer, business owner or
-            someone looking for a quick image editing
-            solution, Image Editor Pixel is designed
-            to help you complete your everyday tasks.
+            These terms apply to visitors and users
+            of Image Editor Pixel.
         </p>
 
     </section>
 
-    <!-- OUR MISSION -->
+    <!-- SECTION 2 -->
 
-    <section class="section">
+    <section class="terms-section" id="services">
 
-        <h2>Our Mission</h2>
+        <h2>2. Description of Services</h2>
 
         <p>
-            Our mission is to make useful digital
-            image editing tools available to everyone,
-            regardless of their technical experience
-            or budget.
+            Image Editor Pixel provides browser-based
+            tools designed to help users perform
+            everyday image editing tasks.
+        </p>
+
+        <p>Our current tools include:</p>
+
+        <ul>
+
+            <li>Image to PDF Converter.</li>
+
+            <li>Image Compressor.</li>
+
+            <li>Image Resizer.</li>
+
+            <li>HD Image Enhancer.</li>
+
+            <li>JPG to PNG Converter.</li>
+
+            <li>PNG to JPG Converter.</li>
+
+            <li>AI Background Remover.</li>
+
+            <li>Watermark Remover.</li>
+
+        </ul>
+
+        <p>
+            Our current image editing tools are
+            available without registration or
+            subscription fees.
         </p>
 
         <p>
-            We believe that everyday image editing
-            should be simple and accessible without
-            unnecessary registration, complicated
-            interfaces or expensive software.
-        </p>
-
-        <p>
-            Our goal is to provide a convenient
-            platform where users can complete common
-            image editing tasks directly from their
-            web browser.
+            Features, supported formats, processing
+            limits and availability may change
+            as the website develops.
         </p>
 
     </section>
 
-    <!-- ALL IMAGE TOOLS -->
+    <!-- SECTION 3 -->
 
-    <section class="section">
+    <section class="terms-section" id="eligibility">
 
-        <h2>Explore Our Image Tools</h2>
+        <h2>3. Eligibility</h2>
 
         <p>
-            Discover our collection of free online
-            tools designed for everyday image editing.
+            You may use our website if you are
+            permitted to do so under applicable laws.
         </p>
 
-        <div class="tools-grid">
+        <p>
+            If you are below the age required to
+            independently agree to these terms,
+            you should use the website with appropriate
+            parental or guardian permission.
+        </p>
 
-            <a href="image-to-pdf.html"
-               class="tool-card">
+    </section>
 
-                <div class="tool-icon">📄</div>
+    <!-- SECTION 4 -->
 
-                <h3>Image to PDF</h3>
+    <section class="terms-section" id="usage">
 
-                <p>
-                    Convert your images into
-                    downloadable PDF documents.
-                </p>
+        <h2>4. Acceptable Use</h2>
 
-            </a>
+        <p>
+            You agree to use Image Editor Pixel
+            responsibly and for lawful purposes.
+        </p>
 
-            <a href="image-compressor.html"
-               class="tool-card">
+        <p>You are responsible for:</p>
 
-                <div class="tool-icon">🗜️</div>
+        <ul>
 
-                <h3>Image Compressor</h3>
+            <li>
+                Ensuring that you have permission
+                to edit the images you select.
+            </li>
 
-                <p>
-                    Reduce image file size with
-                    adjustable compression settings.
-                </p>
+            <li>
+                Respecting copyright and intellectual
+                property rights.
+            </li>
 
-            </a>
+            <li>
+                Reviewing processed images before use.
+            </li>
 
-            <a href="image-resizer.html"
-               class="tool-card">
+            <li>
+                Maintaining backups of important files.
+            </li>
 
-                <div class="tool-icon">📐</div>
+            <li>
+                Complying with applicable laws.
+            </li>
 
-                <h3>Image Resizer</h3>
+            <li>
+                Using our services without interfering
+                with website security or functionality.
+            </li>
 
-                <p>
-                    Resize images using custom
-                    dimensions and aspect ratios.
-                </p>
+        </ul>
 
-            </a>
+    </section>
 
-            <a href="image-enhancer.html"
-               class="tool-card">
+    <!-- SECTION 5 -->
 
-                <div class="tool-icon">✨</div>
+    <section class="terms-section" id="prohibited">
 
-                <h3>HD Image Enhancer</h3>
+        <h2>5. Prohibited Activities</h2>
 
-                <p>
-                    Adjust sharpness, brightness,
-                    contrast and image colors.
-                </p>
+        <p>
+            You must not use our website to:
+        </p>
 
-            </a>
+        <ul>
 
-            <a href="jpg-to-png.html"
-               class="tool-card">
+            <li>
+                Violate applicable laws or regulations.
+            </li>
 
-                <div class="tool-icon">🔄</div>
+            <li>
+                Infringe the copyright or intellectual
+                property rights of others.
+            </li>
 
-                <h3>JPG to PNG</h3>
+            <li>
+                Create fraudulent or misleading
+                documents for unlawful purposes.
+            </li>
 
-                <p>
-                    Convert JPG and JPEG images
-                    into PNG format.
-                </p>
+            <li>
+                Distribute malicious software
+                or harmful computer code.
+            </li>
 
-            </a>
+            <li>
+                Attempt unauthorized access to
+                website infrastructure.
+            </li>
 
-            <a href="png-to-jpg.html"
-               class="tool-card">
+            <li>
+                Interfere with website performance
+                or security.
+            </li>
 
-                <div class="tool-icon">🖼️</div>
+            <li>
+                Submit spam, abusive messages or
+                fraudulent inquiries through
+                our contact form.
+            </li>
 
-                <h3>PNG to JPG</h3>
+            <li>
+                Violate the privacy or other
+                legal rights of individuals.
+            </li>
 
-                <p>
-                    Convert PNG images into
-                    JPG format with quality controls.
-                </p>
+        </ul>
 
-            </a>
+    </section>
 
-            <a href="background-remover.html"
-               class="tool-card">
+    <!-- SECTION 6 -->
 
-                <div class="tool-icon">✂️</div>
+    <section class="terms-section" id="ownership">
 
-                <h3>Background Remover</h3>
+        <h2>6. Image Ownership and Copyright</h2>
 
-                <p>
-                    Remove image backgrounds using
-                    browser-based AI technology.
-                </p>
+        <p>
+            You retain any ownership rights that
+            you hold in the original images
+            you select for processing.
+        </p>
 
-            </a>
+        <p>
+            Image Editor Pixel does not claim
+            ownership of your original images
+            or processed results merely because
+            you use our tools.
+        </p>
 
-            <a href="watermark-remover.html"
-               class="tool-card">
+        <p>
+            You are responsible for ensuring
+            that you have the necessary rights,
+            licenses or permissions to process,
+            modify and use your images.
+        </p>
 
-                <div class="tool-icon">🪄</div>
+        <p>
+            Using our tools does not grant you
+            ownership or licensing rights over
+            copyrighted material belonging
+            to another person or organization.
+        </p>
 
-                <h3>Watermark Remover</h3>
+    </section>
 
-                <p>
-                    Restore selected areas of images
-                    you own or have permission to edit.
-                </p>
+    <!-- SECTION 7 -->
 
-            </a>
+    <section class="terms-section" id="watermark">
+
+        <h2>7. Watermark Removal Policy</h2>
+
+        <p>
+            Our Watermark Remover is intended
+            for legitimate image restoration
+            and authorized editing purposes.
+        </p>
+
+        <p>
+            Appropriate uses may include:
+        </p>
+
+        <ul>
+
+            <li>
+                Removing your own watermarks
+                from images you own.
+            </li>
+
+            <li>
+                Editing images with permission
+                from the copyright holder.
+            </li>
+
+            <li>
+                Restoring personal photographs.
+            </li>
+
+            <li>
+                Removing unwanted marks where
+                such editing is legally permitted.
+            </li>
+
+        </ul>
+
+        <div class="notice">
+
+            <strong>Important Notice</strong>
+
+            <p>
+                Do not use our Watermark Remover
+                to bypass copyright protections,
+                remove ownership information
+                without authorization or
+                misrepresent another person's
+                work as your own.
+            </p>
 
         </div>
 
-    </section>
-
-    <!-- WHY CHOOSE US -->
-
-    <section class="section">
-
-        <h2>Why Choose Image Editor Pixel?</h2>
-
         <p>
-            Our platform focuses on simplicity,
-            accessibility and user convenience.
+            You are responsible for obtaining
+            appropriate permissions and ensuring
+            that your use complies with applicable laws.
         </p>
-
-        <div class="features-grid">
-
-            <div class="feature">
-
-                <div class="feature-icon">💎</div>
-
-                <h3>Free to Use</h3>
-
-                <p>
-                    Access our current image editing
-                    tools without a subscription.
-                </p>
-
-            </div>
-
-            <div class="feature">
-
-                <div class="feature-icon">⚡</div>
-
-                <h3>Simple and Convenient</h3>
-
-                <p>
-                    Complete everyday image editing
-                    tasks with straightforward controls.
-                </p>
-
-            </div>
-
-            <div class="feature">
-
-                <div class="feature-icon">🔒</div>
-
-                <h3>Privacy Focused</h3>
-
-                <p>
-                    Our image tools are designed
-                    to process images locally
-                    within your browser.
-                </p>
-
-            </div>
-
-            <div class="feature">
-
-                <div class="feature-icon">📱</div>
-
-                <h3>Mobile Friendly</h3>
-
-                <p>
-                    Access our responsive website
-                    from smartphones, tablets
-                    and desktop computers.
-                </p>
-
-            </div>
-
-            <div class="feature">
-
-                <div class="feature-icon">👤</div>
-
-                <h3>No Registration</h3>
-
-                <p>
-                    Start using our current tools
-                    without creating an account.
-                </p>
-
-            </div>
-
-            <div class="feature">
-
-                <div class="feature-icon">🌐</div>
-
-                <h3>Browser Based</h3>
-
-                <p>
-                    Use our tools directly in your
-                    web browser without installing
-                    additional editing software.
-                </p>
-
-            </div>
-
-        </div>
 
     </section>
 
-    <!-- PRIVACY -->
+    <!-- SECTION 8 -->
 
-    <section class="section">
+    <section class="terms-section" id="processing">
 
-        <h2>Our Commitment to Privacy</h2>
+        <h2>8. Image Processing and Results</h2>
 
         <p>
-            We understand the importance of
-            protecting your images and personal
-            information.
+            Our tools use browser-based image
+            processing techniques, software
+            libraries and, where applicable,
+            artificial intelligence models.
         </p>
+
+        <p>
+            Processing results may vary depending
+            on several factors, including:
+        </p>
+
+        <ul>
+
+            <li>Original image quality.</li>
+
+            <li>Image dimensions and file format.</li>
+
+            <li>Selected processing settings.</li>
+
+            <li>Browser compatibility.</li>
+
+            <li>Device memory and performance.</li>
+
+            <li>Limitations of processing algorithms.</li>
+
+        </ul>
+
+        <p>
+            We do not guarantee that compression
+            will achieve every requested file size,
+            that enhancement will recover lost
+            image details or that background and
+            watermark removal will produce
+            perfect results.
+        </p>
+
+        <p>
+            You should review all generated files
+            before using them for professional,
+            official or important purposes.
+        </p>
+
+    </section>
+
+    <!-- SECTION 9 -->
+
+    <section class="terms-section" id="privacy">
+
+        <h2>9. Privacy and Data Protection</h2>
 
         <p>
             Our current image editing tools are
             designed to process selected images
-            locally in your browser rather than
-            uploading them to our own servers.
+            locally within your web browser.
         </p>
 
         <p>
-            Some tools use external software
-            libraries and AI model resources.
-            These services may receive technical
-            connection information when your
-            browser downloads the required resources.
+            Some tools may download external
+            libraries and AI model resources
+            required for processing.
         </p>
 
         <p>
-            Our contact form uses FormSubmit to
-            deliver messages to our Gmail inbox.
-            Contact information is handled separately
-            from image processing.
+            Our contact form uses FormSubmit
+            to deliver messages to our Gmail inbox.
+            Information voluntarily submitted
+            through the contact form is processed
+            separately from image editing.
         </p>
 
         <p>
-            To learn more about our data practices,
-            please read our
+            Please do not submit passwords,
+            payment information or other sensitive
+            personal information through our
+            contact form.
+        </p>
+
+        <p>
+            For more information about our data
+            practices, please read our
             <a href="privacy-policy.html">
                 Privacy Policy
             </a>.
@@ -712,130 +847,385 @@ footer p {
 
     </section>
 
-    <!-- RESPONSIBLE EDITING -->
+    <!-- SECTION 10 -->
 
-    <section class="section">
+    <section class="terms-section" id="thirdparty">
 
-        <h2>Responsible Image Editing</h2>
+        <h2>10. Third-Party Services</h2>
 
         <p>
-            Image Editor Pixel encourages users
-            to respect copyright, intellectual
-            property and the rights of others.
+            Image Editor Pixel uses third-party
+            software libraries, hosting services
+            and communication providers.
+        </p>
+
+        <p>These may include:</p>
+
+        <ul>
+
+            <li>
+                Cloudflare Pages for website hosting.
+            </li>
+
+            <li>
+                FormSubmit for contact form processing.
+            </li>
+
+            <li>
+                Google Gmail for email communication.
+            </li>
+
+            <li>
+                jsPDF for PDF generation.
+            </li>
+
+            <li>
+                IMG.LY for AI background removal.
+            </li>
+
+            <li>
+                OpenCV.js for image processing
+                and restoration.
+            </li>
+
+            <li>
+                External content delivery networks.
+            </li>
+
+        </ul>
+
+        <p>
+            Third-party services may be subject
+            to their own terms, privacy policies
+            and software licenses.
         </p>
 
         <p>
-            Our editing and watermark removal tools
-            should only be used on images that you
-            own or have appropriate permission to
-            modify.
-        </p>
-
-        <p>
-            Image processing results may vary
-            depending on the original image,
-            selected settings, browser compatibility
-            and device capabilities.
-        </p>
-
-        <p>
-            Please review our
-            <a href="terms.html">Terms of Use</a>
-            and
-            <a href="disclaimer.html">Disclaimer</a>
-            for additional information.
+            We do not control the availability,
+            performance or independent data
+            practices of these providers.
         </p>
 
     </section>
 
-    <!-- FUTURE PLANS -->
+    <!-- SECTION 11 -->
 
-    <section class="section">
+    <section class="terms-section" id="intellectual">
 
-        <h2>Our Future Plans</h2>
+        <h2>11. Intellectual Property</h2>
 
         <p>
-            We aim to continue improving
-            Image Editor Pixel by refining
-            existing tools, improving performance
-            and introducing useful new features.
+            Original website content, branding,
+            design elements and software created
+            for Image Editor Pixel are protected
+            by applicable intellectual property
+            laws where such protection applies.
         </p>
 
         <p>
-            User feedback helps us identify
-            technical issues and understand
-            which improvements would be most useful.
+            Third-party libraries, software,
+            trademarks and other materials remain
+            subject to their respective ownership
+            rights and license conditions.
         </p>
 
         <p>
-            We welcome suggestions that can help
-            make our platform more convenient,
-            accessible and useful.
+            Nothing in these terms is intended
+            to restrict rights granted under
+            applicable open-source software licenses.
+        </p>
+
+        <p>
+            You may not misrepresent Image Editor
+            Pixel as your own service or falsely
+            claim an affiliation with us.
         </p>
 
     </section>
 
-    <!-- CONTACT -->
+    <!-- SECTION 12 -->
 
-    <section class="section">
+    <section class="terms-section" id="advertising">
 
-        <h2>Get in Touch</h2>
+        <h2>12. Advertising and Monetization</h2>
 
         <p>
-            Have a question, need technical support
-            or want to suggest a new feature?
-            We would love to hear from you.
+            Image Editor Pixel may introduce
+            advertisements, sponsorships,
+            affiliate links or other monetization
+            methods in the future.
+        </p>
+
+        <p>
+            Advertising services may include
+            Google AdSense or other advertising
+            networks.
+        </p>
+
+        <p>
+            Google AdSense is not currently
+            enabled on our website.
+        </p>
+
+        <p>
+            If advertising or affiliate links
+            are introduced, relevant disclosures
+            and applicable privacy choices will
+            be provided where required.
+        </p>
+
+        <p>
+            Third-party advertisements and
+            external products may be subject
+            to separate terms and conditions.
+        </p>
+
+    </section>
+
+    <!-- SECTION 13 -->
+
+    <section class="terms-section" id="availability">
+
+        <h2>13. Service Availability</h2>
+
+        <p>
+            We aim to provide accessible and
+            convenient image editing services.
+        </p>
+
+        <p>
+            However, website functionality may
+            be affected by:
+        </p>
+
+        <ul>
+
+            <li>Technical issues.</li>
+
+            <li>Website maintenance.</li>
+
+            <li>Internet connection problems.</li>
+
+            <li>Browser compatibility limitations.</li>
+
+            <li>Third-party service interruptions.</li>
+
+            <li>Device performance limitations.</li>
+
+        </ul>
+
+        <p>
+            We may modify, suspend or discontinue
+            website features when necessary,
+            subject to applicable legal requirements.
+        </p>
+
+    </section>
+
+    <!-- SECTION 14 -->
+
+    <section class="terms-section" id="warranty">
+
+        <h2>14. Disclaimer of Warranties</h2>
+
+        <p>
+            To the extent permitted by applicable
+            law, Image Editor Pixel and its tools
+            are provided on an "as is" and
+            "as available" basis.
+        </p>
+
+        <p>
+            We do not guarantee uninterrupted
+            availability, error-free operation
+            or suitability for every particular
+            purpose.
+        </p>
+
+        <p>
+            Users should independently verify
+            processed files and maintain backups
+            of important original images.
+        </p>
+
+        <p>
+            For additional information, please
+            read our
+            <a href="disclaimer.html">
+                Disclaimer
+            </a>.
+        </p>
+
+    </section>
+
+    <!-- SECTION 15 -->
+
+    <section class="terms-section" id="liability">
+
+        <h2>15. Limitation of Liability</h2>
+
+        <p>
+            To the extent permitted by applicable
+            law, Image Editor Pixel is not
+            responsible for indirect or consequential
+            losses resulting from the use of,
+            or inability to use, our services.
+        </p>
+
+        <p>
+            Such losses may include:
+        </p>
+
+        <ul>
+
+            <li>Loss of image files or data.</li>
+
+            <li>Unexpected changes in image quality.</li>
+
+            <li>Processing errors or interruptions.</li>
+
+            <li>
+                Losses arising from unauthorized
+                use of copyrighted material.
+            </li>
+
+            <li>
+                Issues arising from independent
+                third-party services.
+            </li>
+
+        </ul>
+
+        <p>
+            Nothing in these terms excludes
+            or limits liability where such
+            exclusion or limitation is prohibited
+            by applicable law.
+        </p>
+
+        <p>
+            These terms do not override any
+            mandatory consumer protection rights
+            available to you.
+        </p>
+
+    </section>
+
+    <!-- SECTION 16 -->
+
+    <section class="terms-section" id="termination">
+
+        <h2>16. Restrictions and Termination</h2>
+
+        <p>
+            We may restrict access to our website
+            where reasonably necessary to protect
+            security, prevent abuse or comply
+            with applicable legal requirements.
+        </p>
+
+        <p>
+            You may discontinue using our
+            website at any time.
+        </p>
+
+    </section>
+
+    <!-- SECTION 17 -->
+
+    <section class="terms-section" id="changes">
+
+        <h2>17. Changes to These Terms</h2>
+
+        <p>
+            We may update these Terms of Use
+            as our website, features, services
+            or legal obligations change.
+        </p>
+
+        <p>
+            Updated terms will be published
+            on this page with a revised
+            Last Updated date.
+        </p>
+
+        <p>
+            Where required by applicable law,
+            additional notice or consent will
+            be provided.
+        </p>
+
+        <p>
+            We encourage users to review
+            these terms periodically.
+        </p>
+
+    </section>
+
+    <!-- SECTION 18 -->
+
+    <section class="terms-section" id="contact">
+
+        <h2>18. Contact Information</h2>
+
+        <p>
+            If you have questions about these
+            Terms of Use, copyright concerns,
+            technical issues or other inquiries,
+            please contact us.
         </p>
 
         <div class="contact-box">
 
-            <h3>📧 Contact Email</h3>
+            <p>
+
+                <strong>Website Name:</strong>
+
+                Image Editor Pixel
+
+            </p>
 
             <p>
 
-                <a href="mailto:abhijeetmorya55@gmail.com">
+                <strong>Website:</strong>
 
-                    abhijeetmorya55@gmail.com
-
+                <a href="https://image-editor-pixel.pages.dev/">
+                    https://image-editor-pixel.pages.dev/
                 </a>
 
             </p>
 
             <p>
-                You can also send us a message
-                directly through our Contact Us page.
-                No account is required.
+
+                <strong>Email:</strong>
+
+                <a href="mailto:abhijeetmorya55@gmail.com">
+                    abhijeetmorya55@gmail.com
+                </a>
+
             </p>
 
-            <a href="contact.html" class="button">
+            <p>
 
-                Contact Us
+                <strong>Contact Form:</strong>
 
-            </a>
+                <a href="contact.html">
+                    Visit Our Contact Us Page
+                </a>
+
+            </p>
 
         </div>
 
     </section>
 
-    <!-- CALL TO ACTION -->
+    <a href="#top" class="back-top">
 
-    <section class="cta">
+        ↑ Back to Top
 
-        <h2>Start Editing Your Images Today</h2>
+    </a>
 
-        <p>
-            Discover simple, free and convenient
-            image editing tools in one place.
-            No registration required.
-        </p>
-
-        <a href="index.html#tools" class="button">
-
-            Explore All Image Tools →
-
-        </a>
-
-    </section>
+</article>
 
 </main>
 
