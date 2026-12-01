@@ -1,0 +1,711 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Contact Us | Image Editor Pixel</title>
+
+<meta name="description" content="Contact Image Editor Pixel for technical support, feedback, suggestions, copyright concerns and general inquiries.">
+
+<meta name="robots" content="index, follow">
+
+<style>
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    background: #f8fafc;
+    color: #172033;
+    line-height: 1.7;
+}
+
+header {
+    background: white;
+    padding: 20px 6%;
+    border-bottom: 1px solid #e2e8f0;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 15px;
+}
+
+header a {
+    text-decoration: none;
+    color: #475569;
+}
+
+.logo {
+    font-size: 24px;
+    font-weight: bold;
+    color: #4f46e5;
+}
+
+nav {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 25px;
+}
+
+nav a:hover {
+    color: #4f46e5;
+}
+
+.hero {
+    text-align: center;
+    padding: 60px 20px;
+    background: linear-gradient(
+        135deg, #eef2ff, #f3e8ff
+    );
+}
+
+.hero h1 {
+    font-size: clamp(30px, 5vw, 46px);
+    margin-bottom: 15px;
+}
+
+.hero p {
+    max-width: 650px;
+    margin: auto;
+    color: #64748b;
+    font-size: 17px;
+}
+
+.container {
+    max-width: 1100px;
+    margin: 40px auto;
+    padding: 0 20px;
+}
+
+.contact-grid {
+    display: grid;
+    grid-template-columns: 1.5fr 1fr;
+    gap: 25px;
+    align-items: start;
+}
+
+.card {
+    background: white;
+    border: 1px solid #e2e8f0;
+    border-radius: 18px;
+    padding: 30px;
+    box-shadow: 0 5px 25px #00000005;
+}
+
+.card h2 {
+    font-size: 25px;
+    margin-bottom: 15px;
+}
+
+.card p {
+    color: #64748b;
+    margin-bottom: 15px;
+}
+
+label {
+    display: block;
+    font-size: 15px;
+    font-weight: bold;
+    margin: 20px 0 8px;
+}
+
+input, select, textarea {
+    width: 100%;
+    padding: 13px 15px;
+    border: 1px solid #cbd5e1;
+    border-radius: 9px;
+    background: white;
+    font-family: inherit;
+    font-size: 15px;
+    color: #172033;
+}
+
+input:focus,
+select:focus,
+textarea:focus {
+    outline: 2px solid #c7d2fe;
+    border-color: #6366f1;
+}
+
+textarea {
+    min-height: 160px;
+    resize: vertical;
+}
+
+button {
+    width: 100%;
+    padding: 15px 20px;
+    background: #4f46e5;
+    color: white;
+    border: none;
+    border-radius: 9px;
+    font-size: 16px;
+    font-weight: bold;
+    cursor: pointer;
+    margin-top: 25px;
+}
+
+button:hover {
+    background: #4338ca;
+}
+
+.support-item {
+    display: flex;
+    align-items: flex-start;
+    gap: 15px;
+    padding: 18px 0;
+    border-bottom: 1px solid #e2e8f0;
+}
+
+.support-item:last-child {
+    border-bottom: none;
+}
+
+.support-icon {
+    font-size: 25px;
+    background: #eef2ff;
+    padding: 10px;
+    border-radius: 10px;
+    flex-shrink: 0;
+}
+
+.support-item h3 {
+    font-size: 17px;
+    margin-bottom: 5px;
+}
+
+.support-item p {
+    font-size: 14px;
+    margin: 0;
+}
+
+.email-link {
+    color: #4f46e5;
+    text-decoration: none;
+    overflow-wrap: anywhere;
+}
+
+.notice {
+    margin-top: 20px;
+    padding: 15px;
+    background: #f1f5f9;
+    border-radius: 10px;
+    font-size: 13px;
+    color: #64748b;
+}
+
+#status {
+    margin-top: 15px;
+    color: #475569;
+    font-size: 14px;
+}
+
+.faq {
+    margin-top: 40px;
+}
+
+.faq h2 {
+    margin-bottom: 20px;
+}
+
+details {
+    background: white;
+    border: 1px solid #e2e8f0;
+    border-radius: 10px;
+    padding: 18px;
+    margin-bottom: 12px;
+}
+
+summary {
+    font-weight: bold;
+    cursor: pointer;
+}
+
+details p {
+    color: #64748b;
+    margin-top: 10px;
+}
+
+footer {
+    background: #111827;
+    color: #cbd5e1;
+    padding: 35px 20px;
+    text-align: center;
+    line-height: 2;
+}
+
+footer h3 {
+    color: white;
+    margin-bottom: 10px;
+}
+
+footer a {
+    color: #cbd5e1;
+    text-decoration: none;
+    margin: 8px;
+}
+
+footer a:hover {
+    color: white;
+}
+
+footer p {
+    margin-top: 15px;
+    font-size: 14px;
+}
+
+@media(max-width: 800px) {
+
+    .contact-grid {
+        grid-template-columns: 1fr;
+    }
+}
+
+@media(max-width: 600px) {
+
+    header {
+        justify-content: center;
+    }
+
+    nav {
+        justify-content: center;
+        gap: 18px;
+    }
+
+    .card {
+        padding: 20px;
+    }
+
+    .hero {
+        padding: 45px 20px;
+    }
+}
+
+</style>
+</head>
+
+<body>
+
+<header>
+
+    <a href="index.html" class="logo">
+        ◈ Image Editor Pixel
+    </a>
+
+    <nav>
+        <a href="index.html">Home</a>
+        <a href="index.html#tools">All Tools</a>
+        <a href="about.html">About</a>
+        <a href="contact.html" aria-current="page">
+            Contact
+        </a>
+    </nav>
+
+</header>
+
+<section class="hero">
+
+    <h1>Contact Us</h1>
+
+    <p>
+        Have a question, suggestion or need help?
+        We would love to hear from you.
+    </p>
+
+</section>
+
+<main class="container">
+
+    <div class="contact-grid">
+
+        <section class="card">
+
+            <h2>Send Us a Message</h2>
+
+            <p>
+                Complete the form below to prepare
+                an email to Image Editor Pixel.
+            </p>
+
+            <form id="contactForm">
+
+                <label for="name">Your Name *</label>
+
+                <input type="text"
+                       id="name"
+                       name="name"
+                       placeholder="Enter your name"
+                       autocomplete="name"
+                       maxlength="100"
+                       required>
+
+                <label for="email">Your Email *</label>
+
+                <input type="email"
+                       id="email"
+                       name="email"
+                       placeholder="Enter your email address"
+                       autocomplete="email"
+                       maxlength="200"
+                       required>
+
+                <label for="subject">Subject *</label>
+
+                <select id="subject"
+                        name="subject"
+                        required>
+
+                    <option value="">
+                        Select a subject
+                    </option>
+
+                    <option value="General Inquiry">
+                        General Inquiry
+                    </option>
+
+                    <option value="Technical Support">
+                        Technical Support
+                    </option>
+
+                    <option value="Report a Bug">
+                        Report a Bug
+                    </option>
+
+                    <option value="Feedback">
+                        Feedback
+                    </option>
+
+                    <option value="Feature Request">
+                        Feature Request
+                    </option>
+
+                    <option value="Copyright Concern">
+                        Copyright Concern
+                    </option>
+
+                    <option value="Business Inquiry">
+                        Business Inquiry
+                    </option>
+
+                    <option value="Other">
+                        Other
+                    </option>
+
+                </select>
+
+                <label for="message">Your Message *</label>
+
+                <textarea id="message"
+                          name="message"
+                          placeholder="Write your message here..."
+                          minlength="10"
+                          maxlength="1500"
+                          required></textarea>
+
+                <button type="submit">
+                    Send Message →
+                </button>
+
+                <p id="status"
+                   role="status"
+                   aria-live="polite"></p>
+
+                <div class="notice">
+
+                    This form opens your email application.
+                    You must send the prepared email
+                    from that application.
+
+                    Please do not include passwords,
+                    financial information or sensitive
+                    personal images.
+
+                </div>
+
+            </form>
+
+        </section>
+
+        <aside class="card">
+
+            <h2>How Can We Help?</h2>
+
+            <div class="support-item">
+
+                <div class="support-icon">📧</div>
+
+                <div>
+
+                    <h3>Email Support</h3>
+
+                    <p>
+                        Contact us directly by email.
+                    </p>
+
+                    <a id="supportEmail"
+                       class="email-link">
+                    </a>
+
+                </div>
+
+            </div>
+
+            <div class="support-item">
+
+                <div class="support-icon">🛠️</div>
+
+                <div>
+
+                    <h3>Technical Support</h3>
+
+                    <p>
+                        Having trouble with one of our
+                        image editing tools? Let us know.
+                    </p>
+
+                </div>
+
+            </div>
+
+            <div class="support-item">
+
+                <div class="support-icon">💡</div>
+
+                <div>
+
+                    <h3>Feedback & Suggestions</h3>
+
+                    <p>
+                        Share your ideas for new tools
+                        and website improvements.
+                    </p>
+
+                </div>
+
+            </div>
+
+            <div class="support-item">
+
+                <div class="support-icon">🛡️</div>
+
+                <div>
+
+                    <h3>Copyright Concerns</h3>
+
+                    <p>
+                        Contact us regarding copyright
+                        or intellectual property concerns.
+                    </p>
+
+                </div>
+
+            </div>
+
+            <div class="support-item">
+
+                <div class="support-icon">🤝</div>
+
+                <div>
+
+                    <h3>Business Inquiries</h3>
+
+                    <p>
+                        Get in touch regarding business
+                        opportunities and collaborations.
+                    </p>
+
+                </div>
+
+            </div>
+
+        </aside>
+
+    </div>
+
+    <section class="faq">
+
+        <h2>Frequently Asked Questions</h2>
+
+        <details>
+
+            <summary>
+                How can I report a problem?
+            </summary>
+
+            <p>
+                Select Report a Bug in the contact form.
+                Include the tool name, your browser,
+                device and a description of the problem.
+            </p>
+
+        </details>
+
+        <details>
+
+            <summary>
+                Can I suggest a new image editing tool?
+            </summary>
+
+            <p>
+                Yes. Select Feature Request and
+                describe the tool you would like
+                to see on Image Editor Pixel.
+            </p>
+
+        </details>
+
+        <details>
+
+            <summary>
+                Do I need an account to contact you?
+            </summary>
+
+            <p>
+                No website account is required.
+                You can contact us using your
+                preferred email application.
+            </p>
+
+        </details>
+
+        <details>
+
+            <summary>
+                When will I receive a response?
+            </summary>
+
+            <p>
+                Response times may vary.
+                We aim to review inquiries as
+                availability permits.
+            </p>
+
+        </details>
+
+        <details>
+
+            <summary>
+                How is my contact information used?
+            </summary>
+
+            <p>
+                Contact information is used to
+                review and respond to your inquiry.
+                Read our
+                <a href="privacy-policy.html">
+                    Privacy Policy
+                </a>
+                for more information.
+            </p>
+
+        </details>
+
+    </section>
+
+</main>
+
+<footer>
+
+    <h3>Image Editor Pixel</h3>
+
+    <div>
+        <a href="index.html">Home</a>
+        <a href="about.html">About Us</a>
+        <a href="contact.html">Contact Us</a>
+        <a href="privacy-policy.html">Privacy Policy</a>
+        <a href="terms.html">Terms</a>
+        <a href="disclaimer.html">Disclaimer</a>
+    </div>
+
+    <p>
+        © 2026 Image Editor Pixel.
+        All Rights Reserved.
+    </p>
+
+</footer>
+
+<script>
+
+// Replace this with your real support email.
+
+const CONTACT_EMAIL = "YOUR_EMAIL@gmail.com";
+
+const supportEmail =
+    document.getElementById("supportEmail");
+
+const status =
+    document.getElementById("status");
+
+supportEmail.textContent = CONTACT_EMAIL;
+
+supportEmail.href = "mailto:" + CONTACT_EMAIL;
+
+document.getElementById("contactForm")
+    .addEventListener("submit", function(event) {
+
+        event.preventDefault();
+
+        if (CONTACT_EMAIL === "YOUR_EMAIL@gmail.com") {
+
+            status.textContent =
+                "Contact email has not been configured yet.";
+
+            return;
+        }
+
+        const name =
+            document.getElementById("name").value.trim();
+
+        const email =
+            document.getElementById("email").value.trim();
+
+        const subject =
+            document.getElementById("subject").value;
+
+        const message =
+            document.getElementById("message").value.trim();
+
+        if (!name || !email || !subject ||
+            message.length < 10) {
+
+            status.textContent =
+                "Please complete all required fields.";
+
+            return;
+        }
+
+        const emailSubject =
+            "Image Editor Pixel - " + subject;
+
+        const emailBody =
+            "Name: " + name + "\n" +
+            "Email: " + email + "\n" +
+            "Subject: " + subject + "\n\n" +
+            "Message:\n" + message;
+
+        const mailto =
+            "mailto:" + CONTACT_EMAIL +
+            "?subject=" +
+            encodeURIComponent(emailSubject) +
+            "&body=" +
+            encodeURIComponent(emailBody);
+
+        status.textContent =
+            "Opening your email application. " +
+            "Please send the prepared message from there.";
+
+        window.location.href = mailto;
+
+    });
+
+</script>
+
+</body>
+</html>
