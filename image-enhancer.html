@@ -1589,18 +1589,31 @@ $("enhanceBtn").onclick = async () => {
 
 // Download the final image.
 
-$("downloadBtn").onclick = () => {
+$("downloadBtn").onclick = async () => {
 
-    if (!enhancedBlob || busy) return;
+    if (!originalImage || busy) return;
+
+    // Automatically generate the enhanced image.
+
+    if (!enhancedBlob) {
+
+        await $("enhanceBtn").onclick();
+
+    }
+
+    if (!enhancedBlob || !enhancedURL) {
+
+        $("status").textContent =
+            "Unable to download image. Please try again.";
+
+        return;
+
+    }
 
     const extensions = {
-
         "image/jpeg": "jpg",
-
         "image/png": "png",
-
         "image/webp": "webp"
-
     };
 
     const link = document.createElement("a");
@@ -1608,9 +1621,7 @@ $("downloadBtn").onclick = () => {
     link.href = enhancedURL;
 
     link.download =
-
         "Image-Editor-Pixel-HD." +
-
         extensions[enhancedBlob.type];
 
     document.body.appendChild(link);
@@ -1619,8 +1630,10 @@ $("downloadBtn").onclick = () => {
 
     link.remove();
 
-};
+    $("status").textContent =
+        "Your enhanced image is ready. Download started.";
 
+};
 </script>
 
 </body>
