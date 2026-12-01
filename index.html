@@ -1,29 +1,168 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta name="google-site-verification" content="R4Nq0kjm1hbQ7U9qDSKF6TxLDBxykB7AuNqho1u_7IU" />
+
 <meta charset="UTF-8">
+
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-<title>Image Editor Pixel - Free Online Image Editing Tools</title>
+<meta name="google-site-verification" content="R4Nq0kjm1hbQ7U9qDSKF6TxLDBxykB7AuNqho1u_7IU">
 
-<meta name="description" content="Convert images to PDF, compress, resize, enhance image quality, remove backgrounds and convert JPG and PNG images with Image Editor Pixel.">
+<title>Free Online Image Editor & Image Tools | Image Editor Pixel</title>
 
-<meta name="robots" content="index, follow">
+<meta name="description" content="Free online image tools to compress, resize, enhance and convert images, create PDFs, remove backgrounds and edit photos. No sign-up required.">
+
+<meta name="robots" content="index, follow, max-image-preview:large">
+
 <meta name="theme-color" content="#4f46e5">
 
+<meta name="author" content="Image Editor Pixel">
+
+<link rel="canonical" href="https://image-editor-pixel.pages.dev/">
+
+<!-- Open Graph SEO -->
+
+<meta property="og:type" content="website">
+
+<meta property="og:site_name" content="Image Editor Pixel">
+
+<meta property="og:title" content="Free Online Image Editor & Image Tools">
+
+<meta property="og:description" content="Compress, resize, enhance and convert images, remove backgrounds and create PDF documents with free online image tools.">
+
+<meta property="og:url" content="https://image-editor-pixel.pages.dev/">
+
+<meta property="og:locale" content="en_US">
+
+<!-- Social Sharing -->
+
+<meta name="twitter:card" content="summary">
+
+<meta name="twitter:title" content="Image Editor Pixel - Free Online Image Tools">
+
+<meta name="twitter:description" content="Edit, compress, resize, convert and enhance your images online for free. No sign-up required.">
+
+<!-- Website Structured Data -->
+
+<script type="application/ld+json">
+{
+    "@context": "https://schema.org",
+    "@type": "WebSite",
+    "@id": "https://image-editor-pixel.pages.dev/#website",
+    "name": "Image Editor Pixel",
+    "url": "https://image-editor-pixel.pages.dev/",
+    "description": "Free online image editing, compression, resizing, conversion and background removal tools.",
+    "inLanguage": "en"
+}
+</script>
+
+<!-- Tools Structured Data -->
+
+<script type="application/ld+json">
+{
+    "@context": "https://schema.org",
+    "@type": "ItemList",
+    "name": "Free Online Image Editing Tools",
+    "numberOfItems": 8,
+    "itemListElement": [
+        {
+            "@type": "ListItem",
+            "position": 1,
+            "name": "Image to PDF Converter",
+            "url": "https://image-editor-pixel.pages.dev/image-to-pdf"
+        },
+        {
+            "@type": "ListItem",
+            "position": 2,
+            "name": "Image Compressor",
+            "url": "https://image-editor-pixel.pages.dev/image-compressor"
+        },
+        {
+            "@type": "ListItem",
+            "position": 3,
+            "name": "Image Resizer",
+            "url": "https://image-editor-pixel.pages.dev/image-resizer"
+        },
+        {
+            "@type": "ListItem",
+            "position": 4,
+            "name": "HD Image Enhancer",
+            "url": "https://image-editor-pixel.pages.dev/image-enhancer"
+        },
+        {
+            "@type": "ListItem",
+            "position": 5,
+            "name": "JPG to PNG Converter",
+            "url": "https://image-editor-pixel.pages.dev/jpg-to-png"
+        },
+        {
+            "@type": "ListItem",
+            "position": 6,
+            "name": "PNG to JPG Converter",
+            "url": "https://image-editor-pixel.pages.dev/png-to-jpg"
+        },
+        {
+            "@type": "ListItem",
+            "position": 7,
+            "name": "AI Background Remover",
+            "url": "https://image-editor-pixel.pages.dev/background-remover"
+        },
+        {
+            "@type": "ListItem",
+            "position": 8,
+            "name": "Watermark Remover",
+            "url": "https://image-editor-pixel.pages.dev/watermark-remover"
+        }
+    ]
+}
+</script>
+
 <style>
+
 * {
     margin: 0;
     padding: 0;
     box-sizing: border-box;
 }
 
+html {
+    scroll-behavior: smooth;
+}
+
 body {
-    font-family: Arial, sans-serif;
+    font-family: Arial, Helvetica, sans-serif;
     background: #f8fafc;
     color: #172033;
+    line-height: 1.6;
 }
+
+a {
+    -webkit-tap-highlight-color: transparent;
+}
+
+a:focus-visible,
+summary:focus-visible {
+    outline: 3px solid #818cf8;
+    outline-offset: 5px;
+}
+
+.skip-link {
+    position: absolute;
+    left: 15px;
+    top: -100px;
+    background: #4f46e5;
+    color: white;
+    padding: 12px 20px;
+    border-radius: 8px;
+    z-index: 1000;
+}
+
+.skip-link:focus {
+    top: 15px;
+}
+
+/* HEADER */
 
 header {
     background: #ffffff;
@@ -47,6 +186,7 @@ nav {
     display: flex;
     gap: 20px;
     flex-wrap: wrap;
+    align-items: center;
 }
 
 nav a {
@@ -55,14 +195,22 @@ nav a {
     font-size: 15px;
 }
 
-nav a:hover {
+nav a:hover,
+nav a[aria-current="page"] {
     color: #4f46e5;
 }
+
+/* HERO SECTION */
 
 .hero {
     text-align: center;
     padding: 85px 20px;
-    background: linear-gradient(135deg, #eef2ff, #f5f3ff, #ecfeff);
+    background: linear-gradient(
+        135deg,
+        #eef2ff,
+        #f5f3ff,
+        #ecfeff
+    );
 }
 
 .hero h1 {
@@ -73,9 +221,9 @@ nav a:hover {
 }
 
 .hero p {
-    max-width: 650px;
+    max-width: 750px;
     margin: auto;
-    color: #64748b;
+    color: #475569;
     font-size: 18px;
     line-height: 1.7;
 }
@@ -89,7 +237,24 @@ nav a:hover {
     text-decoration: none;
     border-radius: 10px;
     font-weight: bold;
+    transition: background .2s;
 }
+
+.hero-btn:hover {
+    background: #4338ca;
+}
+
+.hero-benefits {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 12px 25px;
+    margin-top: 25px;
+    color: #475569;
+    font-size: 14px;
+}
+
+/* TOOLS SECTION */
 
 .container {
     max-width: 1200px;
@@ -100,6 +265,7 @@ nav a:hover {
 .section-title {
     text-align: center;
     font-size: 32px;
+    line-height: 1.3;
     margin-bottom: 12px;
 }
 
@@ -123,9 +289,10 @@ nav a:hover {
     border-radius: 18px;
     text-decoration: none;
     color: inherit;
-    transition: 0.25s;
+    transition: .25s;
     display: flex;
     flex-direction: column;
+    min-width: 0;
 }
 
 .tool-card:hover {
@@ -145,17 +312,41 @@ nav a:hover {
     margin-bottom: 20px;
 }
 
-.red { background: #fee2e2; }
-.blue { background: #dbeafe; }
-.green { background: #dcfce7; }
-.purple { background: #ede9fe; }
-.orange { background: #ffedd5; }
-.pink { background: #fce7f3; }
-.cyan { background: #cffafe; }
-.yellow { background: #fef3c7; }
+.red {
+    background: #fee2e2;
+}
 
-.tool-card h2 {
+.blue {
+    background: #dbeafe;
+}
+
+.green {
+    background: #dcfce7;
+}
+
+.purple {
+    background: #ede9fe;
+}
+
+.orange {
+    background: #ffedd5;
+}
+
+.pink {
+    background: #fce7f3;
+}
+
+.cyan {
+    background: #cffafe;
+}
+
+.yellow {
+    background: #fef3c7;
+}
+
+.tool-card h3 {
     font-size: 19px;
+    line-height: 1.4;
     margin-bottom: 12px;
 }
 
@@ -181,6 +372,8 @@ nav a:hover {
     background: #4f46e5;
     color: white;
 }
+
+/* FEATURES */
 
 .features {
     background: white;
@@ -213,10 +406,103 @@ nav a:hover {
     line-height: 1.7;
 }
 
+/* HOW IT WORKS */
+
+.how-section {
+    max-width: 1100px;
+    margin: auto;
+    padding: 55px 20px;
+}
+
+.steps-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 22px;
+    margin-top: 35px;
+}
+
+.step-card {
+    background: white;
+    border: 1px solid #e2e8f0;
+    border-radius: 16px;
+    padding: 28px;
+    text-align: center;
+}
+
+.step-number {
+    width: 48px;
+    height: 48px;
+    background: #eef2ff;
+    color: #4f46e5;
+    border-radius: 50%;
+    display: grid;
+    place-items: center;
+    font-size: 20px;
+    font-weight: bold;
+    margin: 0 auto 18px;
+}
+
+.step-card h3 {
+    margin-bottom: 10px;
+}
+
+.step-card p {
+    color: #64748b;
+    font-size: 15px;
+    line-height: 1.7;
+}
+
+/* SEO CONTENT */
+
+.seo-section {
+    background: white;
+    border-top: 1px solid #e2e8f0;
+    border-bottom: 1px solid #e2e8f0;
+}
+
+.seo-content {
+    max-width: 950px;
+    margin: auto;
+    padding: 55px 20px;
+}
+
+.seo-content h2 {
+    font-size: 30px;
+    line-height: 1.4;
+    margin-bottom: 20px;
+}
+
+.seo-content h3 {
+    font-size: 21px;
+    margin: 30px 0 12px;
+}
+
+.seo-content p {
+    color: #475569;
+    line-height: 1.9;
+    margin-bottom: 15px;
+}
+
+.seo-content a {
+    color: #4f46e5;
+    text-decoration: underline;
+    text-underline-offset: 3px;
+}
+
+.seo-content a:hover {
+    color: #3730a3;
+}
+
+/* FAQ */
+
 .faq {
     max-width: 850px;
     margin: auto;
     padding: 55px 20px;
+}
+
+.faq .section-title {
+    margin-bottom: 30px;
 }
 
 details {
@@ -238,6 +524,36 @@ details p {
     line-height: 1.7;
 }
 
+details a {
+    color: #4f46e5;
+}
+
+/* CALL TO ACTION */
+
+.cta {
+    text-align: center;
+    background: linear-gradient(
+        135deg,
+        #eef2ff,
+        #ecfeff
+    );
+    padding: 55px 20px;
+}
+
+.cta h2 {
+    font-size: 30px;
+    margin-bottom: 12px;
+}
+
+.cta p {
+    color: #475569;
+    max-width: 650px;
+    margin: auto;
+    line-height: 1.7;
+}
+
+/* FOOTER */
+
 footer {
     background: #111827;
     color: #cbd5e1;
@@ -254,210 +570,691 @@ footer p {
     line-height: 1.7;
 }
 
+.footer-tools {
+    max-width: 950px;
+    margin: 25px auto;
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 12px 22px;
+}
+
+.footer-tools a {
+    color: #cbd5e1;
+    text-decoration: none;
+    font-size: 14px;
+}
+
 .footer-links {
     display: flex;
     justify-content: center;
     flex-wrap: wrap;
     gap: 20px;
     margin: 25px 0;
+    padding-top: 25px;
+    border-top: 1px solid #334155;
 }
 
 .footer-links a {
     color: #cbd5e1;
     text-decoration: none;
+    font-size: 14px;
 }
 
-.footer-links a:hover {
+.footer-links a:hover,
+.footer-tools a:hover {
     color: white;
+    text-decoration: underline;
 }
 
-@media(max-width: 1000px) {
+.copyright {
+    font-size: 14px;
+    color: #94a3b8;
+}
+
+/* TABLET */
+
+@media (max-width: 1000px) {
+
     .tools-grid {
         grid-template-columns: repeat(2, 1fr);
     }
+
 }
 
-@media(max-width: 550px) {
+/* MOBILE */
+
+@media (max-width: 650px) {
+
     header {
         justify-content: center;
+        padding: 18px 15px;
+    }
+
+    nav {
+        justify-content: center;
+        gap: 16px;
     }
 
     .hero {
         padding: 55px 18px;
     }
 
+    .hero p {
+        font-size: 16px;
+    }
+
+    .hero-benefits {
+        gap: 10px 16px;
+        font-size: 13px;
+    }
+
+    .features-grid,
+    .steps-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .section-title,
+    .seo-content h2,
+    .cta h2 {
+        font-size: 27px;
+    }
+
+    .feature {
+        padding: 18px;
+    }
+
+}
+
+@media (max-width: 550px) {
+
     .tools-grid {
         grid-template-columns: 1fr;
     }
 
-    .features-grid {
-        grid-template-columns: 1fr;
+    .container {
+        padding: 40px 16px;
     }
 
-    .section-title {
-        font-size: 27px;
+    .tool-card {
+        padding: 23px;
     }
+
 }
+
+@media (prefers-reduced-motion: reduce) {
+
+    html {
+        scroll-behavior: auto;
+    }
+
+    .tool-card,
+    .hero-btn {
+        transition: none;
+    }
+
+    .tool-card:hover {
+        transform: none;
+    }
+
+}
+
 </style>
+
 </head>
 
 <body>
 
+<a href="#main-content" class="skip-link">
+    Skip to main content
+</a>
+
 <header>
-    <a href="index.html" class="logo">
+
+    <a href="/" class="logo">
         ◈ Image Editor Pixel
     </a>
 
-    <nav>
-        <a href="index.html">Home</a>
+    <nav aria-label="Main navigation">
+
+        <a href="/" aria-current="page">Home</a>
+
         <a href="#tools">All Tools</a>
-        <a href="about.html">About</a>
-        <a href="contact.html">Contact</a>
+
+        <a href="/about">About</a>
+
+        <a href="/contact">Contact</a>
+
     </nav>
+
 </header>
 
+<main id="main-content">
+
+<!-- HERO -->
+
 <section class="hero">
-    <h1>All Your Image Tools<br>in One Place</h1>
+
+    <h1>
+        Free Online Image Editor
+        <br>
+        All Your Image Tools in One Place
+    </h1>
 
     <p>
-        Convert, compress, resize and enhance your images
-        with simple online image editing tools.
+        Compress, resize, enhance and convert your images
+        with powerful online image editing tools.
+        Create PDF documents, remove backgrounds and
+        edit your photos with ease.
     </p>
 
     <a href="#tools" class="hero-btn">
         Explore All Tools →
     </a>
+
+    <div class="hero-benefits">
+
+        <span>✓ Free to Use</span>
+
+        <span>✓ No Sign-up Required</span>
+
+        <span>✓ Browser-Based Processing</span>
+
+        <span>✓ Mobile Friendly</span>
+
+    </div>
+
 </section>
 
-<main>
+<!-- ALL IMAGE TOOLS -->
 
 <section class="container" id="tools">
 
-    <h2 class="section-title">Online Image Tools</h2>
+    <h2 class="section-title">
+        Free Online Image Editing Tools
+    </h2>
 
     <p class="subtitle">
-        Everything you need to edit and convert your images.
+        Choose from eight easy-to-use tools for your
+        everyday image editing and conversion needs.
     </p>
 
     <div class="tools-grid">
 
-        <!-- Tool 1 -->
-        <a href="image-to-pdf.html" class="tool-card">
-            <div class="tool-icon red">📄</div>
-            <h2>Image to PDF</h2>
+        <!-- TOOL 1 -->
+
+        <a href="/image-to-pdf" class="tool-card">
+
+            <div class="tool-icon red" aria-hidden="true">
+                📄
+            </div>
+
+            <h3>Image to PDF</h3>
+
             <p>
-                Convert JPG and PNG images into a single PDF document.
+                Convert JPG and PNG images into a single
+                PDF document. Customize page size,
+                orientation and margins.
             </p>
-            <div class="tool-btn">Convert to PDF →</div>
+
+            <div class="tool-btn">
+                Convert to PDF →
+            </div>
+
         </a>
 
-        <!-- Tool 2 -->
-        <a href="image-compressor.html" class="tool-card">
-            <div class="tool-icon blue">📦</div>
-            <h2>Image Compressor</h2>
+        <!-- TOOL 2 -->
+
+        <a href="/image-compressor" class="tool-card">
+
+            <div class="tool-icon blue" aria-hidden="true">
+                📦
+            </div>
+
+            <h3>Image Compressor</h3>
+
             <p>
-                Reduce image file size with adjustable compression.
+                Reduce JPG, PNG and WebP image file sizes
+                with adjustable compression quality and
+                target file size options.
             </p>
-            <div class="tool-btn">Compress Image →</div>
+
+            <div class="tool-btn">
+                Compress Image →
+            </div>
+
         </a>
 
-        <!-- Tool 3 -->
-        <a href="image-resizer.html" class="tool-card">
-            <div class="tool-icon cyan">↔️</div>
-            <h2>Image Resizer</h2>
+        <!-- TOOL 3 -->
+
+        <a href="/image-resizer" class="tool-card">
+
+            <div class="tool-icon cyan" aria-hidden="true">
+                ↔️
+            </div>
+
+            <h3>Image Resizer</h3>
+
             <p>
-                Change image width and height to your preferred dimensions.
+                Resize images to custom pixel dimensions
+                or popular social media sizes while
+                controlling the aspect ratio.
             </p>
-            <div class="tool-btn">Resize Image →</div>
+
+            <div class="tool-btn">
+                Resize Image →
+            </div>
+
         </a>
 
-        <!-- Tool 4 -->
-        <a href="image-enhancer.html" class="tool-card">
-            <div class="tool-icon purple">✨</div>
-            <h2>HD Image Enhancer</h2>
+        <!-- TOOL 4 -->
+
+        <a href="/image-enhancer" class="tool-card">
+
+            <div class="tool-icon purple" aria-hidden="true">
+                ✨
+            </div>
+
+            <h3>HD Image Enhancer</h3>
+
             <p>
-                Upscale images and improve their visual appearance.
+                Upscale images and adjust sharpness,
+                brightness, contrast and saturation
+                with an instant live preview.
             </p>
-            <div class="tool-btn">Enhance Image →</div>
+
+            <div class="tool-btn">
+                Enhance Image →
+            </div>
+
         </a>
 
-        <!-- Tool 5 -->
-        <a href="jpg-to-png.html" class="tool-card">
-            <div class="tool-icon orange">🖼️</div>
-            <h2>JPG to PNG</h2>
+        <!-- TOOL 5 -->
+
+        <a href="/jpg-to-png" class="tool-card">
+
+            <div class="tool-icon orange" aria-hidden="true">
+                🖼️
+            </div>
+
+            <h3>JPG to PNG</h3>
+
             <p>
-                Convert JPG and JPEG images into PNG format.
+                Convert JPG and JPEG images into PNG
+                format. Convert multiple supported
+                images directly in your browser.
             </p>
-            <div class="tool-btn">Convert to PNG →</div>
+
+            <div class="tool-btn">
+                Convert to PNG →
+            </div>
+
         </a>
 
-        <!-- Tool 6 -->
-        <a href="png-to-jpg.html" class="tool-card">
-            <div class="tool-icon green">🔄</div>
-            <h2>PNG to JPG</h2>
+        <!-- TOOL 6 -->
+
+        <a href="/png-to-jpg" class="tool-card">
+
+            <div class="tool-icon green" aria-hidden="true">
+                🔄
+            </div>
+
+            <h3>PNG to JPG</h3>
+
             <p>
-                Convert PNG images into widely supported JPG files.
+                Convert PNG images into JPG files with
+                adjustable output quality and custom
+                background colors.
             </p>
-            <div class="tool-btn">Convert to JPG →</div>
+
+            <div class="tool-btn">
+                Convert to JPG →
+            </div>
+
         </a>
 
-        <!-- Tool 7 -->
-        <a href="background-remover.html" class="tool-card">
-            <div class="tool-icon pink">✂️</div>
-            <h2>Background Remover</h2>
+        <!-- TOOL 7 -->
+
+        <a href="/background-remover" class="tool-card">
+
+            <div class="tool-icon pink" aria-hidden="true">
+                ✂️
+            </div>
+
+            <h3>AI Background Remover</h3>
+
             <p>
-                Remove image backgrounds and create transparent images.
+                Remove photo backgrounds using AI,
+                create transparent PNG images and
+                replace backgrounds with custom colors.
             </p>
-            <div class="tool-btn">Remove Background →</div>
+
+            <div class="tool-btn">
+                Remove Background →
+            </div>
+
         </a>
 
-        <!-- Tool 8 -->
-        <a href="watermark-remover.html" class="tool-card">
-            <div class="tool-icon yellow">🪄</div>
-            <h2>Watermark Remover</h2>
+        <!-- TOOL 8 -->
+
+        <a href="/watermark-remover" class="tool-card">
+
+            <div class="tool-icon yellow" aria-hidden="true">
+                🪄
+            </div>
+
+            <h3>Watermark Remover</h3>
+
             <p>
-                Remove unwanted marks from images you own or have permission to edit.
+                Remove small unwanted marks and
+                imperfections from images you own
+                or have permission to edit.
             </p>
-            <div class="tool-btn">Edit Image →</div>
+
+            <div class="tool-btn">
+                Edit Image →
+            </div>
+
         </a>
 
     </div>
+
 </section>
+
+<!-- WEBSITE FEATURES -->
 
 <section class="features">
 
     <h2 class="section-title">
-        Why Image Editor Pixel?
+        Why Choose Image Editor Pixel?
     </h2>
 
     <div class="features-grid">
 
         <div class="feature">
-            <span>⚡</span>
+
+            <span aria-hidden="true">⚡</span>
+
             <h3>Fast & Simple</h3>
+
             <p>
-                Easy-to-use tools with a clean and simple interface.
+                Easy-to-use image tools with a clean
+                interface and straightforward controls.
             </p>
+
         </div>
 
         <div class="feature">
-            <span>🔒</span>
+
+            <span aria-hidden="true">🔒</span>
+
             <h3>Privacy Focused</h3>
+
             <p>
-                Designed to process images locally whenever possible.
+                Image editing tools are designed to
+                process your photos locally in your
+                browser whenever possible.
             </p>
+
         </div>
 
         <div class="feature">
-            <span>📱</span>
+
+            <span aria-hidden="true">📱</span>
+
             <h3>Mobile Friendly</h3>
+
             <p>
-                Access image editing tools on mobile, tablet and desktop.
+                Access your favorite image editing
+                tools on modern mobile, tablet
+                and desktop browsers.
             </p>
+
+        </div>
+
+        <div class="feature">
+
+            <span aria-hidden="true">💎</span>
+
+            <h3>Free Image Tools</h3>
+
+            <p>
+                Use our image editing and conversion
+                tools without a paid subscription.
+            </p>
+
+        </div>
+
+        <div class="feature">
+
+            <span aria-hidden="true">👤</span>
+
+            <h3>No Registration</h3>
+
+            <p>
+                Start editing your images without
+                creating an account or signing in.
+            </p>
+
+        </div>
+
+        <div class="feature">
+
+            <span aria-hidden="true">🎨</span>
+
+            <h3>Multiple Image Formats</h3>
+
+            <p>
+                Work with popular image formats
+                including JPG, JPEG, PNG and WebP,
+                depending on the selected tool.
+            </p>
+
         </div>
 
     </div>
+
 </section>
+
+<!-- HOW IT WORKS -->
+
+<section class="how-section">
+
+    <h2 class="section-title">
+        How to Edit Images Online
+    </h2>
+
+    <p class="subtitle">
+        Edit and convert your images in three simple steps.
+    </p>
+
+    <div class="steps-grid">
+
+        <div class="step-card">
+
+            <div class="step-number">1</div>
+
+            <h3>Choose a Tool</h3>
+
+            <p>
+                Select the image editing or conversion
+                tool that matches your requirements.
+            </p>
+
+        </div>
+
+        <div class="step-card">
+
+            <div class="step-number">2</div>
+
+            <h3>Upload & Edit</h3>
+
+            <p>
+                Select your image, adjust the available
+                settings and preview your result.
+            </p>
+
+        </div>
+
+        <div class="step-card">
+
+            <div class="step-number">3</div>
+
+            <h3>Download Image</h3>
+
+            <p>
+                Process your image and download the
+                finished file directly to your device.
+            </p>
+
+        </div>
+
+    </div>
+
+</section>
+
+<!-- HELPFUL SEO CONTENT -->
+
+<section class="seo-section">
+
+    <div class="seo-content">
+
+        <h2>
+            Free Online Image Editor for Everyday Use
+        </h2>
+
+        <p>
+            Image Editor Pixel is a collection of free
+            online image editing tools designed for
+            students, photographers, content creators,
+            small businesses and everyday users.
+            You can resize photos, reduce image file sizes,
+            convert image formats and perform basic
+            photo editing directly from your browser.
+        </p>
+
+        <p>
+            Instead of installing separate software for
+            every task, you can access multiple image
+            utilities from one convenient website.
+            Choose the tool you need, customize the
+            available settings and download your result.
+        </p>
+
+        <h3>
+            Compress Images for Websites and Online Forms
+        </h3>
+
+        <p>
+            Large image files can make websites slower
+            and may exceed upload limits on online forms.
+            Our
+            <a href="/image-compressor">free image compressor</a>
+            helps you reduce image file sizes using
+            adjustable quality and target size settings.
+            The final file size depends on the original
+            image, dimensions and selected output format.
+        </p>
+
+        <h3>
+            Resize Photos for Social Media
+        </h3>
+
+        <p>
+            Different platforms require different image
+            dimensions. Use our
+            <a href="/image-resizer">online image resizer</a>
+            to create images for Instagram posts, stories,
+            YouTube thumbnails and other purposes.
+            You can enter custom width and height values
+            and control how the image fits the new size.
+        </p>
+
+        <h3>
+            Convert Images to PDF, JPG and PNG
+        </h3>
+
+        <p>
+            Image Editor Pixel makes it easy to convert
+            images into commonly used file formats.
+            Use the
+            <a href="/image-to-pdf">Image to PDF converter</a>
+            to combine supported photos into a PDF document.
+            The
+            <a href="/jpg-to-png">JPG to PNG converter</a>
+            and
+            <a href="/png-to-jpg">PNG to JPG converter</a>
+            help you prepare images for websites,
+            documents and other applications.
+        </p>
+
+        <h3>
+            Enhance Image Appearance Online
+        </h3>
+
+        <p>
+            Our
+            <a href="/image-enhancer">HD image enhancer</a>
+            allows you to adjust image sharpness,
+            brightness, contrast and color saturation.
+            You can also increase image dimensions
+            within the supported processing limits.
+            Upscaling can improve presentation but
+            cannot recreate every missing original detail.
+        </p>
+
+        <h3>
+            Remove and Replace Image Backgrounds
+        </h3>
+
+        <p>
+            The
+            <a href="/background-remover">AI background remover</a>
+            helps separate foreground subjects from
+            their original backgrounds. Create transparent
+            PNG images or choose a custom background color
+            for profile pictures, product photos and
+            creative projects.
+        </p>
+
+        <p>
+            The first use may require downloading AI model
+            files. Processing speed and background removal
+            quality depend on the device and image.
+        </p>
+
+        <h3>
+            Restore Your Own Images
+        </h3>
+
+        <p>
+            Use the
+            <a href="/watermark-remover">watermark remover</a>
+            to restore small selected areas of images
+            that you own or are authorized to modify.
+            The tool uses nearby pixel information to
+            estimate replacement colors. Results may
+            vary with complex textures and large marks.
+        </p>
+
+        <h3>
+            Privacy and Browser-Based Image Editing
+        </h3>
+
+        <p>
+            Our image tools are designed to perform
+            image processing locally whenever possible.
+            Some tools require external software libraries
+            or AI model resources to operate.
+            For more information, read our
+            <a href="/privacy-policy">Privacy Policy</a>.
+        </p>
+
+    </div>
+
+</section>
+
+<!-- FREQUENTLY ASKED QUESTIONS -->
 
 <section class="faq">
 
@@ -466,56 +1263,258 @@ footer p {
     </h2>
 
     <details>
-        <summary>What is Image Editor Pixel?</summary>
+
+        <summary>
+            What is Image Editor Pixel?
+        </summary>
+
         <p>
-            Image Editor Pixel is an online platform for image
-            conversion, compression, resizing and editing tools.
+            Image Editor Pixel is a free online platform
+            offering image compression, resizing,
+            enhancement, background removal and
+            file conversion tools.
         </p>
+
     </details>
 
     <details>
-        <summary>Can I use these tools on my phone?</summary>
+
+        <summary>
+            Is Image Editor Pixel free to use?
+        </summary>
+
         <p>
-            The website is designed to work on modern mobile
-            and desktop browsers.
+            Yes. The currently available image editing
+            tools can be used without a paid subscription.
         </p>
+
     </details>
 
     <details>
-        <summary>Does converting JPG to PNG improve quality?</summary>
+
+        <summary>
+            Do I need to create an account?
+        </summary>
+
         <p>
-            Converting an image to PNG does not automatically
-            restore details lost during JPG compression.
+            No. You can access the image editing tools
+            without registering or signing in.
         </p>
+
     </details>
 
     <details>
-        <summary>Can I remove any watermark?</summary>
+
+        <summary>
+            Can I use these tools on my phone?
+        </summary>
+
         <p>
-            Only remove watermarks from images you own or
-            have explicit permission to modify.
+            Yes. The website is designed for modern
+            mobile, tablet and desktop browsers.
+            Processing performance may vary depending
+            on your device.
         </p>
+
     </details>
+
+    <details>
+
+        <summary>
+            Which image formats are supported?
+        </summary>
+
+        <p>
+            Depending on the tool, you can work with
+            JPG, JPEG, PNG and WebP images.
+            The Image to PDF tool also supports
+            PDF document creation.
+        </p>
+
+    </details>
+
+    <details>
+
+        <summary>
+            Can I compress an image to 20 KB or 50 KB?
+        </summary>
+
+        <p>
+            The image compressor includes target file
+            size settings. You can attempt to reduce
+            an image to your preferred size, although
+            the exact result depends on the image
+            and output format.
+        </p>
+
+    </details>
+
+    <details>
+
+        <summary>
+            Does converting JPG to PNG improve quality?
+        </summary>
+
+        <p>
+            No. Converting an image to PNG does not
+            automatically restore details lost during
+            JPG compression.
+        </p>
+
+    </details>
+
+    <details>
+
+        <summary>
+            Can I remove an image background for free?
+        </summary>
+
+        <p>
+            Yes. The AI background remover allows you
+            to remove backgrounds and download
+            transparent or colored-background PNG images.
+            Results depend on the original image.
+        </p>
+
+    </details>
+
+    <details>
+
+        <summary>
+            Are my images uploaded to a server?
+        </summary>
+
+        <p>
+            The image editing tools are designed to
+            process images locally in your browser.
+            Some tools download external libraries
+            or AI models to perform processing.
+            Read our Privacy Policy for more information.
+        </p>
+
+    </details>
+
+    <details>
+
+        <summary>
+            Can I remove any watermark?
+        </summary>
+
+        <p>
+            Only remove watermarks or other marks
+            from images you own or have explicit
+            permission to modify.
+        </p>
+
+    </details>
+
+    <details>
+
+        <summary>
+            How can I report a problem with a tool?
+        </summary>
+
+        <p>
+            Visit our
+            <a href="/contact">Contact page</a>
+            to report technical issues, share feedback
+            or suggest new features.
+        </p>
+
+    </details>
+
+</section>
+
+<!-- CALL TO ACTION -->
+
+<section class="cta">
+
+    <h2>
+        Ready to Edit Your Images?
+    </h2>
+
+    <p>
+        Explore our free online image tools and start
+        editing, converting and enhancing your images
+        without installing additional software.
+    </p>
+
+    <a href="#tools" class="hero-btn">
+        Start Editing Now →
+    </a>
 
 </section>
 
 </main>
 
+<!-- FOOTER -->
+
 <footer>
 
     <h2>Image Editor Pixel</h2>
 
-    <p>Simple online tools for your everyday image editing needs.</p>
+    <p>
+        Free online tools for your everyday
+        image editing needs.
+    </p>
 
-    <div class="footer-links">
-        <a href="about.html">About Us</a>
-        <a href="contact.html">Contact Us</a>
-        <a href="privacy-policy.html">Privacy Policy</a>
-        <a href="terms.html">Terms & Conditions</a>
-        <a href="disclaimer.html">Disclaimer</a>
-    </div>
+    <nav class="footer-tools"
+         aria-label="Image editing tools">
 
-    <p>© 2026 Image Editor Pixel. All Rights Reserved.</p>
+        <a href="/image-to-pdf">
+            Image to PDF
+        </a>
+
+        <a href="/image-compressor">
+            Image Compressor
+        </a>
+
+        <a href="/image-resizer">
+            Image Resizer
+        </a>
+
+        <a href="/image-enhancer">
+            HD Image Enhancer
+        </a>
+
+        <a href="/jpg-to-png">
+            JPG to PNG
+        </a>
+
+        <a href="/png-to-jpg">
+            PNG to JPG
+        </a>
+
+        <a href="/background-remover">
+            Background Remover
+        </a>
+
+        <a href="/watermark-remover">
+            Watermark Remover
+        </a>
+
+    </nav>
+
+    <nav class="footer-links"
+         aria-label="Website information">
+
+        <a href="/">Home</a>
+
+        <a href="/about">About Us</a>
+
+        <a href="/contact">Contact Us</a>
+
+        <a href="/privacy-policy">Privacy Policy</a>
+
+        <a href="/terms">Terms & Conditions</a>
+
+        <a href="/disclaimer">Disclaimer</a>
+
+    </nav>
+
+    <p class="copyright">
+        © 2026 Image Editor Pixel. All Rights Reserved.
+    </p>
 
 </footer>
 
