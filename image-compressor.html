@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -5,11 +6,90 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-<title>Free Image Compressor Online - Reduce Image Size in KB | Image Editor Pixel</title>
+<title>Image Compressor Online - Compress Image to 20KB, 50KB, 100KB</title>
 
-<meta name="description" content="Compress JPG, PNG and WebP images online. Reduce image size to 20KB, 50KB, 100KB or any custom size with adjustable quality.">
+<meta name="description" content="Compress JPG, PNG and WebP images to 20KB, 50KB, 100KB, 200KB, 500KB or a custom file size. Free online image compressor with adjustable quality.">
 
-<meta name="robots" content="index, follow">
+<meta name="robots" content="index, follow, max-image-preview:large">
+<meta name="theme-color" content="#4f46e5">
+<meta name="author" content="Image Editor Pixel">
+
+<link rel="canonical" href="https://image-editor-pixel.pages.dev/image-compressor">
+
+<!-- Open Graph -->
+
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Image Editor Pixel">
+<meta property="og:title" content="Free Image Compressor Online - Reduce Image Size in KB">
+<meta property="og:description" content="Compress JPG, PNG and WebP images to 20KB, 50KB, 100KB, 200KB or custom sizes. Free and no registration required.">
+<meta property="og:url" content="https://image-editor-pixel.pages.dev/image-compressor">
+
+<!-- Twitter -->
+
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="Free Online Image Compressor">
+<meta name="twitter:description" content="Reduce image file sizes with adjustable quality and custom target size settings.">
+
+<!-- Web Application Structured Data -->
+
+<script type="application/ld+json">
+{
+    "@context": "https://schema.org",
+    "@type": "WebApplication",
+    "name": "Image Compressor",
+    "url": "https://image-editor-pixel.pages.dev/image-compressor",
+    "description": "Free browser-based image compressor for JPG, PNG and WebP images with adjustable quality and target file size settings.",
+    "applicationCategory": "MultimediaApplication",
+    "operatingSystem": "Any",
+    "browserRequirements": "Requires a modern browser with JavaScript enabled",
+    "isAccessibleForFree": true,
+    "offers": {
+        "@type": "Offer",
+        "price": "0",
+        "priceCurrency": "USD"
+    },
+    "publisher": {
+        "@type": "Organization",
+        "name": "Image Editor Pixel",
+        "url": "https://image-editor-pixel.pages.dev/"
+    },
+    "featureList": [
+        "20 KB target size preset",
+        "50 KB target size preset",
+        "100 KB target size preset",
+        "200 KB target size preset",
+        "500 KB target size preset",
+        "Custom target file size",
+        "JPG, PNG and WebP support",
+        "Adjustable compression quality",
+        "Before and after image preview",
+        "Local browser-based processing"
+    ]
+}
+</script>
+
+<!-- Breadcrumb Structured Data -->
+
+<script type="application/ld+json">
+{
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    "itemListElement": [
+        {
+            "@type": "ListItem",
+            "position": 1,
+            "name": "Home",
+            "item": "https://image-editor-pixel.pages.dev/"
+        },
+        {
+            "@type": "ListItem",
+            "position": 2,
+            "name": "Image Compressor",
+            "item": "https://image-editor-pixel.pages.dev/image-compressor"
+        }
+    ]
+}
+</script>
 
 <style>
 
@@ -60,8 +140,10 @@ header a {
 }
 
 .hero p {
-    color: #64748b;
+    color: #475569;
     line-height: 1.7;
+    max-width: 750px;
+    margin: auto;
 }
 
 .container {
@@ -96,7 +178,7 @@ header a {
 }
 
 .upload-area p {
-    color: #64748b;
+    color: #475569;
     margin: 15px 0;
 }
 
@@ -119,6 +201,15 @@ button:hover:not(:disabled) {
 button:disabled {
     opacity: 0.5;
     cursor: not-allowed;
+}
+
+button:focus-visible,
+a:focus-visible,
+input:focus-visible,
+select:focus-visible,
+summary:focus-visible {
+    outline: 3px solid #6366f1;
+    outline-offset: 4px;
 }
 
 #fileInput {
@@ -241,7 +332,7 @@ input[type="number"], select {
     align-items: center;
     justify-content: center;
     flex-direction: column;
-    color: #94a3b8;
+    color: #64748b;
     gap: 10px;
 }
 
@@ -267,11 +358,11 @@ input[type="number"], select {
 }
 
 #downloadBtn {
-    background: #16a34a;
+    background: #15803d;
 }
 
 #downloadBtn:hover:not(:disabled) {
-    background: #15803d;
+    background: #166534;
 }
 
 #status {
@@ -285,6 +376,8 @@ input[type="number"], select {
     display: none !important;
 }
 
+/* SEO Content */
+
 .content {
     max-width: 850px;
     margin: 50px auto;
@@ -293,11 +386,32 @@ input[type="number"], select {
 }
 
 .content h2 {
-    margin: 25px 0 15px;
+    margin: 30px 0 15px;
+    font-size: 25px;
+    line-height: 1.4;
 }
 
-.content ol {
+.content h3 {
+    margin: 20px 0 10px;
+}
+
+.content p {
+    margin-bottom: 15px;
+    color: #475569;
+}
+
+.content ol,
+.content ul {
     padding-left: 25px;
+    margin-bottom: 20px;
+}
+
+.content li {
+    margin-bottom: 7px;
+}
+
+.content a {
+    color: #4338ca;
 }
 
 details {
@@ -315,7 +429,58 @@ summary {
 
 details p {
     margin-top: 10px;
-    color: #64748b;
+    margin-bottom: 0 !important;
+    color: #475569;
+}
+
+/* Related Tools */
+
+.related-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 15px;
+    margin-top: 20px;
+}
+
+.related-card {
+    display: block;
+    background: white;
+    padding: 20px;
+    border: 1px solid #e2e8f0;
+    border-radius: 12px;
+    text-decoration: none;
+    color: #4f46e5;
+    transition: border-color 0.2s, transform 0.2s;
+}
+
+.related-card:hover {
+    border-color: #818cf8;
+    transform: translateY(-3px);
+}
+
+.related-card strong {
+    font-size: 17px;
+}
+
+.related-card p {
+    font-size: 14px;
+    color: #475569;
+    margin: 8px 0 0;
+}
+
+.all-tools {
+    text-align: center;
+    margin-top: 25px;
+}
+
+.all-tools a {
+    display: inline-block;
+    background: #4f46e5;
+    color: white;
+    padding: 12px 25px;
+    border-radius: 9px;
+    text-decoration: none;
+    font-weight: bold;
 }
 
 footer {
@@ -327,6 +492,7 @@ footer {
 }
 
 footer a {
+    display: inline-block;
     color: #cbd5e1;
     margin: 8px;
     text-decoration: none;
@@ -366,6 +532,26 @@ footer a:hover {
     .empty-preview {
         height: 220px;
     }
+
+    .hero {
+        padding: 35px 20px;
+    }
+
+    .content h2 {
+        font-size: 22px;
+    }
+
+    .related-grid {
+        grid-template-columns: 1fr;
+    }
+}
+
+@media(prefers-reduced-motion: reduce) {
+
+    * {
+        transition: none !important;
+    }
+
 }
 
 </style>
@@ -376,21 +562,23 @@ footer a:hover {
 
 <header>
 
-    <a class="logo" href="index.html">
+    <a class="logo" href="/">
         ◈ Image Editor Pixel
     </a>
 
-    <a href="index.html">← All Tools</a>
+    <a href="/">← All Tools</a>
 
 </header>
 
 <section class="hero">
 
-    <h1>Image Compressor</h1>
+    <h1>Free Online Image Compressor</h1>
 
     <p>
-        Reduce image file size online with adjustable
-        quality and custom target size.
+        Compress images to 20KB, 50KB, 100KB, 200KB
+        or your preferred file size. Reduce JPG, PNG
+        and WebP image sizes with adjustable quality.
+        Free, easy and no sign-up required.
     </p>
 
 </section>
@@ -401,7 +589,7 @@ footer a:hover {
 
     <div class="upload-area" id="dropArea">
 
-        <div class="upload-icon">📦</div>
+        <div class="upload-icon" aria-hidden="true">📦</div>
 
         <h2>Upload Your Image</h2>
 
@@ -410,6 +598,7 @@ footer a:hover {
         <button id="chooseBtn">Select Image</button>
 
         <input type="file" id="fileInput"
+               aria-label="Select image to compress"
                accept="image/jpeg,image/png,image/webp">
 
         <p>Maximum file size: 20 MB</p>
@@ -500,7 +689,7 @@ footer a:hover {
                 <div class="empty-preview"
                      id="emptyPreview">
 
-                    <span>🖼️</span>
+                    <span aria-hidden="true">🖼️</span>
 
                     <div>Compressed image preview</div>
 
@@ -548,145 +737,447 @@ footer a:hover {
 
 </main>
 
+<!-- SEO CONTENT -->
+
 <section class="content">
 
     <h2>How to Compress an Image Online?</h2>
 
     <ol>
-
-        <li>Upload a JPG, PNG or WebP image.</li>
-
-        <li>Adjust the image quality slider.</li>
-
-        <li>Choose your preferred output format.</li>
-
-        <li>Optionally enter a target file size in KB.</li>
-
+        <li>Click Select Image to upload your photo.</li>
+        <li>Choose JPG, PNG or WebP output format.</li>
+        <li>Adjust the image compression quality.</li>
+        <li>Select a target size such as 20KB or 50KB.</li>
         <li>Click Compress Image.</li>
-
+        <li>Compare the original and compressed images.</li>
         <li>Download your compressed image.</li>
-
-        <li>Remove the image or upload another image.</li>
-
     </ol>
 
     <h2>Free Online Image Compressor</h2>
 
     <p>
-
-        Image Editor Pixel helps you reduce image file
-        sizes for websites, emails, online applications
-        and social media. Images are processed locally
-        in your browser without uploading them to our server.
-
+        Image Editor Pixel is a free online image
+        compressor that helps you reduce image file
+        sizes for websites, emails, online applications,
+        documents and social media.
     </p>
-
-    <h2>Compress Images to 20KB, 50KB or 100KB</h2>
 
     <p>
-
-        Choose a predefined target file size or enter
-        your own custom size. Our image compressor
-        attempts to reduce your image file size by
-        adjusting compression quality and dimensions
-        when necessary.
-
+        Compress your photos directly in your browser
+        without installing software or creating an
+        account. Choose your preferred image quality,
+        output format and target file size.
     </p>
+
+    <h2>Compress Image to 20KB</h2>
+
+    <p>
+        Need a small photo for an online application?
+        Upload your image, choose JPG as the output
+        format and select the 20 KB preset.
+        Click Compress Image and check the final
+        file size before downloading.
+    </p>
+
+    <p>
+        Image quality and dimensions may be reduced
+        to meet this small target size. Always check
+        that important details remain clearly visible.
+    </p>
+
+    <h2>Compress Image to 50KB</h2>
+
+    <p>
+        Reduce your photo to a target size of 50KB
+        for online forms, registration portals and
+        document uploads. Select the 50 KB preset
+        and click Compress Image.
+    </p>
+
+    <p>
+        Preview the compressed photo and check
+        its actual size before submitting it to
+        an application portal.
+    </p>
+
+    <h2>Compress Image to 100KB</h2>
+
+    <p>
+        Compress larger images to a target size of
+        100KB for websites, online applications
+        and email attachments.
+        Our image compressor adjusts image quality
+        and dimensions when necessary to help
+        achieve your preferred file size.
+    </p>
+
+    <h2>Compress Image to 200KB</h2>
+
+    <p>
+        The 200KB compression option is useful when
+        you need a smaller file while retaining
+        more visual detail than a very low file
+        size might allow. Upload your photo and
+        select the 200 KB preset to get started.
+    </p>
+
+    <h2>Compress Image to 500KB</h2>
+
+    <p>
+        Reduce large photos to a target size of
+        500KB for websites, presentations, emails
+        and document submissions.
+        Preview the result and check its dimensions
+        before downloading.
+    </p>
+
+    <h2>Reduce Photo Size in KB for Online Forms</h2>
+
+    <p>
+        Many online application forms have specific
+        requirements for photo size, dimensions
+        and file format. Image Editor Pixel helps
+        you prepare images for job applications,
+        examination registrations, admission forms
+        and other online submissions.
+    </p>
+
+    <p>
+        Whether you are preparing a passport-size
+        photograph, signature image or scanned
+        document, you can enter a custom target
+        file size according to your requirements.
+    </p>
+
+    <p>
+        Always check the official application
+        instructions before compressing your image.
+        If you need specific pixel dimensions, use our
+        <a href="/image-resizer">free image resizer</a>.
+        Check the final dimensions again after
+        compression because target-size compression
+        may reduce them.
+    </p>
+
+    <h2>Compress JPG, PNG and WebP Images</h2>
+
+    <h3>JPG Image Compression</h3>
+
+    <p>
+        JPG is a popular format for photographs.
+        Adjusting JPG quality can significantly
+        reduce file size, although lower quality
+        settings may remove visible image details.
+    </p>
+
+    <p>
+        If you need to convert a PNG image into
+        JPG format, you can also use our
+        <a href="/png-to-jpg">PNG to JPG converter</a>.
+    </p>
+
+    <h3>PNG Image Compression</h3>
+
+    <p>
+        PNG uses lossless encoding and supports
+        transparent backgrounds. Our compressor
+        can reduce PNG dimensions when necessary
+        to attempt to reach a target file size.
+        PNG files may remain larger than JPG or
+        WebP versions of the same image.
+    </p>
+
+    <h3>WebP Image Compression</h3>
+
+    <p>
+        WebP is a modern image format that can
+        provide efficient compression for websites
+        and digital content. Select WebP as your
+        output format if your browser and intended
+        application support it.
+    </p>
+
+    <h2>Why Use Image Editor Pixel?</h2>
+
+    <ul>
+        <li>Free online image compression.</li>
+        <li>No account or registration required.</li>
+        <li>Custom target file size in KB.</li>
+        <li>20KB, 50KB, 100KB, 200KB and 500KB presets.</li>
+        <li>Adjustable image compression quality.</li>
+        <li>JPG, PNG and WebP format support.</li>
+        <li>Original and compressed image previews.</li>
+        <li>Actual output file size and dimensions.</li>
+        <li>Mobile and desktop browser support.</li>
+        <li>Local image processing for privacy.</li>
+    </ul>
+
+    <h2>Image Compression and Privacy</h2>
+
+    <p>
+        The image compression process takes place
+        locally inside your browser. Your selected
+        image is not uploaded to our server by
+        the compression tool.
+    </p>
+
+    <p>
+        Read our
+        <a href="/privacy-policy">Privacy Policy</a>
+        for more information about the website.
+    </p>
+
+    <!-- FAQs -->
 
     <h2>Frequently Asked Questions</h2>
 
     <details>
-
         <summary>
-            Can I compress an image to 50 KB?
+            How do I compress an image to 20KB?
         </summary>
-
         <p>
-
-            Yes. Select the 50 KB option. The tool will
-            attempt to reduce your image to that size.
-            Image dimensions and quality may be reduced.
-
+            Upload your image, select the 20 KB
+            preset and click Compress Image.
+            The tool will attempt to produce an
+            image within your selected size limit.
         </p>
-
     </details>
 
     <details>
-
         <summary>
-            Does compression reduce image quality?
+            How do I compress a photo to 50KB?
         </summary>
-
         <p>
-
-            Lossy compression may reduce visual quality.
-            Higher quality settings generally preserve
-            more detail but produce larger files.
-
+            Select your photo, choose the 50 KB
+            preset and click Compress Image.
+            Preview the result and download it
+            when you are satisfied.
         </p>
-
     </details>
 
     <details>
-
         <summary>
-            Are my images uploaded to a server?
+            Can I compress an image to 100KB?
         </summary>
-
         <p>
-
-            No. Image processing takes place locally
-            inside your browser.
-
+            Yes. Select the 100 KB preset or enter
+            100 in the custom target size field.
+            The tool will attempt to reduce your
+            image to the selected file size.
         </p>
-
     </details>
 
     <details>
-
         <summary>
-            Which image formats are supported?
+            Can I reduce an image to 200KB?
         </summary>
-
         <p>
-
-            JPG, JPEG, PNG and WebP are supported.
-
+            Yes. Choose the 200 KB preset and
+            compress your image. The final size
+            depends on the original image,
+            output format and compression settings.
         </p>
-
     </details>
 
     <details>
+        <summary>
+            Can I enter a custom file size?
+        </summary>
+        <p>
+            Yes. Enter your preferred target size
+            in KB using the custom target size field.
+            The compressor supports target values
+            from 1 to 20480 KB.
+        </p>
+    </details>
 
+    <details>
+        <summary>
+            Will the compressed image be exactly the target size?
+        </summary>
+        <p>
+            Not necessarily. The tool attempts
+            to produce a file at or below your
+            target size. If the target cannot be
+            reached, it provides the smallest
+            result found during processing.
+        </p>
+    </details>
+
+    <details>
+        <summary>
+            Can I compress images without losing quality?
+        </summary>
+        <p>
+            Lossy compression may reduce image
+            quality. Higher quality settings
+            generally preserve more detail but
+            produce larger files. PNG uses lossless
+            encoding, but reducing image dimensions
+            can still remove image detail.
+        </p>
+    </details>
+
+    <details>
+        <summary>
+            Is this image compressor free?
+        </summary>
+        <p>
+            Yes. Image Editor Pixel offers free
+            image compression without requiring
+            an account or paid subscription.
+        </p>
+    </details>
+
+    <details>
+        <summary>
+            What image formats are supported?
+        </summary>
+        <p>
+            The compressor supports JPG, JPEG,
+            PNG and WebP images.
+        </p>
+    </details>
+
+    <details>
+        <summary>
+            What is the maximum upload size?
+        </summary>
+        <p>
+            You can select images up to 20 MB.
+            Output dimensions are limited to
+            a maximum of 4096 pixels on the
+            longest side.
+        </p>
+    </details>
+
+    <details>
+        <summary>
+            Are my photos uploaded to a server?
+        </summary>
+        <p>
+            No. The compression tool processes
+            your selected image locally inside
+            your browser.
+        </p>
+    </details>
+
+    <details>
+        <summary>
+            Can I compress images on my mobile phone?
+        </summary>
+        <p>
+            Yes. The compressor is designed
+            to work on modern mobile and desktop
+            browsers with JavaScript enabled.
+        </p>
+    </details>
+
+    <details>
         <summary>
             Can I compress another image without refreshing?
         </summary>
-
         <p>
-
-            Yes. Click Upload New Image or Remove Image
-            to select another image without refreshing
-            the website.
-
+            Yes. Click Upload New Image or
+            Remove Image to select another photo.
         </p>
-
     </details>
 
     <details>
-
         <summary>
             What does Reset All do?
         </summary>
-
         <p>
-
-            Reset All removes the original and compressed
-            images and restores the default quality,
-            output format and target size settings.
-
+            Reset All removes the original and
+            compressed images and restores
+            the default compression settings.
         </p>
-
     </details>
+
+    <!-- RELATED TOOLS -->
+
+    <h2>Explore More Free Image Tools</h2>
+
+    <div class="related-grid">
+
+        <a href="/image-resizer" class="related-card">
+
+            <strong>↔️ Image Resizer</strong>
+
+            <p>
+                Resize images to custom pixel dimensions.
+            </p>
+
+        </a>
+
+        <a href="/image-to-pdf" class="related-card">
+
+            <strong>📄 Image to PDF</strong>
+
+            <p>
+                Convert your photos into PDF documents.
+            </p>
+
+        </a>
+
+        <a href="/image-enhancer" class="related-card">
+
+            <strong>✨ HD Image Enhancer</strong>
+
+            <p>
+                Adjust image sharpness, brightness and colors.
+            </p>
+
+        </a>
+
+        <a href="/jpg-to-png" class="related-card">
+
+            <strong>🖼️ JPG to PNG</strong>
+
+            <p>
+                Convert JPG images into PNG format.
+            </p>
+
+        </a>
+
+        <a href="/png-to-jpg" class="related-card">
+
+            <strong>🔄 PNG to JPG</strong>
+
+            <p>
+                Convert PNG images into JPG files.
+            </p>
+
+        </a>
+
+        <a href="/background-remover" class="related-card">
+
+            <strong>✂️ Background Remover</strong>
+
+            <p>
+                Remove and replace image backgrounds.
+            </p>
+
+        </a>
+
+        <a href="/watermark-remover" class="related-card">
+
+            <strong>🪄 Watermark Remover</strong>
+
+            <p>
+                Restore small areas of images you own
+                or have permission to edit.
+            </p>
+
+        </a>
+
+    </div>
+
+    <div class="all-tools">
+
+        <a href="/">Explore All Image Tools →</a>
+
+    </div>
 
 </section>
 
@@ -694,17 +1185,17 @@ footer a:hover {
 
     <h3>Image Editor Pixel</h3>
 
-    <a href="index.html">Home</a>
+    <a href="/">Home</a>
 
-    <a href="about.html">About Us</a>
+    <a href="/about">About Us</a>
 
-    <a href="contact.html">Contact Us</a>
+    <a href="/contact">Contact Us</a>
 
-    <a href="privacy-policy.html">Privacy Policy</a>
+    <a href="/privacy-policy">Privacy Policy</a>
 
-    <a href="terms.html">Terms</a>
+    <a href="/terms">Terms</a>
 
-    <a href="disclaimer.html">Disclaimer</a>
+    <a href="/disclaimer">Disclaimer</a>
 
     <p>© 2026 Image Editor Pixel. All Rights Reserved.</p>
 
