@@ -2,16 +2,99 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
+
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
 <title>Free Image Resizer Online - Resize Image in Pixels | Image Editor Pixel</title>
 
-<meta name="description" content="Resize JPG, PNG and WebP images online. Change image width and height, maintain aspect ratio and download resized images for free.">
+<meta name="description" content="Resize JPG, PNG and WebP images online for free. Change image dimensions to 1080x1080, 1920x1080, 1280x720 or custom pixels with adjustable quality.">
 
-<meta name="robots" content="index, follow">
+<meta name="robots" content="index, follow, max-image-preview:large">
+<meta name="theme-color" content="#4f46e5">
+<meta name="author" content="Image Editor Pixel">
+
+<link rel="canonical" href="https://image-editor-pixel.pages.dev/image-resizer">
+
+<!-- Open Graph -->
+
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Image Editor Pixel">
+<meta property="og:title" content="Free Online Image Resizer - Resize Image in Pixels">
+<meta property="og:description" content="Resize photos to custom dimensions, Instagram post sizes, YouTube thumbnails and Full HD resolution. Free and no sign-up required.">
+<meta property="og:url" content="https://image-editor-pixel.pages.dev/image-resizer">
+
+<!-- Twitter Tags -->
+
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="Free Online Image Resizer">
+<meta name="twitter:description" content="Resize JPG, PNG and WebP images to custom pixel dimensions directly in your browser.">
+
+<!-- Web Application Structured Data -->
+
+<script type="application/ld+json">
+{
+    "@context": "https://schema.org",
+    "@type": "WebApplication",
+    "name": "Image Resizer",
+    "url": "https://image-editor-pixel.pages.dev/image-resizer",
+    "description": "Free online image resizer for changing JPG, PNG and WebP image dimensions with custom pixel sizes, aspect ratio controls and resize presets.",
+    "applicationCategory": "MultimediaApplication",
+    "operatingSystem": "Any",
+    "browserRequirements": "Requires a modern browser with JavaScript enabled",
+    "isAccessibleForFree": true,
+    "offers": {
+        "@type": "Offer",
+        "price": "0",
+        "priceCurrency": "USD"
+    },
+    "publisher": {
+        "@type": "Organization",
+        "name": "Image Editor Pixel",
+        "url": "https://image-editor-pixel.pages.dev/"
+    },
+    "featureList": [
+        "Custom image width and height",
+        "Maintain image aspect ratio",
+        "1080 x 1080 pixel resize preset",
+        "1080 x 1920 pixel resize preset",
+        "1280 x 720 pixel resize preset",
+        "1200 x 630 pixel resize preset",
+        "1920 x 1080 pixel resize preset",
+        "512 x 512 pixel resize preset",
+        "Fit, fill and stretch resize modes",
+        "JPG, PNG and WebP output",
+        "Adjustable output quality",
+        "Local browser-based image processing"
+    ]
+}
+</script>
+
+<!-- Breadcrumb Structured Data -->
+
+<script type="application/ld+json">
+{
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    "itemListElement": [
+        {
+            "@type": "ListItem",
+            "position": 1,
+            "name": "Home",
+            "item": "https://image-editor-pixel.pages.dev/"
+        },
+        {
+            "@type": "ListItem",
+            "position": 2,
+            "name": "Image Resizer",
+            "item": "https://image-editor-pixel.pages.dev/image-resizer"
+        }
+    ]
+}
+</script>
 
 <style>
+
 * {
     box-sizing: border-box;
     margin: 0;
@@ -58,8 +141,10 @@ header a {
 }
 
 .hero p {
-    color: #64748b;
+    color: #475569;
     line-height: 1.7;
+    max-width: 750px;
+    margin: auto;
 }
 
 .container {
@@ -94,7 +179,7 @@ header a {
 }
 
 .upload-area p {
-    color: #64748b;
+    color: #475569;
     margin: 15px 0;
 }
 
@@ -107,6 +192,7 @@ button {
     font-size: 15px;
     font-weight: bold;
     cursor: pointer;
+    transition: background 0.2s;
 }
 
 button:hover:not(:disabled) {
@@ -116,6 +202,15 @@ button:hover:not(:disabled) {
 button:disabled {
     opacity: 0.5;
     cursor: not-allowed;
+}
+
+button:focus-visible,
+a:focus-visible,
+input:focus-visible,
+select:focus-visible,
+summary:focus-visible {
+    outline: 3px solid #6366f1;
+    outline-offset: 4px;
 }
 
 #fileInput {
@@ -133,6 +228,10 @@ button:disabled {
     display: grid;
     grid-template-columns: 1fr 1fr;
     gap: 15px;
+}
+
+.dimensions > div {
+    min-width: 0;
 }
 
 label {
@@ -186,6 +285,10 @@ input[type="range"] {
     font-size: 13px;
 }
 
+.presets button:hover:not(:disabled) {
+    background: #c7d2fe;
+}
+
 .preview-grid {
     display: grid;
     grid-template-columns: 1fr 1fr;
@@ -217,6 +320,7 @@ input[type="range"] {
     margin-top: 12px;
     font-weight: bold;
     line-height: 1.7;
+    overflow-wrap: anywhere;
 }
 
 .actions {
@@ -227,11 +331,11 @@ input[type="range"] {
 }
 
 #downloadBtn {
-    background: #16a34a;
+    background: #15803d;
 }
 
 #downloadBtn:hover:not(:disabled) {
-    background: #15803d;
+    background: #166534;
 }
 
 #status {
@@ -242,8 +346,10 @@ input[type="range"] {
 }
 
 .hidden {
-    display: none;
+    display: none !important;
 }
+
+/* SEO Content */
 
 .content {
     max-width: 850px;
@@ -253,12 +359,66 @@ input[type="range"] {
 }
 
 .content h2 {
-    margin: 25px 0 15px;
+    margin: 30px 0 15px;
+    font-size: 25px;
+    line-height: 1.4;
 }
 
-.content ol {
-    padding-left: 25px;
+.content h3 {
+    margin: 20px 0 10px;
 }
+
+.content p {
+    margin-bottom: 15px;
+    color: #475569;
+}
+
+.content ol,
+.content ul {
+    padding-left: 25px;
+    margin-bottom: 20px;
+}
+
+.content li {
+    margin-bottom: 7px;
+}
+
+.content a {
+    color: #4338ca;
+}
+
+/* Image Size Table */
+
+.table-wrapper {
+    overflow-x: auto;
+    margin: 20px 0;
+    border: 1px solid #e2e8f0;
+    border-radius: 12px;
+}
+
+.size-table {
+    width: 100%;
+    border-collapse: collapse;
+    background: white;
+}
+
+.size-table th,
+.size-table td {
+    padding: 14px;
+    text-align: left;
+    border-bottom: 1px solid #e2e8f0;
+}
+
+.size-table th {
+    background: #eef2ff;
+    color: #3730a3;
+}
+
+.size-table tr:last-child td {
+    border-bottom: none;
+}
+
+/* FAQs */
 
 details {
     background: white;
@@ -274,8 +434,59 @@ summary {
 }
 
 details p {
-    color: #64748b;
+    color: #475569;
     margin-top: 10px;
+    margin-bottom: 0 !important;
+}
+
+/* Related Tools */
+
+.related-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 15px;
+    margin-top: 20px;
+}
+
+.related-card {
+    display: block;
+    background: white;
+    padding: 20px;
+    border: 1px solid #e2e8f0;
+    border-radius: 12px;
+    text-decoration: none;
+    color: #4f46e5;
+    transition: border-color 0.2s, transform 0.2s;
+}
+
+.related-card:hover {
+    border-color: #818cf8;
+    transform: translateY(-3px);
+}
+
+.related-card strong {
+    font-size: 17px;
+}
+
+.related-card p {
+    font-size: 14px;
+    color: #475569;
+    margin: 8px 0 0;
+}
+
+.all-tools {
+    text-align: center;
+    margin-top: 25px;
+}
+
+.all-tools a {
+    display: inline-block;
+    background: #4f46e5;
+    color: white;
+    padding: 12px 25px;
+    border-radius: 9px;
+    text-decoration: none;
+    font-weight: bold;
 }
 
 footer {
@@ -287,13 +498,22 @@ footer {
 }
 
 footer a {
+    display: inline-block;
     color: #cbd5e1;
     text-decoration: none;
     margin: 8px;
 }
 
+footer a:hover {
+    color: white;
+}
+
+/* Mobile Responsive */
+
 @media(max-width: 600px) {
-    .preview-grid, .actions {
+
+    .preview-grid,
+    .actions {
         grid-template-columns: 1fr;
     }
 
@@ -301,25 +521,72 @@ footer a {
         padding: 15px;
     }
 
+    .settings {
+        padding: 15px;
+    }
+
     header {
         justify-content: center;
     }
+
+    .hero {
+        padding: 35px 20px;
+    }
+
+    .content h2 {
+        font-size: 22px;
+    }
+
+    .preview-card img {
+        height: 220px;
+    }
+
+    .related-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .size-table th,
+    .size-table td {
+        padding: 10px;
+        font-size: 14px;
+    }
 }
+
+@media(prefers-reduced-motion: reduce) {
+
+    * {
+        transition: none !important;
+    }
+
+}
+
 </style>
+
 </head>
 
 <body>
 
 <header>
-    <a href="index.html" class="logo">
+
+    <a href="/" class="logo">
         ◈ Image Editor Pixel
     </a>
-    <a href="index.html">← All Tools</a>
+
+    <a href="/">← All Tools</a>
+
 </header>
 
 <section class="hero">
-    <h1>Image Resizer</h1>
-    <p>Resize your images to any width and height online for free.</p>
+
+    <h1>Free Online Image Resizer</h1>
+
+    <p>
+        Resize images to custom width and height in pixels.
+        Create 1080×1080, 1920×1080, 1280×720 and other
+        image dimensions. Resize JPG, PNG and WebP
+        images online for free without signing up.
+    </p>
+
 </section>
 
 <main class="container">
@@ -328,7 +595,7 @@ footer a {
 
     <div class="upload-area" id="dropArea">
 
-        <div class="upload-icon">↔️</div>
+        <div class="upload-icon" aria-hidden="true">↔️</div>
 
         <h2>Upload Your Image</h2>
 
@@ -337,7 +604,10 @@ footer a {
         <button id="chooseBtn">Select Image</button>
 
         <input type="file" id="fileInput"
+               aria-label="Select image to resize"
                accept="image/jpeg,image/png,image/webp">
+
+        <p>Maximum file size: 20 MB</p>
 
     </div>
 
@@ -350,22 +620,29 @@ footer a {
             <div class="dimensions">
 
                 <div>
+
                     <label for="width">Width (px)</label>
+
                     <input type="number" id="width"
                            min="1" max="4096" step="1">
+
                 </div>
 
                 <div>
+
                     <label for="height">Height (px)</label>
+
                     <input type="number" id="height"
                            min="1" max="4096" step="1">
+
                 </div>
 
             </div>
 
             <div class="lock">
 
-                <input type="checkbox" id="aspectRatio" checked>
+                <input type="checkbox"
+                       id="aspectRatio" checked>
 
                 <label for="aspectRatio">
                     Maintain Aspect Ratio
@@ -410,23 +687,31 @@ footer a {
             <label for="fitMode">Resize Mode</label>
 
             <select id="fitMode">
+
                 <option value="contain">
                     Fit Image - No Cropping
                 </option>
+
                 <option value="cover">
                     Fill Size - Crop Edges
                 </option>
+
                 <option value="stretch">
                     Stretch to Exact Size
                 </option>
+
             </select>
 
             <label for="format">Output Format</label>
 
             <select id="format">
+
                 <option value="image/jpeg">JPG</option>
+
                 <option value="image/png">PNG</option>
+
                 <option value="image/webp">WebP</option>
+
             </select>
 
             <label for="quality">
@@ -442,15 +727,27 @@ footer a {
         <div class="preview-grid">
 
             <div class="preview-card">
+
                 <h3>Original Image</h3>
-                <img id="originalPreview" alt="Original image">
+
+                <img id="originalPreview"
+                     alt="Original image">
+
                 <p id="originalInfo"></p>
+
             </div>
 
             <div class="preview-card">
+
                 <h3>Resized Image</h3>
-                <img id="resizedPreview" alt="Resized image">
-                <p id="resizedInfo">Not resized yet</p>
+
+                <img id="resizedPreview"
+                     alt="Resized image preview">
+
+                <p id="resizedInfo">
+                    Not resized yet
+                </p>
+
             </div>
 
         </div>
@@ -469,66 +766,799 @@ footer a {
 
     </div>
 
-    <p id="status" role="status" aria-live="polite"></p>
+    <p id="status"
+       role="status"
+       aria-live="polite"></p>
 
 </div>
 
 </main>
+
+<!-- SEO CONTENT -->
 
 <section class="content">
 
     <h2>How to Resize an Image Online?</h2>
 
     <ol>
-        <li>Upload your JPG, PNG or WebP image.</li>
-        <li>Enter your desired width and height in pixels.</li>
-        <li>Choose a resize mode and output format.</li>
-        <li>Click Resize Image.</li>
-        <li>Download your resized image.</li>
+
+        <li>
+            Click Select Image to upload your
+            JPG, PNG or WebP photo.
+        </li>
+
+        <li>
+            Enter your desired image width and
+            height in pixels.
+        </li>
+
+        <li>
+            Enable Maintain Aspect Ratio to
+            preserve the original proportions.
+        </li>
+
+        <li>
+            Choose a resize preset or enter
+            custom dimensions.
+        </li>
+
+        <li>
+            Select your preferred resize mode,
+            output format and quality.
+        </li>
+
+        <li>
+            Click Resize Image and preview the result.
+        </li>
+
+        <li>
+            Download your resized image.
+        </li>
+
     </ol>
 
     <h2>Free Online Image Resizer</h2>
 
     <p>
-        Image Editor Pixel allows you to resize photos
-        for social media, websites, online applications
-        and personal projects. Change image dimensions
-        without installing any software.
+        Image Editor Pixel is a free online image
+        resizer that allows you to change image
+        dimensions directly in your browser.
+        Resize photographs, graphics, screenshots
+        and other images without installing
+        additional software.
     </p>
+
+    <p>
+        Whether you need an image for social media,
+        a website, an online application or a
+        personal project, you can enter your
+        preferred width and height in pixels
+        and download the resized result.
+    </p>
+
+    <h2>Resize Image in Pixels</h2>
+
+    <p>
+        Our image resizer supports custom dimensions
+        from 1 to 4096 pixels for both width and
+        height. You can increase or decrease image
+        dimensions depending on your requirements.
+    </p>
+
+    <p>
+        Maintain the original aspect ratio to
+        avoid unwanted distortion, or disable
+        the aspect ratio lock when you need
+        a specific output width and height.
+    </p>
+
+    <h2>Resize Image to 1080×1080 Pixels</h2>
+
+    <p>
+        A 1080×1080 pixel image has a square
+        aspect ratio of 1:1. This size is commonly
+        used for square social media posts,
+        product photographs and digital graphics.
+    </p>
+
+    <p>
+        Upload your image and select the Instagram
+        Post preset. Choose Fit Image to preserve
+        the complete photo or Fill Size to crop
+        the edges and fill the square canvas.
+        Click Resize Image to create your
+        1080×1080 pixel image.
+    </p>
+
+    <h2>Resize Image to 1080×1920 Pixels</h2>
+
+    <p>
+        The 1080×1920 pixel size has a vertical
+        9:16 aspect ratio. It is commonly used
+        for social media stories and vertical
+        mobile content.
+    </p>
+
+    <p>
+        Select the Instagram Story preset to
+        automatically set the image width to
+        1080 pixels and height to 1920 pixels.
+        Preview your resized image before downloading.
+    </p>
+
+    <h2>Resize Image to 1920×1080 Pixels</h2>
+
+    <p>
+        The 1920×1080 pixel resolution is commonly
+        known as Full HD. It has a 16:9 aspect
+        ratio and is useful for desktop wallpapers,
+        presentations and landscape graphics.
+    </p>
+
+    <p>
+        Select the Full HD preset to create a
+        1920×1080 pixel image. Increasing the
+        resolution of a small image does not
+        automatically restore missing details.
+    </p>
+
+    <h2>Resize Image to 1280×720 Pixels</h2>
+
+    <p>
+        The 1280×720 pixel size is a common
+        16:9 resolution for video thumbnails
+        and landscape images.
+    </p>
+
+    <p>
+        Use the YouTube Thumbnail preset to set
+        these dimensions automatically. Choose
+        your preferred resize mode and output
+        format before downloading the image.
+    </p>
+
+    <h2>Resize Image to 512×512 Pixels</h2>
+
+    <p>
+        Resize your image to 512×512 pixels
+        for square graphics, icons, avatars
+        and other digital projects.
+    </p>
+
+    <p>
+        Select the 512 × 512 preset to create
+        a square output image. Use PNG when
+        you need to preserve transparency.
+    </p>
+
+    <h2>Common Image Sizes and Aspect Ratios</h2>
+
+    <div class="table-wrapper">
+
+        <table class="size-table">
+
+            <thead>
+
+                <tr>
+
+                    <th scope="col">Image Type</th>
+
+                    <th scope="col">Dimensions</th>
+
+                    <th scope="col">Aspect Ratio</th>
+
+                </tr>
+
+            </thead>
+
+            <tbody>
+
+                <tr>
+                    <td>Square Post</td>
+                    <td>1080 × 1080</td>
+                    <td>1:1</td>
+                </tr>
+
+                <tr>
+                    <td>Vertical Story</td>
+                    <td>1080 × 1920</td>
+                    <td>9:16</td>
+                </tr>
+
+                <tr>
+                    <td>Video Thumbnail</td>
+                    <td>1280 × 720</td>
+                    <td>16:9</td>
+                </tr>
+
+                <tr>
+                    <td>Social Sharing Image</td>
+                    <td>1200 × 630</td>
+                    <td>40:21</td>
+                </tr>
+
+                <tr>
+                    <td>Full HD Image</td>
+                    <td>1920 × 1080</td>
+                    <td>16:9</td>
+                </tr>
+
+                <tr>
+                    <td>Square Icon</td>
+                    <td>512 × 512</td>
+                    <td>1:1</td>
+                </tr>
+
+            </tbody>
+
+        </table>
+
+    </div>
+
+    <p>
+        These are commonly used image dimensions
+        and available presets in our tool.
+        Platform requirements may change, so
+        check the intended platform's current
+        image guidelines when necessary.
+    </p>
+
+    <h2>Passport Size Photo Resizer</h2>
+
+    <p>
+        If you need to resize a passport-style
+        photograph for an online form, enter
+        the exact pixel dimensions specified
+        by the application website.
+    </p>
+
+    <p>
+        Passport photo requirements vary by
+        country and application. This tool
+        changes image dimensions but does not
+        automatically verify passport photo
+        compliance, physical print dimensions
+        or official biometric requirements.
+    </p>
+
+    <p>
+        Always check the official instructions
+        before submitting your photograph.
+    </p>
+
+    <h2>Resize Photo for Online Applications</h2>
+
+    <p>
+        Many examination registrations, job
+        applications and admission forms require
+        photographs or signatures with specific
+        pixel dimensions and file size limits.
+    </p>
+
+    <p>
+        Use Image Editor Pixel to resize your
+        image according to the required width
+        and height. Choose the correct output
+        format before downloading.
+    </p>
+
+    <p>
+        If your application also requires a
+        maximum file size such as 20KB, 50KB,
+        100KB or 200KB, use our
+        <a href="/image-compressor">
+            free image compressor
+        </a>
+        to reduce the file size.
+        Check the final pixel dimensions again
+        because compression may change them.
+    </p>
+
+    <h2>Understanding Image Resize Modes</h2>
+
+    <h3>Fit Image - No Cropping</h3>
+
+    <p>
+        Fit mode keeps the complete original
+        image visible while maintaining its
+        proportions. If the output aspect ratio
+        differs from the original image, empty
+        space may appear around the image.
+    </p>
+
+    <p>
+        Empty areas are white for JPG output
+        and may remain transparent in PNG
+        or WebP output.
+    </p>
+
+    <h3>Fill Size - Crop Edges</h3>
+
+    <p>
+        Fill mode scales the image to cover
+        the entire output canvas without
+        stretching its proportions. Parts
+        of the image may be cropped when
+        the aspect ratios are different.
+    </p>
+
+    <h3>Stretch to Exact Size</h3>
+
+    <p>
+        Stretch mode changes the image width
+        and height independently to match
+        the requested dimensions. This can
+        distort the image when the original
+        and output aspect ratios are different.
+    </p>
+
+    <h2>Resize JPG, PNG and WebP Images</h2>
+
+    <h3>JPG Image Resizer</h3>
+
+    <p>
+        JPG is commonly used for photographs
+        and online applications. Resize JPG
+        images and adjust the output quality
+        to balance visual detail and file size.
+    </p>
+
+    <h3>PNG Image Resizer</h3>
+
+    <p>
+        PNG supports transparent backgrounds
+        and lossless image encoding. It is
+        useful for logos, icons and graphics.
+        Resizing can still change image details
+        even when the output uses lossless encoding.
+    </p>
+
+    <h3>WebP Image Resizer</h3>
+
+    <p>
+        WebP is a modern image format that
+        can provide efficient compression
+        for websites and digital content.
+        Choose WebP output when it is supported
+        by your browser and intended application.
+    </p>
+
+    <h2>Resize Images While Preserving Quality</h2>
+
+    <p>
+        Our image resizer uses browser-based
+        image smoothing to produce resized
+        images. Maintaining the aspect ratio
+        helps avoid unwanted stretching.
+    </p>
+
+    <p>
+        Reducing image dimensions removes
+        some pixel information. Increasing
+        dimensions creates additional pixels
+        through interpolation but cannot
+        restore missing original details.
+    </p>
+
+    <p>
+        You can use our
+        <a href="/image-enhancer">
+            HD Image Enhancer
+        </a>
+        to adjust brightness, contrast,
+        saturation and sharpness when needed.
+    </p>
+
+    <h2>Why Use Image Editor Pixel?</h2>
+
+    <ul>
+
+        <li>Free online image resizing.</li>
+
+        <li>No account or registration required.</li>
+
+        <li>Custom width and height in pixels.</li>
+
+        <li>Maintain original image aspect ratio.</li>
+
+        <li>Quick social media resize presets.</li>
+
+        <li>Fit, fill and stretch resize modes.</li>
+
+        <li>JPG, PNG and WebP support.</li>
+
+        <li>Adjustable output quality.</li>
+
+        <li>Original and resized image previews.</li>
+
+        <li>Output dimensions up to 4096 pixels per side.</li>
+
+        <li>Mobile and desktop browser support.</li>
+
+        <li>Local image processing for privacy.</li>
+
+    </ul>
+
+    <h2>Private Browser-Based Image Resizing</h2>
+
+    <p>
+        The image resizing process takes place
+        locally inside your browser. Your
+        selected image is not uploaded to
+        our server by the resizing tool.
+    </p>
+
+    <p>
+        Read our
+        <a href="/privacy-policy">
+            Privacy Policy
+        </a>
+        for more information about the website.
+    </p>
+
+    <!-- Frequently Asked Questions -->
 
     <h2>Frequently Asked Questions</h2>
 
     <details>
-        <summary>Can I resize images for Instagram?</summary>
+
+        <summary>
+            How do I resize an image online?
+        </summary>
+
         <p>
-            Yes. Use the Instagram Post or Story presets
-            to create commonly used image dimensions.
+            Upload your image, enter the desired
+            width and height in pixels, choose
+            a resize mode and click Resize Image.
+            Download the result when it is ready.
         </p>
+
     </details>
 
     <details>
-        <summary>What is aspect ratio?</summary>
+
+        <summary>
+            Can I resize an image to 1080×1080 pixels?
+        </summary>
+
         <p>
-            Aspect ratio is the relationship between
-            image width and height. Maintaining it helps
-            prevent unwanted stretching.
+            Yes. Select the Instagram Post preset
+            or enter 1080 for both width and
+            height. Disable the aspect ratio
+            lock when entering independent
+            custom dimensions.
         </p>
+
     </details>
 
     <details>
-        <summary>Does resizing improve image quality?</summary>
+
+        <summary>
+            How do I resize an image to 1920×1080?
+        </summary>
+
         <p>
-            Increasing image dimensions does not
-            automatically restore missing image details.
+            Select the Full HD preset.
+            The tool will automatically set
+            the width to 1920 pixels and
+            height to 1080 pixels.
         </p>
+
     </details>
 
     <details>
-        <summary>Are my images uploaded to a server?</summary>
+
+        <summary>
+            Can I resize an image for Instagram?
+        </summary>
+
         <p>
-            No. Images are processed locally in your browser.
+            Yes. Use the Instagram Post preset
+            for square 1080×1080 images or the
+            Instagram Story preset for vertical
+            1080×1920 images.
         </p>
+
     </details>
+
+    <details>
+
+        <summary>
+            Can I resize a YouTube thumbnail?
+        </summary>
+
+        <p>
+            Yes. Select the YouTube Thumbnail
+            preset to create an image with
+            1280×720 pixel dimensions.
+            Check the platform's current
+            requirements before uploading.
+        </p>
+
+    </details>
+
+    <details>
+
+        <summary>
+            What is image aspect ratio?
+        </summary>
+
+        <p>
+            Aspect ratio describes the relationship
+            between image width and height.
+            Maintaining the original aspect ratio
+            helps prevent unwanted stretching.
+        </p>
+
+    </details>
+
+    <details>
+
+        <summary>
+            Can I resize an image without cropping?
+        </summary>
+
+        <p>
+            Yes. Select Fit Image - No Cropping.
+            The complete image will remain visible,
+            although empty space may appear around
+            it when the output aspect ratio differs.
+        </p>
+
+    </details>
+
+    <details>
+
+        <summary>
+            Can I resize a passport-size photo?
+        </summary>
+
+        <p>
+            You can enter the pixel dimensions
+            required by your application.
+            The tool does not automatically
+            verify official passport photo
+            or biometric requirements.
+        </p>
+
+    </details>
+
+    <details>
+
+        <summary>
+            Can I resize images without losing quality?
+        </summary>
+
+        <p>
+            Maintaining aspect ratio helps
+            prevent distortion, but changing
+            image dimensions can affect detail.
+            Higher output quality may preserve
+            more visual information in JPG
+            and WebP files.
+        </p>
+
+    </details>
+
+    <details>
+
+        <summary>
+            Does increasing image size improve quality?
+        </summary>
+
+        <p>
+            Increasing image dimensions does
+            not automatically restore missing
+            details. Small images may appear
+            blurry when enlarged significantly.
+        </p>
+
+    </details>
+
+    <details>
+
+        <summary>
+            What image formats are supported?
+        </summary>
+
+        <p>
+            The image resizer supports JPG,
+            JPEG, PNG and WebP images.
+            You can also choose a different
+            supported output format.
+        </p>
+
+    </details>
+
+    <details>
+
+        <summary>
+            What is the maximum upload size?
+        </summary>
+
+        <p>
+            You can select an image up to
+            20 MB. Output width and height
+            must each be between 1 and
+            4096 pixels.
+        </p>
+
+    </details>
+
+    <details>
+
+        <summary>
+            Can I reduce image size in KB?
+        </summary>
+
+        <p>
+            Reducing image dimensions may
+            reduce file size. For a specific
+            target file size in KB, use our
+            <a href="/image-compressor">
+                Image Compressor
+            </a>.
+        </p>
+
+    </details>
+
+    <details>
+
+        <summary>
+            Are my images uploaded to a server?
+        </summary>
+
+        <p>
+            No. The resizing tool processes
+            your selected image locally
+            inside your browser.
+        </p>
+
+    </details>
+
+    <details>
+
+        <summary>
+            Is this image resizer free?
+        </summary>
+
+        <p>
+            Yes. Image Editor Pixel provides
+            free image resizing without
+            requiring an account or
+            paid subscription.
+        </p>
+
+    </details>
+
+    <details>
+
+        <summary>
+            Can I resize images on my mobile phone?
+        </summary>
+
+        <p>
+            Yes. The image resizer is designed
+            for modern mobile and desktop
+            browsers with JavaScript enabled.
+        </p>
+
+    </details>
+
+    <details>
+
+        <summary>
+            What does Reset Size do?
+        </summary>
+
+        <p>
+            Reset Size restores the original
+            image proportions within the
+            supported 4096-pixel dimension limit
+            and clears the previous resized result.
+        </p>
+
+    </details>
+
+    <!-- Related Tools -->
+
+    <h2>Explore More Free Image Tools</h2>
+
+    <div class="related-grid">
+
+        <a href="/image-compressor"
+           class="related-card">
+
+            <strong>📦 Image Compressor</strong>
+
+            <p>
+                Reduce image file size to
+                20KB, 50KB, 100KB or custom sizes.
+            </p>
+
+        </a>
+
+        <a href="/image-to-pdf"
+           class="related-card">
+
+            <strong>📄 Image to PDF</strong>
+
+            <p>
+                Convert your photographs
+                into PDF documents.
+            </p>
+
+        </a>
+
+        <a href="/image-enhancer"
+           class="related-card">
+
+            <strong>✨ HD Image Enhancer</strong>
+
+            <p>
+                Adjust image sharpness,
+                brightness and colors.
+            </p>
+
+        </a>
+
+        <a href="/jpg-to-png"
+           class="related-card">
+
+            <strong>🖼️ JPG to PNG</strong>
+
+            <p>
+                Convert JPG images
+                into PNG format.
+            </p>
+
+        </a>
+
+        <a href="/png-to-jpg"
+           class="related-card">
+
+            <strong>🔄 PNG to JPG</strong>
+
+            <p>
+                Convert PNG images
+                into JPG files.
+            </p>
+
+        </a>
+
+        <a href="/background-remover"
+           class="related-card">
+
+            <strong>✂️ Background Remover</strong>
+
+            <p>
+                Remove unwanted
+                image backgrounds.
+            </p>
+
+        </a>
+
+        <a href="/watermark-remover"
+           class="related-card">
+
+            <strong>🪄 Watermark Remover</strong>
+
+            <p>
+                Restore small areas of images
+                you own or have permission to edit.
+            </p>
+
+        </a>
+
+    </div>
+
+    <div class="all-tools">
+
+        <a href="/">
+            Explore All Image Tools →
+        </a>
+
+    </div>
 
 </section>
 
@@ -536,13 +1566,22 @@ footer a {
 
     <h3>Image Editor Pixel</h3>
 
-    <a href="index.html">Home</a>
-    <a href="about.html">About Us</a>
-    <a href="contact.html">Contact Us</a>
-    <a href="privacy-policy.html">Privacy Policy</a>
-    <a href="terms.html">Terms</a>
+    <a href="/">Home</a>
 
-    <p>© 2026 Image Editor Pixel. All Rights Reserved.</p>
+    <a href="/about">About Us</a>
+
+    <a href="/contact">Contact Us</a>
+
+    <a href="/privacy-policy">Privacy Policy</a>
+
+    <a href="/terms">Terms</a>
+
+    <a href="/disclaimer">Disclaimer</a>
+
+    <p>
+        © 2026 Image Editor Pixel.
+        All Rights Reserved.
+    </p>
 
 </footer>
 
@@ -560,130 +1599,241 @@ let busy = false;
 
 const MAX_SIZE = 4096;
 
+
+// SELECT IMAGE
+
 $("chooseBtn").onclick = () => {
+
     $("fileInput").click();
+
 };
+
 
 $("fileInput").onchange = async event => {
+
     await loadImage(event.target.files[0]);
+
     event.target.value = "";
+
 };
+
+
+// DRAG AND DROP
 
 $("dropArea").ondragover = event => {
+
     event.preventDefault();
+
     $("dropArea").classList.add("active");
+
 };
+
 
 $("dropArea").ondragleave = () => {
+
     $("dropArea").classList.remove("active");
+
 };
 
+
 $("dropArea").ondrop = async event => {
+
     event.preventDefault();
+
     $("dropArea").classList.remove("active");
+
     await loadImage(event.dataTransfer.files[0]);
+
 };
+
+
+// FORMAT FILE SIZE
 
 function formatBytes(bytes) {
 
     if (bytes < 1024) {
+
         return bytes + " B";
+
     }
 
     if (bytes < 1048576) {
+
         return (bytes / 1024).toFixed(2) + " KB";
+
     }
 
     return (bytes / 1048576).toFixed(2) + " MB";
+
 }
+
+
+// CLEAR RESULT
 
 function clearResult() {
 
     if (resizedURL) {
+
         URL.revokeObjectURL(resizedURL);
+
     }
 
     resizedURL = null;
+
     resizedBlob = null;
 
     $("resizedPreview").removeAttribute("src");
 
-    $("resizedInfo").textContent = "Not resized yet";
+    $("resizedInfo").textContent =
+        "Not resized yet";
 
     $("downloadBtn").disabled = true;
+
 }
+
+
+// UPDATE QUALITY
 
 function updateQuality() {
 
-    const png = $("format").value === "image/png";
+    const png =
+        $("format").value === "image/png";
 
     $("quality").disabled = busy || png;
 
     $("qualityValue").textContent = png
+
         ? "Lossless PNG"
+
         : $("quality").value + "%";
+
 }
+
+
+// PROCESSING STATE
 
 function setBusy(value) {
 
     busy = value;
 
     [
-        "chooseBtn", "fileInput", "width",
-        "height", "aspectRatio", "format",
-        "fitMode", "resizeBtn", "resetBtn"
+
+        "chooseBtn",
+
+        "fileInput",
+
+        "width",
+
+        "height",
+
+        "aspectRatio",
+
+        "format",
+
+        "fitMode",
+
+        "resizeBtn",
+
+        "resetBtn"
+
     ].forEach(id => {
+
         $(id).disabled = value;
+
     });
 
-    document.querySelectorAll("[data-w]").forEach(button => {
-        button.disabled = value;
-    });
+    document.querySelectorAll("[data-w]")
+        .forEach(button => {
+
+            button.disabled = value;
+
+        });
 
     updateQuality();
 
-    $("downloadBtn").disabled = value || !resizedBlob;
+    $("downloadBtn").disabled =
+        value || !resizedBlob;
+
 }
+
+
+// RESET DIMENSIONS
 
 function resetDimensions() {
 
     if (!originalImage) return;
 
     const scale = Math.min(
+
         1,
+
         MAX_SIZE / Math.max(
+
             originalImage.naturalWidth,
+
             originalImage.naturalHeight
+
         )
+
     );
 
     $("width").value = Math.max(
+
         1,
-        Math.round(originalImage.naturalWidth * scale)
+
+        Math.round(
+            originalImage.naturalWidth * scale
+        )
+
     );
 
     $("height").value = Math.max(
+
         1,
-        Math.round(originalImage.naturalHeight * scale)
+
+        Math.round(
+            originalImage.naturalHeight * scale
+        )
+
     );
 
     $("aspectRatio").checked = true;
 
     clearResult();
+
 }
+
+
+// LOAD IMAGE
 
 async function loadImage(file) {
 
     if (!file || busy) return;
 
-    if (!["image/jpeg", "image/png", "image/webp"].includes(file.type)) {
-        $("status").textContent = "Please select a JPG, PNG or WebP image.";
+    if (![
+
+        "image/jpeg",
+
+        "image/png",
+
+        "image/webp"
+
+    ].includes(file.type)) {
+
+        $("status").textContent =
+            "Please select a JPG, PNG or WebP image.";
+
         return;
+
     }
 
     if (file.size > 20 * 1024 * 1024) {
-        $("status").textContent = "Maximum upload size is 20 MB.";
+
+        $("status").textContent =
+            "Maximum upload size is 20 MB.";
+
         return;
+
     }
 
     setBusy(true);
@@ -695,26 +1845,38 @@ async function loadImage(file) {
         const img = new Image();
 
         await new Promise((resolve, reject) => {
+
             img.onload = resolve;
+
             img.onerror = reject;
+
             img.src = url;
+
         });
 
         if (originalURL) {
+
             URL.revokeObjectURL(originalURL);
+
         }
 
         originalImage = img;
+
         originalFile = file;
+
         originalURL = url;
 
-        ratio = img.naturalWidth / img.naturalHeight;
+        ratio =
+            img.naturalWidth / img.naturalHeight;
 
         $("originalPreview").src = url;
 
         $("originalInfo").textContent =
+
             img.naturalWidth + " × " +
+
             img.naturalHeight + " px • " +
+
             formatBytes(file.size);
 
         $("format").value = file.type;
@@ -723,19 +1885,26 @@ async function loadImage(file) {
 
         $("editorPanel").classList.remove("hidden");
 
-        $("status").textContent = "Image ready to resize.";
+        $("status").textContent =
+            "Image ready to resize.";
 
     } catch (error) {
 
         URL.revokeObjectURL(url);
 
-        $("status").textContent = "Unable to open this image.";
+        $("status").textContent =
+            "Unable to open this image.";
 
     } finally {
 
         setBusy(false);
+
     }
+
 }
+
+
+// MAINTAIN ASPECT RATIO
 
 function syncDimensions(changed) {
 
@@ -748,68 +1917,117 @@ function syncDimensions(changed) {
         if (value > 0 && Number.isFinite(value)) {
 
             let w = changed === "width"
-                ? value : value * ratio;
+
+                ? value
+
+                : value * ratio;
 
             let h = changed === "height"
-                ? value : value / ratio;
+
+                ? value
+
+                : value / ratio;
 
             const scale = Math.min(
-                1, MAX_SIZE / Math.max(w, h)
+
+                1,
+
+                MAX_SIZE / Math.max(w, h)
+
             );
 
             $("width").value = Math.max(
-                1, Math.round(w * scale)
+
+                1,
+
+                Math.round(w * scale)
+
             );
 
             $("height").value = Math.max(
-                1, Math.round(h * scale)
+
+                1,
+
+                Math.round(h * scale)
+
             );
+
         }
+
     }
 
     clearResult();
+
 }
 
-$("width").oninput = () => syncDimensions("width");
 
-$("height").oninput = () => syncDimensions("height");
+$("width").oninput = () =>
+    syncDimensions("width");
+
+
+$("height").oninput = () =>
+    syncDimensions("height");
+
 
 $("aspectRatio").onchange = () => {
+
     syncDimensions("width");
+
 };
+
 
 $("resetBtn").onclick = resetDimensions;
 
+
+// QUALITY SETTINGS
+
 $("quality").oninput = () => {
+
     updateQuality();
+
     clearResult();
+
 };
 
+
 $("format").onchange = () => {
+
     updateQuality();
+
     clearResult();
+
 };
+
 
 $("fitMode").onchange = clearResult;
 
-document.querySelectorAll("[data-w]").forEach(button => {
 
-    button.onclick = () => {
+// QUICK RESIZE PRESETS
 
-        $("aspectRatio").checked = false;
+document.querySelectorAll("[data-w]")
+    .forEach(button => {
 
-        $("width").value = button.dataset.w;
+        button.onclick = () => {
 
-        $("height").value = button.dataset.h;
+            $("aspectRatio").checked = false;
 
-        $("fitMode").value = "cover";
+            $("width").value = button.dataset.w;
 
-        clearResult();
+            $("height").value = button.dataset.h;
 
-        $("status").textContent =
-            "Preset selected. Fill mode may crop image edges.";
-    };
-});
+            $("fitMode").value = "cover";
+
+            clearResult();
+
+            $("status").textContent =
+                "Preset selected. Fill mode may crop image edges.";
+
+        };
+
+    });
+
+
+// RESIZE IMAGE
 
 $("resizeBtn").onclick = async () => {
 
@@ -819,95 +2037,167 @@ $("resizeBtn").onclick = async () => {
 
     const height = Number($("height").value);
 
-    if (!Number.isInteger(width)
-        || !Number.isInteger(height)
-        || width < 1 || height < 1
-        || width > MAX_SIZE || height > MAX_SIZE) {
+    if (
+
+        !Number.isInteger(width) ||
+
+        !Number.isInteger(height) ||
+
+        width < 1 ||
+
+        height < 1 ||
+
+        width > MAX_SIZE ||
+
+        height > MAX_SIZE
+
+    ) {
 
         $("status").textContent =
             "Enter valid dimensions between 1 and 4096 pixels.";
 
         return;
+
     }
 
     clearResult();
 
     setBusy(true);
 
-    $("status").textContent = "Resizing your image...";
+    $("status").textContent =
+        "Resizing your image...";
 
-    const canvas = document.createElement("canvas");
+    const canvas =
+        document.createElement("canvas");
 
     try {
 
         canvas.width = width;
+
         canvas.height = height;
 
         const ctx = canvas.getContext("2d");
 
         if (!ctx) {
+
             throw new Error("Canvas unavailable");
+
         }
 
         ctx.imageSmoothingEnabled = true;
+
         ctx.imageSmoothingQuality = "high";
 
         const format = $("format").value;
 
-        const quality = Number($("quality").value) / 100;
+        const quality =
+            Number($("quality").value) / 100;
 
         const mode = $("fitMode").value;
 
         if (format === "image/jpeg") {
+
             ctx.fillStyle = "#ffffff";
-            ctx.fillRect(0, 0, width, height);
+
+            ctx.fillRect(
+
+                0,
+
+                0,
+
+                width,
+
+                height
+
+            );
+
         }
 
         const iw = originalImage.naturalWidth;
+
         const ih = originalImage.naturalHeight;
 
         if (mode === "stretch") {
 
             ctx.drawImage(
-                originalImage, 0, 0, width, height
+
+                originalImage,
+
+                0,
+
+                0,
+
+                width,
+
+                height
+
             );
 
         } else {
 
             const scale = mode === "cover"
+
                 ? Math.max(width / iw, height / ih)
+
                 : Math.min(width / iw, height / ih);
 
             const dw = iw * scale;
+
             const dh = ih * scale;
 
             const x = (width - dw) / 2;
+
             const y = (height - dh) / 2;
 
             ctx.drawImage(
-                originalImage, x, y, dw, dh
+
+                originalImage,
+
+                x,
+
+                y,
+
+                dw,
+
+                dh
+
             );
+
         }
 
-        resizedBlob = await new Promise((resolve, reject) => {
+        resizedBlob = await new Promise(
+            (resolve, reject) => {
 
-            canvas.toBlob(blob => {
+                canvas.toBlob(blob => {
 
-                if (!blob || blob.type !== format) {
-                    reject(new Error("Unsupported format"));
-                } else {
-                    resolve(blob);
-                }
+                    if (!blob || blob.type !== format) {
 
-            }, format, quality);
-        });
+                        reject(
+                            new Error("Unsupported format")
+                        );
 
-        resizedURL = URL.createObjectURL(resizedBlob);
+                    } else {
+
+                        resolve(blob);
+
+                    }
+
+                }, format, quality);
+
+            }
+        );
+
+        resizedURL =
+            URL.createObjectURL(resizedBlob);
 
         $("resizedPreview").src = resizedURL;
 
         $("resizedInfo").textContent =
-            width + " × " + height + " px • " +
+
+            width + " × " +
+
+            height + " px • " +
+
             formatBytes(resizedBlob.size);
 
         $("status").textContent =
@@ -925,20 +2215,30 @@ $("resizeBtn").onclick = async () => {
     } finally {
 
         canvas.width = 0;
+
         canvas.height = 0;
 
         setBusy(false);
+
     }
+
 };
+
+
+// DOWNLOAD IMAGE
 
 $("downloadBtn").onclick = () => {
 
     if (!resizedBlob || busy) return;
 
     const extensions = {
+
         "image/jpeg": "jpg",
+
         "image/png": "png",
+
         "image/webp": "webp"
+
     };
 
     const link = document.createElement("a");
@@ -946,7 +2246,9 @@ $("downloadBtn").onclick = () => {
     link.href = resizedURL;
 
     link.download =
+
         "Image-Editor-Pixel-Resized." +
+
         extensions[resizedBlob.type];
 
     document.body.appendChild(link);
@@ -954,6 +2256,7 @@ $("downloadBtn").onclick = () => {
     link.click();
 
     link.remove();
+
 };
 
 </script>
