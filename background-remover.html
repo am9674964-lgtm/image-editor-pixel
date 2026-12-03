@@ -5,424 +5,467 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-<title>Free AI Background Remover Online | Image Editor Pixel</title>
-
-<meta name="description" content="Remove image backgrounds online with AI. Create transparent PNG images, change photo backgrounds and download your edited images for free.">
-
+<title>Free AI Background Remover Online - Remove & Change Photo Background</title>
+<meta name="description" content="Remove image backgrounds with AI, create transparent PNG images, refine edges, erase and restore details, and change photo backgrounds online for free.">
 <meta name="robots" content="index, follow">
-
 <link rel="canonical" href="https://image-editor-pixel.pages.dev/background-remover">
 
-<style>
+<meta property="og:type" content="website">
+<meta property="og:title" content="Free AI Background Remover - Image Editor Pixel">
+<meta property="og:description" content="Remove and change photo backgrounds with AI and advanced editing tools.">
+<meta property="og:url" content="https://image-editor-pixel.pages.dev/background-remover">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="Free AI Background Remover">
+<meta name="twitter:description" content="Create transparent images and customize photo backgrounds online.">
+<meta name="theme-color" content="#4f46e5">
 
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebApplication",
+  "name": "AI Background Remover",
+  "url": "https://image-editor-pixel.pages.dev/background-remover",
+  "description": "Browser-based AI background removal and photo background editing.",
+  "applicationCategory": "MultimediaApplication",
+  "operatingSystem": "Any",
+  "browserRequirements": "Requires JavaScript and a modern browser",
+  "offers": {
+    "@type": "Offer",
+    "price": "0",
+    "priceCurrency": "USD"
+  }
+}
+</script>
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    {
+      "@type": "ListItem",
+      "position": 1,
+      "name": "Home",
+      "item": "https://image-editor-pixel.pages.dev/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 2,
+      "name": "Background Remover",
+      "item": "https://image-editor-pixel.pages.dev/background-remover"
+    }
+  ]
+}
+</script>
+
+<style>
 * {
     box-sizing: border-box;
-    margin: 0;
-    padding: 0;
 }
 
 body {
+    margin: 0;
     font-family: Arial, sans-serif;
     background: #f8fafc;
     color: #172033;
+    line-height: 1.6;
+}
+
+[hidden] {
+    display: none !important;
+}
+
+a {
+    color: #4f46e5;
+}
+
+button, input, select {
+    font: inherit;
+}
+
+button, select, input {
+    min-width: 0;
+}
+
+button {
+    border: 0;
+    border-radius: 9px;
+    padding: 11px 16px;
+    background: #4f46e5;
+    color: white;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+button:hover:not(:disabled) {
+    filter: brightness(1.12);
+}
+
+button:disabled {
+    opacity: .45;
+    cursor: not-allowed;
+}
+
+:focus-visible {
+    outline: 3px solid #818cf8;
+    outline-offset: 3px;
 }
 
 header {
-    background: white;
-    padding: 20px 6%;
-    border-bottom: 1px solid #e2e8f0;
     display: flex;
     justify-content: space-between;
     align-items: center;
     flex-wrap: wrap;
     gap: 15px;
+    padding: 18px 6%;
+    background: white;
+    border-bottom: 1px solid #e2e8f0;
 }
 
 header a {
-    color: #475569;
     text-decoration: none;
 }
 
 .logo {
-    font-size: 24px;
+    font-size: 23px;
     font-weight: bold;
-    color: #4f46e5;
 }
 
 .hero {
     text-align: center;
-    padding: 50px 20px;
-    background: linear-gradient(
-        135deg, #eef2ff, #ecfdf5
-    );
+    padding: 42px 18px;
+    background: linear-gradient(135deg,#eef2ff,#ecfdf5);
 }
 
 .hero h1 {
-    font-size: clamp(28px, 5vw, 42px);
-    margin-bottom: 15px;
+    font-size: clamp(27px,5vw,44px);
+    line-height: 1.2;
+    margin: 0 0 15px;
 }
 
 .hero p {
-    color: #64748b;
-    line-height: 1.7;
-    max-width: 750px;
+    max-width: 760px;
     margin: auto;
+    color: #475569;
+}
+
+.features {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-top: 20px;
+}
+
+.features span {
+    padding: 5px 12px;
+    background: white;
+    border-radius: 20px;
+    font-size: 13px;
+    color: #3730a3;
 }
 
 .container {
-    max-width: 1100px;
-    margin: 30px auto;
-    padding: 0 20px;
+    max-width: 1200px;
+    margin: 25px auto;
+    padding: 0 14px;
 }
 
-.editor {
-    background: white;
-    padding: 25px;
-    border: 1px solid #e2e8f0;
-    border-radius: 20px;
-    box-shadow: 0 5px 25px #00000008;
-}
-
-.upload-area {
+.upload {
     border: 2px dashed #818cf8;
-    background: #f5f3ff;
+    border-radius: 18px;
+    background: white;
     text-align: center;
-    padding: 45px 15px;
-    border-radius: 16px;
+    padding: 48px 15px;
 }
 
-.upload-area.active {
-    background: #ddd6fe;
+.upload.active {
+    background: #eef2ff;
 }
 
 .upload-icon {
-    font-size: 50px;
-    margin-bottom: 15px;
+    font-size: 45px;
 }
 
-.upload-area p {
-    color: #64748b;
-    margin: 15px 0;
-    line-height: 1.7;
-}
-
-button {
-    background: #4f46e5;
-    color: white;
-    border: none;
-    padding: 14px 22px;
-    border-radius: 9px;
-    font-size: 15px;
-    font-weight: bold;
-    cursor: pointer;
-    transition: 0.2s;
-}
-
-button:hover:not(:disabled) {
-    background: #4338ca;
-}
-
-button:disabled {
-    opacity: 0.5;
-    cursor: not-allowed;
-}
-
-#fileInput {
-    display: none;
+.studio {
+    background: #111827;
+    color: #f8fafc;
+    padding: 18px;
+    border-radius: 18px;
 }
 
 .toolbar {
     display: flex;
-    justify-content: flex-end;
     flex-wrap: wrap;
-    gap: 10px;
-    margin-bottom: 20px;
+    align-items: center;
+    gap: 8px;
+    margin-bottom: 14px;
 }
 
-.secondary-btn {
-    background: #eef2ff;
-    color: #4f46e5;
-    border: 1px solid #c7d2fe;
+.secondary {
+    background: #334155;
 }
 
-.secondary-btn:hover:not(:disabled) {
-    background: #e0e7ff;
+.danger {
+    background: #7f1d1d;
 }
 
-.delete-btn {
-    background: #fee2e2;
-    color: #dc2626;
-    border: 1px solid #fecaca;
-}
-
-.delete-btn:hover:not(:disabled) {
-    background: #fecaca;
+.engine {
+    margin-left: auto;
+    color: #86efac;
+    font-size: 12px;
 }
 
 .preview-grid {
     display: grid;
-    grid-template-columns: 1fr 1fr;
-    gap: 20px;
-}
-
-.preview-card {
-    border: 1px solid #e2e8f0;
-    border-radius: 14px;
-    padding: 15px;
-    text-align: center;
-    min-width: 0;
-}
-
-.preview-card h3 {
-    margin-bottom: 15px;
-    font-size: 18px;
-}
-
-.preview-box {
-    height: 380px;
-    border-radius: 10px;
-    overflow: hidden;
-    display: grid;
-    place-items: center;
-    background: #f1f5f9;
-}
-
-.checker {
-    background-color: white;
-    background-image:
-        linear-gradient(
-            45deg, #ddd 25%, transparent 25%
-        ),
-        linear-gradient(
-            -45deg, #ddd 25%, transparent 25%
-        ),
-        linear-gradient(
-            45deg, transparent 75%, #ddd 75%
-        ),
-        linear-gradient(
-            -45deg, transparent 75%, #ddd 75%
-        );
-
-    background-size: 20px 20px;
-
-    background-position:
-        0 0,
-        0 10px,
-        10px -10px,
-        -10px 0;
-}
-
-.preview-box img {
-    width: 100%;
-    height: 100%;
-    object-fit: contain;
-    min-height: 0;
-}
-
-.preview-card p {
-    margin-top: 12px;
-    font-size: 14px;
-    color: #64748b;
-    line-height: 1.7;
-}
-
-#placeholder {
-    color: #64748b;
-    padding: 20px;
-}
-
-.placeholder-icon {
-    font-size: 45px;
-    margin-bottom: 10px;
-}
-
-.settings {
-    margin-top: 25px;
-    padding: 20px;
-    background: #f8fafc;
-    border: 1px solid #e2e8f0;
-    border-radius: 12px;
-}
-
-.settings h3 {
-    margin-bottom: 15px;
-}
-
-.settings-description {
-    color: #64748b;
-    font-size: 14px;
-    line-height: 1.7;
-    margin-top: 10px;
-}
-
-select {
-    width: 100%;
-    background: white;
-    color: #172033;
-    padding: 13px;
-    border: 1px solid #cbd5e1;
-    border-radius: 9px;
-    font-size: 15px;
-}
-
-select:focus {
-    outline: 2px solid #818cf8;
-}
-
-.colors {
-    display: flex;
-    flex-wrap: wrap;
-    align-items: center;
+    grid-template-columns: minmax(0,1fr) minmax(0,1fr);
     gap: 12px;
 }
 
-.color-btn {
-    width: 46px;
-    height: 46px;
-    border: 2px solid #cbd5e1;
-    border-radius: 10px;
-    padding: 0;
+.preview-card {
+    background: #1e293b;
+    border: 1px solid #334155;
+    padding: 10px;
+    border-radius: 12px;
+    min-width: 0;
 }
 
-.color-btn.selected {
-    outline: 3px solid #4f46e5;
-    outline-offset: 3px;
+.preview-card h2 {
+    font-size: 15px;
+    margin: 0 0 10px;
+    text-align: center;
 }
 
-.color-btn:hover:not(:disabled) {
-    opacity: 0.8;
+.preview-box {
+    height: clamp(160px,32vh,350px);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+    border-radius: 7px;
+    position: relative;
+}
+
+.checker {
+    background-color: #fff;
+    background-image: conic-gradient(
+        #ddd 25%,#fff 0 50%,
+        #ddd 0 75%,#fff 0
+    );
+    background-size: 20px 20px;
+}
+
+.preview-box canvas {
+    display: block;
+    max-width: 100%;
+    max-height: 100%;
+    width: auto;
+    height: auto;
+    transform-origin: center;
+}
+
+#liveCanvas {
+    touch-action: none;
+}
+
+#placeholder {
+    color: #334155;
+    text-align: center;
+    padding: 12px;
+    font-size: 13px;
+}
+
+.info {
+    font-size: 12px;
+    color: #cbd5e1;
+    text-align: center;
+    margin: 8px 0 0;
+}
+
+.zoom-bar {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 8px;
+    padding: 12px 0;
+}
+
+.controls-scroll {
+    max-height: clamp(220px,35vh,400px);
+    overflow-y: auto;
+    overscroll-behavior-y: contain;
+    padding-right: 5px;
+    scrollbar-color: #64748b #1e293b;
+}
+
+.control-card {
+    background: #1e293b;
+    border: 1px solid #334155;
+    border-radius: 12px;
+    padding: 16px;
+    margin-bottom: 12px;
+}
+
+.control-card h3 {
+    font-size: 16px;
+    margin: 0 0 12px;
+}
+
+.control-card p {
+    font-size: 13px;
+    color: #cbd5e1;
+}
+
+.control-grid {
+    display: grid;
+    grid-template-columns: repeat(2,minmax(0,1fr));
+    gap: 14px;
+}
+
+label {
+    display: block;
+    font-size: 13px;
+    margin-bottom: 6px;
+}
+
+select, input[type="text"] {
+    width: 100%;
+    padding: 10px;
+    background: #0f172a;
+    color: white;
+    border: 1px solid #475569;
+    border-radius: 8px;
+}
+
+input[type="range"] {
+    width: 100%;
+    accent-color: #818cf8;
 }
 
 input[type="color"] {
-    width: 55px;
-    height: 46px;
-    border: 1px solid #cbd5e1;
-    border-radius: 8px;
-    background: white;
+    width: 52px;
+    height: 38px;
+    border: 1px solid #64748b;
+    background: #334155;
+    border-radius: 7px;
     cursor: pointer;
-}
-
-#colorLabel {
-    margin-top: 15px;
-    color: #64748b;
-    font-size: 14px;
-}
-
-.range-group {
-    margin-top: 18px;
 }
 
 .range-label {
     display: flex;
     justify-content: space-between;
-    gap: 10px;
-    font-size: 14px;
-    font-weight: bold;
-    margin-bottom: 10px;
+    gap: 8px;
 }
 
-input[type="range"] {
-    width: 100%;
-    accent-color: #4f46e5;
-    cursor: pointer;
+.range-group {
+    margin: 15px 0;
+}
+
+.button-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+}
+
+.selected {
+    outline: 2px solid #a5b4fc;
+    outline-offset: 2px;
+}
+
+.colors {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin: 12px 0;
+}
+
+.swatch {
+    width: 34px;
+    height: 34px;
+    padding: 0;
+    border: 1px solid #94a3b8;
+    border-radius: 7px;
 }
 
 .actions {
     display: grid;
     grid-template-columns: 1fr 1fr;
-    gap: 15px;
-    margin-top: 25px;
+    gap: 10px;
+    margin-top: 15px;
 }
 
 #downloadBtn {
-    background: #16a34a;
-}
-
-#downloadBtn:hover:not(:disabled) {
     background: #15803d;
 }
 
 .progress-track {
-    margin-top: 20px;
-    height: 9px;
-    width: 100%;
+    background: #334155;
+    height: 7px;
+    border-radius: 10px;
     overflow: hidden;
-    border-radius: 20px;
-    background: #e2e8f0;
+    margin-top: 14px;
 }
 
-#progressBar {
-    height: 100%;
+.progress-bar {
     width: 35%;
-    background: #4f46e5;
+    height: 100%;
+    background: #818cf8;
     animation: loading 1.5s infinite ease-in-out;
 }
 
 @keyframes loading {
-    from {
-        transform: translateX(-100%);
-    }
-
-    to {
-        transform: translateX(300%);
-    }
+    from {transform: translateX(-100%);}
+    to {transform: translateX(300%);}
 }
 
 #status {
     text-align: center;
-    margin-top: 15px;
-    color: #475569;
-    line-height: 1.7;
+    font-size: 14px;
     overflow-wrap: anywhere;
-}
-
-#status.success {
-    color: #15803d;
+    margin: 12px 0;
 }
 
 #status.error {
-    color: #dc2626;
+    color: #fca5a5;
 }
 
-.hidden {
-    display: none !important;
+#status.success {
+    color: #86efac;
+}
+
+#uploadStatus {
+    color: #b91c1c;
 }
 
 .notice {
-    margin-top: 20px;
-    padding: 15px;
-    background: #f8fafc;
-    border-radius: 10px;
-    color: #64748b;
-    font-size: 14px;
-    line-height: 1.7;
+    color: #94a3b8;
+    font-size: 12px;
+    text-align: center;
+    margin: 12px 0 0;
 }
 
 .content {
-    max-width: 850px;
-    margin: 50px auto;
+    max-width: 920px;
+    margin: 45px auto;
     padding: 0 20px;
-    line-height: 1.8;
 }
 
 .content h2 {
-    margin: 25px 0 15px;
+    margin-top: 35px;
+    line-height: 1.3;
 }
 
-.content ol {
-    padding-left: 25px;
-}
-
-.content a {
-    color: #4f46e5;
+.content p, .content li {
+    color: #475569;
 }
 
 details {
     background: white;
     border: 1px solid #e2e8f0;
     border-radius: 10px;
-    padding: 18px;
-    margin-bottom: 12px;
+    padding: 16px;
+    margin: 10px 0;
 }
 
 summary {
@@ -430,1900 +473,1708 @@ summary {
     font-weight: bold;
 }
 
-details p {
-    margin-top: 10px;
-    color: #64748b;
+.related {
+    display: grid;
+    grid-template-columns: repeat(auto-fit,minmax(190px,1fr));
+    gap: 12px;
+}
+
+.related a {
+    display: block;
+    padding: 18px;
+    background: white;
+    border: 1px solid #e2e8f0;
+    border-radius: 10px;
+    text-decoration: none;
+    font-weight: bold;
 }
 
 footer {
+    text-align: center;
     background: #111827;
     color: #cbd5e1;
-    padding: 35px 20px;
-    text-align: center;
-    line-height: 2;
+    padding: 30px 15px;
 }
 
 footer a {
+    display: inline-block;
     color: #cbd5e1;
     text-decoration: none;
-    display: inline-block;
     margin: 5px 8px;
 }
 
-footer a:hover {
-    color: white;
-}
-
-@media(max-width: 600px) {
-
+@media(max-width:600px) {
     header {
         justify-content: center;
     }
 
-    .preview-grid,
-    .actions {
-        grid-template-columns: 1fr;
+    .studio {
+        padding: 10px;
     }
 
-    .editor {
-        padding: 15px;
+    .preview-grid {
+        gap: 7px;
+    }
+
+    .preview-card {
+        padding: 6px;
     }
 
     .preview-box {
-        height: 290px;
+        height: clamp(125px,25vh,220px);
     }
 
-    .toolbar {
-        justify-content: center;
+    .preview-card h2 {
+        font-size: 12px;
     }
 
-    .toolbar button {
-        flex: 1;
-        padding: 12px;
+    .toolbar button,
+    .zoom-bar button {
+        padding: 9px 11px;
+        font-size: 12px;
+    }
+
+    .controls-scroll {
+        max-height: clamp(190px,32vh,300px);
+    }
+
+    .control-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .engine {
+        margin-left: 0;
+        width: 100%;
+    }
+
+    .actions button {
         font-size: 13px;
+        padding: 12px 7px;
     }
-
-    .settings {
-        padding: 15px;
-    }
-
 }
 
-@media(prefers-reduced-motion: reduce) {
-
-    #progressBar {
+@media(prefers-reduced-motion:reduce) {
+    .progress-bar {
         animation: none;
     }
-
 }
-
 </style>
-
 </head>
 
 <body>
 
 <header>
-
-    <a href="index.html" class="logo">
-        ◈ Image Editor Pixel
-    </a>
-
-    <a href="index.html#tools">
-        ← All Tools
-    </a>
-
+    <a class="logo" href="/">◈ Image Editor Pixel</a>
+    <a href="/#tools">← All Tools</a>
 </header>
 
 <section class="hero">
-
-    <h1>AI Background Remover</h1>
-
+    <h1>Free AI Background Remover</h1>
     <p>
-        Remove unwanted image backgrounds with AI,
-        create transparent PNG images and customize
-        your photo background with ease.
-        Free and no sign-up required.
+        Remove photo backgrounds with AI, refine fine edges,
+        create transparent images and design new backgrounds
+        directly in your browser.
     </p>
 
+    <div class="features">
+        <span>AI Background Removal</span>
+        <span>GPU Acceleration</span>
+        <span>HD Export</span>
+        <span>No Sign-up</span>
+        <span>Advanced Editing</span>
+    </div>
 </section>
 
 <main class="container">
 
-<div class="editor">
+<input id="fileInput" type="file"
+       accept="image/jpeg,image/png,image/webp" hidden>
 
-    <input type="file"
-           id="fileInput"
-           accept="image/jpeg,image/png,image/webp">
+<input id="backgroundInput" type="file"
+       accept="image/jpeg,image/png,image/webp" hidden>
 
-    <div class="upload-area" id="dropArea">
+<section class="upload" id="dropArea">
+    <div class="upload-icon" aria-hidden="true">✂</div>
+    <h2>Upload Your Image</h2>
+    <p>Drag and drop JPG, PNG or WebP images.</p>
+    <p>Maximum file size: 20 MB</p>
+    <button id="chooseBtn">Select Image</button>
+    <p id="uploadStatus" role="status"></p>
+</section>
 
-        <div class="upload-icon">✂️</div>
+<section class="studio" id="studio" hidden>
 
-        <h2>Upload Your Image</h2>
+    <div class="toolbar">
+        <button id="newBtn" class="secondary">+ New Image</button>
+        <button id="clearBtn" class="danger">Remove</button>
+        <button id="undoBtn" class="secondary" disabled>Undo</button>
+        <button id="redoBtn" class="secondary" disabled>Redo</button>
+        <span id="engine" class="engine">AI Engine Ready</span>
+    </div>
 
-        <p>
-            Drag & drop JPG, PNG or WebP images
-            <br>
-            Maximum file size: 20 MB
-        </p>
+    <div class="preview-grid">
 
-        <button id="chooseBtn">
-            Select Image
-        </button>
+        <div class="preview-card">
+            <h2>Original Image</h2>
+            <div class="preview-box checker">
+                <canvas id="originalCanvas"
+                        aria-label="Original image preview"></canvas>
+            </div>
+            <p id="originalInfo" class="info"></p>
+        </div>
+
+        <div class="preview-card">
+            <h2 id="liveTitle">Live Preview</h2>
+            <div class="preview-box checker">
+                <div id="placeholder">
+                    Click Remove Background to begin.
+                </div>
+                <canvas id="liveCanvas"
+                        aria-label="Edited image preview" hidden></canvas>
+            </div>
+            <p id="resultInfo" class="info">Waiting for AI</p>
+        </div>
 
     </div>
 
-    <div id="editorPanel" class="hidden">
+    <div class="zoom-bar">
+        <button id="compareBtn" class="secondary" disabled>
+            Show Before
+        </button>
+        <button id="zoomOut" class="secondary">−</button>
+        <span id="zoomValue">100%</span>
+        <button id="zoomIn" class="secondary">+</button>
+        <button id="zoomReset" class="secondary">Fit</button>
+    </div>
 
-        <div class="toolbar">
+    <div class="controls-scroll">
 
-            <button id="newImageBtn"
-                    class="secondary-btn">
+        <div class="control-card">
+            <h3>AI Processing Engine</h3>
 
-                + Upload New Image
+            <div class="control-grid">
 
-            </button>
-
-            <button id="removeImageBtn"
-                    class="delete-btn">
-
-                ✕ Remove Image
-
-            </button>
-
-        </div>
-
-        <div class="preview-grid">
-
-            <div class="preview-card">
-
-                <h3>Original Image</h3>
-
-                <div class="preview-box checker">
-
-                    <img id="originalPreview"
-                         alt="Original image">
-
+                <div>
+                    <label for="modelSelect">AI Quality</label>
+                    <select id="modelSelect">
+                        <option value="isnet_quint8">Fast</option>
+                        <option value="isnet_fp16" selected>
+                            Balanced - Recommended
+                        </option>
+                        <option value="isnet">Maximum Quality</option>
+                    </select>
                 </div>
 
-                <p id="originalInfo"></p>
+                <div>
+                    <label for="deviceSelect">Processing Device</label>
+                    <select id="deviceSelect">
+                        <option value="auto" selected>Automatic</option>
+                        <option value="gpu">GPU Preferred</option>
+                        <option value="cpu">CPU Compatibility</option>
+                    </select>
+                </div>
 
             </div>
 
-            <div class="preview-card">
+            <p id="qualityDescription">
+                Balanced mode reduces model size while retaining
+                useful subject detail.
+            </p>
+        </div>
 
-                <h3>Background Removed</h3>
+        <div id="editingControls" hidden>
 
-                <div class="preview-box checker"
-                     id="resultBox">
+            <div class="control-card">
+                <h3>Manual Brush Editor</h3>
 
-                    <div id="placeholder">
+                <div class="button-row">
+                    <button data-brush="none"
+                            class="secondary selected">View</button>
+                    <button data-brush="erase"
+                            class="secondary">Erase</button>
+                    <button data-brush="restore"
+                            class="secondary">Restore</button>
+                </div>
 
-                        <div class="placeholder-icon">
-                            🖼️
-                        </div>
+                <div class="range-group">
+                    <div class="range-label">
+                        <label for="brushSize">Brush Size</label>
+                        <span id="brushValue">35 px</span>
+                    </div>
+                    <input type="range" id="brushSize"
+                           min="5" max="150" value="35">
+                </div>
 
-                        Your edited image will appear here.
+                <p>
+                    Paint directly on the edited preview.
+                    Restore brings back original image areas.
+                    Use Undo to reverse a brush stroke.
+                </p>
+            </div>
 
+            <div class="control-card">
+                <h3>Advanced Edge Refinement</h3>
+
+                <div class="range-group">
+                    <div class="range-label">
+                        <label for="cleanup">Background Cleanup</label>
+                        <span id="cleanupValue">3%</span>
+                    </div>
+                    <input id="cleanup" type="range"
+                           min="0" max="60" value="3">
+                </div>
+
+                <div class="range-group">
+                    <div class="range-label">
+                        <label for="strength">Foreground Strength</label>
+                        <span id="strengthValue">5%</span>
+                    </div>
+                    <input id="strength" type="range"
+                           min="0" max="60" value="5">
+                </div>
+
+                <div class="range-group">
+                    <div class="range-label">
+                        <label for="feather">Edge Softness</label>
+                        <span id="featherValue">0 px</span>
+                    </div>
+                    <input id="feather" type="range"
+                           min="0" max="5" step=".5" value="0">
+                </div>
+
+                <button id="resetEdges" class="secondary">
+                    Reset Edge Settings
+                </button>
+            </div>
+
+            <div class="control-card">
+                <h3>Background Studio</h3>
+
+                <label for="backgroundMode">Background Type</label>
+
+                <select id="backgroundMode">
+                    <option value="transparent">Transparent</option>
+                    <option value="solid">Solid Color</option>
+                    <option value="gradient">Gradient</option>
+                    <option value="image">Custom Image</option>
+                    <option value="blur">Blur Original Background</option>
+                </select>
+
+                <div class="colors" id="colors">
+                    <button class="swatch" data-color="#ffffff"
+                            style="background:#ffffff"
+                            aria-label="White background"></button>
+                    <button class="swatch" data-color="#000000"
+                            style="background:#000000"
+                            aria-label="Black background"></button>
+                    <button class="swatch" data-color="#ef4444"
+                            style="background:#ef4444"
+                            aria-label="Red background"></button>
+                    <button class="swatch" data-color="#3b82f6"
+                            style="background:#3b82f6"
+                            aria-label="Blue background"></button>
+                    <button class="swatch" data-color="#22c55e"
+                            style="background:#22c55e"
+                            aria-label="Green background"></button>
+                    <button class="swatch" data-color="#fef3c7"
+                            style="background:#fef3c7"
+                            aria-label="Cream background"></button>
+                    <button class="swatch" data-color="#e2e8f0"
+                            style="background:#e2e8f0"
+                            aria-label="Gray background"></button>
+                </div>
+
+                <div class="control-grid">
+
+                    <div>
+                        <label for="color1">Primary Color</label>
+                        <input id="color1" type="color" value="#ffffff">
                     </div>
 
-                    <img id="resultPreview"
-                         class="hidden"
-                         alt="Image with background removed">
+                    <div id="gradientOptions" hidden>
+                        <label for="color2">Gradient Color</label>
+                        <input id="color2" type="color" value="#6366f1">
+                    </div>
 
                 </div>
 
-                <p id="resultInfo">
-                    Waiting for processing
-                </p>
+                <div id="customOptions" hidden>
+                    <p>Choose your own background photo.</p>
+                    <button id="customBtn" class="secondary">
+                        Upload Background
+                    </button>
+                    <p id="customInfo"></p>
+                </div>
 
+                <div id="blurOptions" hidden class="range-group">
+                    <div class="range-label">
+                        <label for="blur">Background Blur</label>
+                        <span id="blurValue">15 px</span>
+                    </div>
+                    <input id="blur" type="range"
+                           min="2" max="40" value="15">
+                </div>
             </div>
 
-        </div>
+            <div class="control-card">
+                <h3>Export Settings</h3>
 
-        <div class="settings">
+                <div class="control-grid">
 
-            <h3>AI Processing Quality</h3>
+                    <div>
+                        <label for="format">Image Format</label>
+                        <select id="format">
+                            <option value="image/png">PNG</option>
+                            <option value="image/jpeg">JPG</option>
+                            <option value="image/webp">WebP</option>
+                        </select>
+                    </div>
 
-            <select id="modelSelect"
-                    aria-label="AI processing quality">
-
-                <option value="isnet" selected>
-
-                    High Quality - Recommended
-
-                </option>
-
-                <option value="isnet_fp16">
-
-                    Balanced Quality
-
-                </option>
-
-                <option value="isnet_quint8">
-
-                    Fast Processing
-
-                </option>
-
-            </select>
-
-            <p class="settings-description"
-               id="qualityDescription">
-
-                Uses the full precision AI model.
-                Recommended for portraits and
-                complex backgrounds. Requires more
-                memory and a larger model download.
-
-            </p>
-
-        </div>
-
-        <div class="settings hidden"
-             id="backgroundSettings">
-
-            <h3>Change Background Color</h3>
-
-            <div class="colors">
-
-                <button class="color-btn checker selected"
-                        data-color="transparent"
-                        aria-label="Transparent background"
-                        title="Transparent">
-                </button>
-
-                <button class="color-btn"
-                        data-color="#ffffff"
-                        style="background:#ffffff"
-                        aria-label="White background"
-                        title="White">
-                </button>
-
-                <button class="color-btn"
-                        data-color="#000000"
-                        style="background:#000000"
-                        aria-label="Black background"
-                        title="Black">
-                </button>
-
-                <button class="color-btn"
-                        data-color="#ef4444"
-                        style="background:#ef4444"
-                        aria-label="Red background"
-                        title="Red">
-                </button>
-
-                <button class="color-btn"
-                        data-color="#3b82f6"
-                        style="background:#3b82f6"
-                        aria-label="Blue background"
-                        title="Blue">
-                </button>
-
-                <button class="color-btn"
-                        data-color="#22c55e"
-                        style="background:#22c55e"
-                        aria-label="Green background"
-                        title="Green">
-                </button>
-
-                <button class="color-btn"
-                        data-color="#fef3c7"
-                        style="background:#fef3c7"
-                        aria-label="Cream background"
-                        title="Cream">
-                </button>
-
-                <button class="color-btn"
-                        data-color="#e2e8f0"
-                        style="background:#e2e8f0"
-                        aria-label="Gray background"
-                        title="Gray">
-                </button>
-
-                <input type="color"
-                       id="customColor"
-                       value="#ffffff"
-                       aria-label="Custom background color">
-
-            </div>
-
-            <p id="colorLabel">
-                Background: Transparent
-            </p>
-
-        </div>
-
-        <div class="settings hidden"
-             id="edgeSettings">
-
-            <h3>Edge Refinement</h3>
-
-            <div class="range-group">
-
-                <div class="range-label">
-
-                    <label for="cleanupSlider">
-                        Background Cleanup
-                    </label>
-
-                    <span id="cleanupValue">15%</span>
+                    <div>
+                        <label for="resolution">Export Resolution</label>
+                        <select id="resolution">
+                            <option value="original">Original / HD</option>
+                            <option value="2048">Maximum 2048 px</option>
+                            <option value="1080">Maximum 1080 px</option>
+                            <option value="720">Maximum 720 px</option>
+                        </select>
+                    </div>
 
                 </div>
 
-                <input type="range"
-                       id="cleanupSlider"
-                       min="0"
-                       max="70"
-                       value="15">
-
-            </div>
-
-            <p class="settings-description">
-
-                Increase cleanup to remove faint
-                background remnants. Reduce it
-                if fine hair or clothing details
-                disappear.
-
-            </p>
-
-            <div class="range-group">
-
-                <div class="range-label">
-
-                    <label for="restoreSlider">
-                        Foreground Strength
-                    </label>
-
-                    <span id="restoreValue">15%</span>
-
+                <div class="range-group">
+                    <div class="range-label">
+                        <label for="quality">Export Quality</label>
+                        <span id="qualityValue">95%</span>
+                    </div>
+                    <input id="quality" type="range"
+                           min="10" max="100" value="95" disabled>
                 </div>
 
-                <input type="range"
-                       id="restoreSlider"
-                       min="0"
-                       max="70"
-                       value="15">
+                <label for="filename">File Name</label>
+                <input id="filename" type="text"
+                       maxlength="100" value="No-Background">
 
+                <p id="exportInfo"></p>
+                <p id="formatNotice"></p>
             </div>
 
-            <p class="settings-description">
-
-                Increase foreground strength to
-                reduce partially transparent areas
-                on the detected subject.
-
-            </p>
-
-            <button id="resetEdgesBtn"
-                    class="secondary-btn"
-                    style="margin-top:15px">
-
-                Reset Edge Settings
-
-            </button>
-
         </div>
-
-        <div class="progress-track hidden"
-             id="progressTrack">
-
-            <div id="progressBar"></div>
-
-        </div>
-
-        <div class="actions">
-
-            <button id="removeBtn">
-
-                ✨ Remove Background
-
-            </button>
-
-            <button id="downloadBtn" disabled>
-
-                ⬇ Download PNG
-
-            </button>
-
-        </div>
-
-        <div class="notice">
-
-            🔒 Images are processed locally in your
-            browser. The first use requires downloading
-            AI model files. High Quality mode may take
-            longer and require more device memory.
-            Results depend on the original image.
-
-        </div>
-
     </div>
 
-    <p id="status"
-       role="status"
-       aria-live="polite"></p>
-
-</div>
-
-</main>
-
-<section class="content">
-
-    <h2>How to Remove Image Background Online?</h2>
-
-    <ol>
-
-        <li>Upload a JPG, PNG or WebP image.</li>
-
-        <li>Select your preferred AI processing quality.</li>
-
-        <li>Click Remove Background.</li>
-
-        <li>Wait for the AI model to process your image.</li>
-
-        <li>Adjust edge refinement if necessary.</li>
-
-        <li>Choose a transparent or colored background.</li>
-
-        <li>Download your edited PNG image.</li>
-
-    </ol>
-
-    <h2>Free AI Background Remover</h2>
-
-    <p>
-        Image Editor Pixel helps you remove unwanted
-        backgrounds from portraits, product photos,
-        profile pictures and other images using
-        browser-based artificial intelligence.
-    </p>
-
-    <h2>Remove Background for Product Photography</h2>
-
-    <p>
-        Create clean product images with transparent
-        or solid white backgrounds for online stores,
-        social media and digital designs.
-    </p>
-
-    <h2>Frequently Asked Questions</h2>
-
-    <details>
-
-        <summary>
-            Is this background remover free?
-        </summary>
-
-        <p>
-            No payment or registration is required
-            to use this tool.
-        </p>
-
-    </details>
-
-    <details>
-
-        <summary>
-            Can I download a transparent PNG?
-        </summary>
-
-        <p>
-            Yes. Select the transparent background
-            option and download your PNG image.
-        </p>
-
-    </details>
-
-    <details>
-
-        <summary>
-            Which AI quality mode should I use?
-        </summary>
-
-        <p>
-            High Quality is recommended for portraits
-            and complex images. Balanced and Fast
-            modes may be useful on devices with
-            limited memory or slower connections.
-        </p>
-
-    </details>
-
-    <details>
-
-        <summary>
-            Why is the first background removal slow?
-        </summary>
-
-        <p>
-            Your browser needs to download AI model
-            files before processing your first image.
-            Later operations may be faster when
-            the required resources are cached.
-        </p>
-
-    </details>
-
-    <details>
-
-        <summary>
-            Can I change my photo background color?
-        </summary>
-
-        <p>
-            Yes. After removing the original
-            background, choose a preset or
-            custom background color.
-        </p>
-
-    </details>
-
-    <details>
-
-        <summary>
-            Does AI remove every background perfectly?
-        </summary>
-
-        <p>
-            No. Complex backgrounds, fine hair,
-            shadows and transparent objects may
-            produce imperfect results. Edge
-            refinement may help with some issues.
-        </p>
-
-    </details>
-
-    <details>
-
-        <summary>
-            Are my images uploaded to a server?
-        </summary>
-
-        <p>
-            The background removal model is designed
-            to process images locally. An internet
-            connection is needed to load the external
-            AI library and model files.
-        </p>
-
-    </details>
-
-    <h2>Related Image Tools</h2>
-
-    <p>
-
-        <a href="image-enhancer.html">
-            HD Image Enhancer
-        </a> |
-
-        <a href="image-compressor.html">
-            Image Compressor
-        </a> |
-
-        <a href="image-resizer.html">
-            Image Resizer
-        </a> |
-
-        <a href="png-to-jpg.html">
-            PNG to JPG
-        </a>
-
-    </p>
-
-    <h2>Open Source AI Technology</h2>
-
-    <p>
-
-        Background removal powered by
-
-        <a href="https://github.com/imgly/background-removal-js"
-           target="_blank"
-           rel="noopener noreferrer">
-
-            IMG.LY Background Removal
-
-        </a>,
-
-        available under the
-
-        <a href="https://www.gnu.org/licenses/agpl-3.0.html"
-           target="_blank"
-           rel="noopener noreferrer">
-
-            GNU AGPL license
-
-        </a>.
-
+    <div class="progress-track" id="progressTrack" hidden>
+        <div class="progress-bar"></div>
+    </div>
+
+    <p id="status" role="status" aria-live="polite"></p>
+
+    <div class="actions">
+        <button id="removeBtn">Remove Background</button>
+        <button id="downloadBtn" disabled>Download Image</button>
+    </div>
+
+    <p class="notice">
+        Images are processed in your browser.
+        AI resources require an internet connection.
+        First-time processing may take longer.
+        GPU support and processing speed vary by device.
     </p>
 
 </section>
 
+</main>
+
+<article class="content">
+
+<h2>Remove Image Background Online for Free</h2>
+
+<p>
+Image Editor Pixel is a free browser-based AI background remover
+for portraits, product photography, profile pictures and creative
+designs. Remove unwanted backgrounds and export transparent PNG
+images without creating an account.
+</p>
+
+<h2>How to Remove a Photo Background</h2>
+
+<ol>
+    <li>Upload a JPG, PNG or WebP image.</li>
+    <li>Select Fast, Balanced or Maximum Quality mode.</li>
+    <li>Click Remove Background.</li>
+    <li>Review the AI-generated cutout.</li>
+    <li>Use the erase and restore brushes if necessary.</li>
+    <li>Choose a transparent or customized background.</li>
+    <li>Select your export format and download the image.</li>
+</ol>
+
+<h2>Fast AI Background Removal</h2>
+
+<p>
+The editor supports GPU processing on compatible devices and
+CPU processing for broader compatibility. Balanced mode is
+recommended for everyday use. Fast mode uses a smaller AI model,
+while Maximum Quality mode uses a full precision model.
+</p>
+
+<p>
+The first operation may require downloading AI resources.
+Later operations can benefit from browser caching and reusable
+AI resources. Actual speed depends on your internet connection,
+browser, hardware and selected model.
+</p>
+
+<h2>Create Transparent PNG Images</h2>
+
+<p>
+Remove the original background and select transparent PNG
+to create images suitable for presentations, thumbnails,
+logos, digital designs and product listings.
+PNG and supported WebP exports can preserve transparency.
+JPG exports require an opaque background.
+</p>
+
+<h2>Change Photo Background Color Online</h2>
+
+<p>
+Replace an unwanted background with white, black, blue,
+green or a custom color. Create gradient backgrounds,
+upload another photograph or blur the original background
+to highlight your subject.
+</p>
+
+<h2>Background Remover for Product Photography</h2>
+
+<p>
+Create cleaner product photographs for online stores,
+catalogs and social media. White and transparent backgrounds
+can make products easier to integrate into different designs.
+Always review the edges of reflective and transparent objects.
+</p>
+
+<h2>Advanced Hair and Edge Editing</h2>
+
+<p>
+AI background removal may leave small imperfections around
+hair, clothing and complex objects. Adjust background cleanup,
+foreground strength and edge softness to refine the result.
+Use manual erase and restore brushes for areas that require
+additional correction.
+</p>
+
+<h2>High Resolution Image Export</h2>
+
+<p>
+Download edited images in PNG, JPG or WebP format.
+Original-resolution export is available within the editor's
+maximum output limits of 4096 pixels per side and 12 megapixels.
+Larger photographs are reduced proportionally to manage
+browser memory usage.
+</p>
+
+<h2>Private Browser-Based Image Processing</h2>
+
+<p>
+The editor is designed to process images locally rather than
+uploading them to an image-processing server. The external
+AI library and model resources are downloaded over the internet.
+Read our <a href="/privacy-policy">Privacy Policy</a>
+for more information.
+</p>
+
+<h2>Frequently Asked Questions</h2>
+
+<details>
+    <summary>Is this AI background remover free?</summary>
+    <p>Yes. No payment or account is required to use the editor.</p>
+</details>
+
+<details>
+    <summary>Why is the first background removal slow?</summary>
+    <p>The browser needs to download the AI library and model
+    resources. Later operations may benefit from caching.</p>
+</details>
+
+<details>
+    <summary>Which AI model is best?</summary>
+    <p>Balanced is a useful starting point. Fast mode uses
+    fewer resources. Maximum Quality may help with difficult
+    images, but results depend on the photograph.</p>
+</details>
+
+<details>
+    <summary>Does this tool support GPU acceleration?</summary>
+    <p>Yes, on compatible browsers and devices. CPU processing
+    is available when GPU processing is unavailable or fails.</p>
+</details>
+
+<details>
+    <summary>Can I remove a background without losing image resolution?</summary>
+    <p>Original dimensions are retained when they fit within
+    the maximum export limits. Larger images are resized
+    proportionally.</p>
+</details>
+
+<details>
+    <summary>Can I download a transparent PNG?</summary>
+    <p>Yes. Select Transparent and PNG before downloading.</p>
+</details>
+
+<details>
+    <summary>Can I change my background to white?</summary>
+    <p>Yes. Select Solid Color and choose white.</p>
+</details>
+
+<details>
+    <summary>Can I restore accidentally removed image areas?</summary>
+    <p>Yes. Select the Restore brush and paint over the
+    areas you want to bring back.</p>
+</details>
+
+<details>
+    <summary>Can I upload my own background image?</summary>
+    <p>Yes. Select Custom Image and upload a supported
+    JPG, PNG or WebP photograph.</p>
+</details>
+
+<details>
+    <summary>Can I blur the original background?</summary>
+    <p>Yes. Select Blur Original Background and adjust
+    the blur strength.</p>
+</details>
+
+<details>
+    <summary>Does AI remove hair perfectly?</summary>
+    <p>No. Fine hair and complex edges can be difficult.
+    Manual editing and edge refinement may improve the result.</p>
+</details>
+
+<details>
+    <summary>Does JPG support transparency?</summary>
+    <p>No. Transparent areas are filled with white when
+    exporting a JPG with a transparent background selected.</p>
+</details>
+
+<details>
+    <summary>Does this work on mobile phones?</summary>
+    <p>Yes, on supported modern mobile browsers.
+    Fast mode may be more suitable for devices with limited memory.</p>
+</details>
+
+<details>
+    <summary>Are my photos uploaded to a server?</summary>
+    <p>The editor is designed for local image processing.
+    External AI software and model files require an internet
+    connection.</p>
+</details>
+
+<details>
+    <summary>Can I use this tool for product photos?</summary>
+    <p>Yes. Review the edited image carefully before using it
+    for commercial listings or advertising.</p>
+</details>
+
+<h2>Related Free Image Tools</h2>
+
+<div class="related">
+    <a href="/image-enhancer">HD Image Enhancer</a>
+    <a href="/image-compressor">Image Compressor</a>
+    <a href="/image-resizer">Image Resizer</a>
+    <a href="/image-to-pdf">Image to PDF</a>
+    <a href="/jpg-to-png">JPG to PNG</a>
+    <a href="/png-to-jpg">PNG to JPG</a>
+    <a href="/watermark-remover">Watermark Remover</a>
+</div>
+
+<h2>Open Source AI Technology</h2>
+
+<p>
+Background removal uses
+<a href="https://github.com/imgly/background-removal-js"
+   target="_blank" rel="noopener noreferrer">
+IMG.LY Background Removal
+</a>,
+distributed under the
+<a href="https://www.gnu.org/licenses/agpl-3.0.html"
+   target="_blank" rel="noopener noreferrer">
+GNU AGPL license
+</a>.
+</p>
+
+</article>
+
 <footer>
-
-    <h3>Image Editor Pixel</h3>
-
-    <a href="index.html">Home</a>
-
-    <a href="about.html">About Us</a>
-
-    <a href="contact.html">Contact Us</a>
-
-    <a href="privacy-policy.html">Privacy Policy</a>
-
-    <a href="terms.html">Terms</a>
-
-    <a href="disclaimer.html">Disclaimer</a>
-
-    <p>
-        © 2026 Image Editor Pixel.
-        All Rights Reserved.
-    </p>
-
+    <strong>Image Editor Pixel</strong>
+    <div>
+        <a href="/">Home</a>
+        <a href="/about">About Us</a>
+        <a href="/contact">Contact Us</a>
+        <a href="/privacy-policy">Privacy Policy</a>
+        <a href="/terms">Terms</a>
+        <a href="/disclaimer">Disclaimer</a>
+    </div>
+    <p>© 2026 Image Editor Pixel. All Rights Reserved.</p>
 </footer>
 
 <script type="module">
 
 const $ = id => document.getElementById(id);
 
-const MAX_FILE_SIZE = 20 * 1024 * 1024;
-
-const MAX_DIMENSION = 2048;
-
+const MAX_FILE = 20 * 1024 * 1024;
 const MAX_INPUT_PIXELS = 40000000;
+const MAX_OUTPUT_PIXELS = 12000000;
+const MAX_OUTPUT_DIMENSION = 4096;
+const PREVIEW_SIZE = 850;
+const MASK_SIZE = 1536;
+const MAX_HISTORY = 20;
 
-let originalFile = null;
+const AI_URL =
+    "https://esm.sh/@imgly/background-removal@1.7.0?deps=onnxruntime-web@1.21.0-dev.20250206-d981b153d3";
 
-let originalURL = null;
+const MODEL_PATH =
+    "https://staticimgly.com/@imgly/background-removal-data/1.7.0/dist/";
 
 let originalImage = null;
+let originalFile = null;
+let originalURL = null;
 
-let foregroundBlob = null;
+let customImage = null;
+let customURL = null;
 
-let foregroundURL = null;
-
-let foregroundImage = null;
-
-let rawForeground = null;
-
-let sourcePixels = null;
-
-let sourceWidth = 0;
-
-let sourceHeight = 0;
-
-let backgroundColor = "transparent";
-
-let removeBackground = null;
-
+let aiPromise = null;
 let busy = false;
+let hasResult = false;
+let compare = false;
+let zoom = 1;
+let brushMode = "none";
+let drawing = false;
+let lastPoint = null;
+let previewFrame = 0;
 
-let refinementTimer = null;
+let history = [];
+let historyIndex = -1;
 
-let refinementVersion = 0;
+const originalCanvas = $("originalCanvas");
+const liveCanvas = $("liveCanvas");
 
+const maskCanvas = document.createElement("canvas");
+const refinedMask = document.createElement("canvas");
+const brushCanvas = document.createElement("canvas");
+const foregroundCanvas = document.createElement("canvas");
 
-/* STATUS MESSAGE */
+let rawMask = null;
+let edgeDirty = true;
 
 function setStatus(message, type = "") {
-
     $("status").textContent = message;
-
     $("status").className = type;
-
 }
 
+function setBusy(value) {
+    busy = value;
 
-/* FILE SIZE */
-
-function formatBytes(bytes) {
-
-    if (bytes < 1024) {
-
-        return bytes + " B";
-
+    if (value) {
+        finishStroke();
     }
 
+    $("studio").querySelectorAll("button,input,select")
+        .forEach(element => {
+            element.disabled = value;
+        });
+
+    $("fileInput").disabled = value;
+    $("backgroundInput").disabled = value;
+    $("chooseBtn").disabled = value;
+    $("progressTrack").hidden = !value;
+
+    updateButtons();
+}
+
+function updateButtons() {
+    $("removeBtn").disabled = busy || !originalImage;
+    $("downloadBtn").disabled = busy || !hasResult;
+    $("compareBtn").disabled = busy || !hasResult;
+
+    $("undoBtn").disabled =
+        busy || !hasResult || historyIndex <= 0;
+
+    $("redoBtn").disabled =
+        busy || !hasResult ||
+        historyIndex >= history.length - 1;
+
+    $("quality").disabled =
+        busy || $("format").value === "image/png";
+}
+
+function formatBytes(bytes) {
+    if (bytes < 1024) return bytes + " B";
+
     if (bytes < 1048576) {
-
-        return (bytes / 1024).toFixed(2) + " KB";
-
+        return (bytes / 1024).toFixed(1) + " KB";
     }
 
     return (bytes / 1048576).toFixed(2) + " MB";
-
 }
 
+function dimensions(width, height, maxSide, maxPixels = Infinity) {
+    const scale = Math.min(
+        1,
+        maxSide / Math.max(width, height),
+        Math.sqrt(maxPixels / (width * height))
+    );
 
-/* DECODE IMAGE */
+    return {
+        width: Math.max(1, Math.floor(width * scale)),
+        height: Math.max(1, Math.floor(height * scale))
+    };
+}
+
+function context(canvas, options) {
+    const ctx = canvas.getContext("2d", options);
+
+    if (!ctx) {
+        throw new Error("Canvas is not available on this device.");
+    }
+
+    return ctx;
+}
 
 function decodeImage(url) {
-
     return new Promise((resolve, reject) => {
-
         const img = new Image();
 
         img.onload = () => resolve(img);
 
-        img.onerror = () => {
-
-            reject(new Error("Unable to decode image"));
-
-        };
+        img.onerror = () => reject(
+            new Error("Unable to open this image.")
+        );
 
         img.src = url;
-
     });
-
 }
 
-
-/* EXPORT PNG */
-
-function canvasToPNG(canvas) {
-
+function canvasBlob(canvas, type, quality = .95) {
     return new Promise((resolve, reject) => {
-
         canvas.toBlob(blob => {
-
-            if (!blob) {
-
-                reject(new Error("PNG export failed"));
-
-            } else {
-
-                resolve(blob);
-
+            if (!blob || blob.type !== type) {
+                reject(new Error("Selected export format is unavailable."));
+                return;
             }
 
-        }, "image/png");
-
+            resolve(blob);
+        }, type, quality);
     });
-
 }
 
-
-/* PROCESSING STATE */
-
-function setBusy(value) {
-
-    busy = value;
-
-    $("chooseBtn").disabled = value;
-
-    $("fileInput").disabled = value;
-
-    $("newImageBtn").disabled = value;
-
-    $("removeImageBtn").disabled = value;
-
-    $("modelSelect").disabled = value;
-
-    $("removeBtn").disabled =
-        value || !originalFile;
-
-    $("downloadBtn").disabled =
-        value || !foregroundBlob;
-
-    $("customColor").disabled = value;
-
-    $("cleanupSlider").disabled = value;
-
-    $("restoreSlider").disabled = value;
-
-    $("resetEdgesBtn").disabled = value;
-
-    document.querySelectorAll("[data-color]")
-        .forEach(button => {
-
-            button.disabled = value;
-
-        });
-
-    $("progressTrack").classList.toggle(
-        "hidden", !value
-    );
-
-}
-
-
-/* CLEAR RESULT */
-
-function clearResult() {
-
-    clearTimeout(refinementTimer);
-
-    refinementVersion++;
-
-    if (foregroundURL) {
-
-        URL.revokeObjectURL(foregroundURL);
-
+function validateFile(file) {
+    if (!file || !file.size) {
+        throw new Error("Please select a valid image.");
     }
 
-    foregroundBlob = null;
+    if (!["image/jpeg","image/png","image/webp"].includes(file.type)) {
+        throw new Error("Only JPG, PNG and WebP images are supported.");
+    }
 
-    foregroundURL = null;
-
-    foregroundImage = null;
-
-    rawForeground = null;
-
-    sourcePixels = null;
-
-    sourceWidth = 0;
-
-    sourceHeight = 0;
-
-    $("resultPreview").removeAttribute("src");
-
-    $("resultPreview").classList.add("hidden");
-
-    $("placeholder").classList.remove("hidden");
-
-    $("backgroundSettings").classList.add("hidden");
-
-    $("edgeSettings").classList.add("hidden");
-
-    $("downloadBtn").disabled = true;
-
-    $("resultInfo").textContent =
-        "Waiting for processing";
-
-    $("cleanupSlider").value = 15;
-
-    $("restoreSlider").value = 15;
-
-    $("cleanupValue").textContent = "15%";
-
-    $("restoreValue").textContent = "15%";
-
-    selectBackground("transparent");
-
+    if (file.size > MAX_FILE) {
+        throw new Error("Maximum file size is 20 MB.");
+    }
 }
 
+function validateDimensions(img) {
+    if (!img.naturalWidth || !img.naturalHeight) {
+        throw new Error("Invalid image dimensions.");
+    }
 
-/* REMOVE CURRENT IMAGE */
+    if (
+        img.naturalWidth * img.naturalHeight >
+        MAX_INPUT_PIXELS
+    ) {
+        throw new Error(
+            "Image resolution is too large. Resize it first."
+        );
+    }
+}
 
-function removeCurrentImage() {
+function releaseCanvas(canvas) {
+    canvas.width = 1;
+    canvas.height = 1;
+}
 
+function resetHistory() {
+    history = [];
+    historyIndex = -1;
+    updateButtons();
+}
+
+function clearResult() {
+    finishStroke();
+
+    hasResult = false;
+    rawMask = null;
+    edgeDirty = true;
+    compare = false;
+    brushMode = "none";
+
+    cancelAnimationFrame(previewFrame);
+
+    [
+        maskCanvas,
+        refinedMask,
+        brushCanvas,
+        foregroundCanvas,
+        liveCanvas
+    ].forEach(releaseCanvas);
+
+    resetHistory();
+
+    $("editingControls").hidden = true;
+    $("liveCanvas").hidden = true;
+    $("placeholder").hidden = false;
+    $("resultInfo").textContent = "Waiting for AI";
+    $("compareBtn").textContent = "Show Before";
+    $("liveTitle").textContent = "Live Preview";
+    $("removeBtn").textContent = "Remove Background";
+
+    $("cleanup").value = 3;
+    $("strength").value = 5;
+    $("feather").value = 0;
+
+    $("backgroundMode").value = "transparent";
+    $("color1").value = "#ffffff";
+    $("color2").value = "#6366f1";
+    $("blur").value = 15;
+
+    if (customURL) URL.revokeObjectURL(customURL);
+
+    customURL = null;
+    customImage = null;
+    $("customInfo").textContent = "";
+
+    setBrush("none");
+    updateLabels();
+    updateBackgroundControls();
+    updateButtons();
+}
+
+function clearImage() {
     if (busy) return;
 
     clearResult();
 
-    if (originalURL) {
-
-        URL.revokeObjectURL(originalURL);
-
-    }
-
-    originalFile = null;
+    if (originalURL) URL.revokeObjectURL(originalURL);
 
     originalURL = null;
-
     originalImage = null;
+    originalFile = null;
 
-    $("originalPreview").removeAttribute("src");
+    releaseCanvas(originalCanvas);
 
-    $("originalInfo").textContent = "";
-
+    $("studio").hidden = true;
+    $("dropArea").hidden = false;
     $("fileInput").value = "";
-
-    $("editorPanel").classList.add("hidden");
-
-    $("dropArea").classList.remove("hidden");
-
-    $("removeBtn").disabled = true;
-
-    setStatus("");
-
+    $("uploadStatus").textContent = "";
 }
 
-
-/* UPLOAD BUTTONS */
-
-$("chooseBtn").onclick = () => {
-
-    $("fileInput").click();
-
-};
-
-$("newImageBtn").onclick = () => {
-
-    if (!busy) {
-
-        $("fileInput").click();
-
-    }
-
-};
-
-$("removeImageBtn").onclick = removeCurrentImage;
-
-$("fileInput").onchange = async event => {
-
-    const file = event.target.files[0];
-
-    event.target.value = "";
-
-    await loadImage(file);
-
-};
-
-
-/* DRAG AND DROP */
-
-$("dropArea").ondragover = event => {
-
-    event.preventDefault();
-
-    if (!busy) {
-
-        $("dropArea").classList.add("active");
-
-    }
-
-};
-
-$("dropArea").ondragleave = () => {
-
-    $("dropArea").classList.remove("active");
-
-};
-
-$("dropArea").ondrop = async event => {
-
-    event.preventDefault();
-
-    $("dropArea").classList.remove("active");
-
-    if (!busy) {
-
-        await loadImage(event.dataTransfer.files[0]);
-
-    }
-
-};
-
-
-/* LOAD ORIGINAL IMAGE */
-
 async function loadImage(file) {
-
     if (!file || busy) return;
 
-    const supported = [
-
-        "image/jpeg",
-
-        "image/png",
-
-        "image/webp"
-
-    ];
-
-    if (!supported.includes(file.type)) {
-
-        setStatus(
-            "Please select a valid JPG, PNG or WebP image.",
-            "error"
-        );
-
-        return;
-
-    }
-
-    if (file.size > MAX_FILE_SIZE) {
-
-        setStatus(
-            "Maximum file size is 20 MB.",
-            "error"
-        );
-
-        return;
-
-    }
-
-    setBusy(true);
-
-    const url = URL.createObjectURL(file);
+    let url = null;
 
     try {
+        validateFile(file);
+        setBusy(true);
+
+        $("uploadStatus").textContent = "Opening image...";
+        setStatus("Opening image...");
+
+        url = URL.createObjectURL(file);
 
         const img = await decodeImage(url);
-
-        if (
-            img.naturalWidth * img.naturalHeight >
-            MAX_INPUT_PIXELS
-        ) {
-
-            throw new Error(
-                "Image resolution is too large. Please resize it first."
-            );
-
-        }
+        validateDimensions(img);
 
         clearResult();
 
-        if (originalURL) {
-
-            URL.revokeObjectURL(originalURL);
-
-        }
-
-        originalFile = file;
+        if (originalURL) URL.revokeObjectURL(originalURL);
 
         originalURL = url;
-
         originalImage = img;
+        originalFile = file;
+        url = null;
 
-        $("originalPreview").src = url;
+        const size = dimensions(
+            img.naturalWidth,
+            img.naturalHeight,
+            PREVIEW_SIZE
+        );
+
+        originalCanvas.width = size.width;
+        originalCanvas.height = size.height;
+
+        const ctx = context(originalCanvas);
+
+        ctx.imageSmoothingQuality = "high";
+        ctx.drawImage(img,0,0,size.width,size.height);
 
         $("originalInfo").textContent =
-
             img.naturalWidth + " × " +
-
-            img.naturalHeight + " px • " +
-
+            img.naturalHeight + " • " +
             formatBytes(file.size);
 
-        $("dropArea").classList.add("hidden");
+        $("filename").value =
+            file.name.replace(/\.[^.]+$/, "") + "-No-Background";
 
-        $("editorPanel").classList.remove("hidden");
+        $("studio").hidden = false;
+        $("dropArea").hidden = true;
+
+        $("uploadStatus").textContent = "";
+
+        zoom = 1;
+        applyZoom();
 
         setStatus(
-            "Image ready. Select High Quality and click Remove Background.",
+            "Image ready. Balanced mode is recommended.",
             "success"
         );
 
+        // Load library while the user selects processing options.
+        // Model inference starts only when requested.
+        loadAI().catch(() => {});
+
     } catch (error) {
+        if (url) URL.revokeObjectURL(url);
 
-        URL.revokeObjectURL(url);
-
-        setStatus(
-            error.message || "Unable to open this image.",
-            "error"
-        );
+        $("uploadStatus").textContent = error.message;
+        setStatus(error.message, "error");
 
     } finally {
-
         setBusy(false);
-
     }
-
 }
 
+function loadAI() {
+    if (!aiPromise) {
+        aiPromise = import(AI_URL)
+            .then(module => {
+                const fn = module.removeBackground || module.default;
 
-/* QUALITY MODE */
+                if (typeof fn !== "function") {
+                    throw new Error("AI library is unavailable.");
+                }
 
-$("modelSelect").onchange = () => {
-
-    const model = $("modelSelect").value;
-
-    const descriptions = {
-
-        isnet:
-
-            "Uses the full precision AI model. Recommended for complex backgrounds. Requires more memory and a larger download.",
-
-        isnet_fp16:
-
-            "Uses a reduced precision model to balance processing quality and resource usage.",
-
-        isnet_quint8:
-
-            "Uses a smaller quantized model. Suitable for devices with limited resources, but results may be less accurate."
-
-    };
-
-    $("qualityDescription").textContent =
-        descriptions[model];
-
-    if (foregroundBlob) {
-
-        setStatus(
-            "Quality changed. Click Remove Background again to apply it."
-        );
-
+                return fn;
+            })
+            .catch(error => {
+                aiPromise = null;
+                throw error;
+            });
     }
 
-};
+    return aiPromise;
+}
 
+async function supportsGPU() {
+    try {
+        if (!navigator.gpu) return false;
 
-/* PREPARE INPUT IMAGE */
+        const adapter = await navigator.gpu.requestAdapter();
 
-async function prepareImage() {
+        return Boolean(adapter);
 
-    if (!originalImage) {
-
-        throw new Error("No image selected");
-
+    } catch {
+        return false;
     }
+}
 
-    const scale = Math.min(
-
-        1,
-
-        MAX_DIMENSION / Math.max(
-
-            originalImage.naturalWidth,
-
-            originalImage.naturalHeight
-
-        )
-
+async function prepareAIInput() {
+    const size = dimensions(
+        originalImage.naturalWidth,
+        originalImage.naturalHeight,
+        MASK_SIZE
     );
 
     const canvas = document.createElement("canvas");
 
-    canvas.width = Math.max(
-
-        1,
-
-        Math.round(
-            originalImage.naturalWidth * scale
-        )
-
-    );
-
-    canvas.height = Math.max(
-
-        1,
-
-        Math.round(
-            originalImage.naturalHeight * scale
-        )
-
-    );
+    canvas.width = size.width;
+    canvas.height = size.height;
 
     try {
-
-        const ctx = canvas.getContext(
-            "2d",
-            { willReadFrequently: true }
-        );
-
-        ctx.imageSmoothingEnabled = true;
+        const ctx = context(canvas);
 
         ctx.imageSmoothingQuality = "high";
 
         ctx.drawImage(
-
             originalImage,
-
-            0,
-
-            0,
-
-            canvas.width,
-
-            canvas.height
-
+            0,0,size.width,size.height
         );
 
-        sourceWidth = canvas.width;
-
-        sourceHeight = canvas.height;
-
-        sourcePixels = ctx.getImageData(
-
-            0,
-
-            0,
-
-            sourceWidth,
-
-            sourceHeight
-
-        );
-
-        return await canvasToPNG(canvas);
+        return await canvasBlob(canvas,"image/png");
 
     } finally {
-
-        canvas.width = 0;
-
-        canvas.height = 0;
-
+        releaseCanvas(canvas);
     }
-
 }
 
+async function runAI(fn, input, device, model) {
+    $("engine").textContent =
+        device === "gpu" ? "GPU Processing" : "CPU Processing";
 
-/* LOAD AI LIBRARY */
+    return fn(input, {
+        model,
+        device,
+        publicPath: MODEL_PATH,
 
-async function loadAILibrary() {
+        output: {
+            format: "image/png",
+            quality: 1,
+            type: "foreground"
+        },
 
-    if (removeBackground) {
+        progress: (key,current,total) => {
+            if (total > 0) {
+                const percent = Math.min(
+                    100,
+                    Math.round(current / total * 100)
+                );
 
-        return removeBackground;
-
-    }
-
-    const ai = await import(
-
-        "https://esm.sh/@imgly/background-removal@1.7.0?deps=onnxruntime-web@1.21.0-dev.20250206-d981b153d3"
-
-    );
-
-    const fn = ai.removeBackground || ai.default;
-
-    if (typeof fn !== "function") {
-
-        throw new Error(
-            "AI library could not be loaded"
-        );
-
-    }
-
-    removeBackground = fn;
-
-    return removeBackground;
-
+                setStatus(
+                    "AI resources: " + percent +
+                    "% of current task. Please wait..."
+                );
+            }
+        }
+    });
 }
 
-
-/* READ AI FOREGROUND */
-
-async function readForeground(blob) {
+async function readMask(blob) {
+    if (!(blob instanceof Blob)) {
+        throw new Error("Invalid AI output.");
+    }
 
     const url = URL.createObjectURL(blob);
 
-    const canvas = document.createElement("canvas");
-
     try {
-
         const image = await decodeImage(url);
 
-        canvas.width = sourceWidth;
-
-        canvas.height = sourceHeight;
-
-        const ctx = canvas.getContext(
-
-            "2d",
-
-            { willReadFrequently: true }
-
+        const size = dimensions(
+            originalImage.naturalWidth,
+            originalImage.naturalHeight,
+            MASK_SIZE
         );
 
-        ctx.imageSmoothingEnabled = true;
+        maskCanvas.width = size.width;
+        maskCanvas.height = size.height;
 
-        ctx.imageSmoothingQuality = "high";
-
-        ctx.drawImage(
-
-            image,
-
-            0,
-
-            0,
-
-            sourceWidth,
-
-            sourceHeight
-
+        const ctx = context(
+            maskCanvas,
+            {willReadFrequently:true}
         );
 
-        rawForeground = ctx.getImageData(
+        ctx.drawImage(image,0,0,size.width,size.height);
 
-            0,
-
-            0,
-
-            sourceWidth,
-
-            sourceHeight
-
+        const data = ctx.getImageData(
+            0,0,size.width,size.height
         );
 
-        let minAlpha = 255;
+        let min = 255;
+        let max = 0;
 
-        let maxAlpha = 0;
+        rawMask = new Uint8ClampedArray(
+            size.width * size.height
+        );
 
-        for (
-            let i = 3;
-            i < rawForeground.data.length;
-            i += 4
-        ) {
+        for (let i=0,j=3;i<rawMask.length;i++,j+=4) {
+            const alpha = data.data[j];
 
-            const alpha = rawForeground.data[i];
+            rawMask[i] = alpha;
 
-            if (alpha < minAlpha) {
-
-                minAlpha = alpha;
-
-            }
-
-            if (alpha > maxAlpha) {
-
-                maxAlpha = alpha;
-
-            }
-
+            if (alpha < min) min = alpha;
+            if (alpha > max) max = alpha;
         }
 
-        if (minAlpha === 255) {
+        if (max === 0) {
+            throw new Error("AI could not detect a subject.");
+        }
 
+        if (min === 255) {
             throw new Error(
-
-                "The AI model returned an opaque image without a transparent background. Try another quality mode."
-
+                "No transparent background detected. Try another model."
             );
-
         }
 
-        if (maxAlpha === 0) {
+        brushCanvas.width = size.width;
+        brushCanvas.height = size.height;
 
-            throw new Error(
+        refinedMask.width = size.width;
+        refinedMask.height = size.height;
 
-                "The AI model could not detect a foreground subject."
-
-            );
-
-        }
+        edgeDirty = true;
 
     } finally {
-
         URL.revokeObjectURL(url);
-
-        canvas.width = 0;
-
-        canvas.height = 0;
-
     }
-
 }
 
+async function removeBackground() {
+    if (busy || !originalImage) return;
 
-/* EDGE REFINEMENT */
-
-async function refineForeground() {
-
-    if (!rawForeground || !sourcePixels) return;
-
-    const version = ++refinementVersion;
-
-    const cleanup = Number(
-
-        $("cleanupSlider").value
-
-    ) / 100;
-
-    const restore = Number(
-
-        $("restoreSlider").value
-
-    ) / 100;
-
-    const canvas = document.createElement("canvas");
-
-    canvas.width = sourceWidth;
-
-    canvas.height = sourceHeight;
-
-    try {
-
-        const ctx = canvas.getContext("2d");
-
-        const output = ctx.createImageData(
-
-            sourceWidth,
-
-            sourceHeight
-
-        );
-
-        const original = sourcePixels.data;
-
-        const mask = rawForeground.data;
-
-        const result = output.data;
-
-        const low = cleanup * 0.5;
-
-        const high = 1 - restore * 0.5;
-
-        const range = Math.max(
-
-            0.01,
-
-            high - low
-
-        );
-
-        for (
-            let i = 0;
-            i < result.length;
-            i += 4
-        ) {
-
-            const aiAlpha = mask[i + 3] / 255;
-
-            const originalAlpha =
-                original[i + 3] / 255;
-
-            let refinedAlpha =
-
-                (aiAlpha - low) / range;
-
-            refinedAlpha = Math.max(
-
-                0,
-
-                Math.min(1, refinedAlpha)
-
-            );
-
-            refinedAlpha = Math.min(
-
-                refinedAlpha,
-
-                originalAlpha
-
-            );
-
-            result[i] = original[i];
-
-            result[i + 1] = original[i + 1];
-
-            result[i + 2] = original[i + 2];
-
-            result[i + 3] = Math.round(
-
-                refinedAlpha * 255
-
-            );
-
-        }
-
-        ctx.putImageData(output, 0, 0);
-
-        const blob = await canvasToPNG(canvas);
-
-        const newURL = URL.createObjectURL(blob);
-
-        let image;
-
-        try {
-
-            image = await decodeImage(newURL);
-
-        } catch (error) {
-
-            URL.revokeObjectURL(newURL);
-
-            throw error;
-
-        }
-
-        if (version !== refinementVersion) {
-
-            URL.revokeObjectURL(newURL);
-
-            return;
-
-        }
-
-        const oldURL = foregroundURL;
-
-        foregroundBlob = blob;
-
-        foregroundURL = newURL;
-
-        foregroundImage = image;
-
-        $("resultPreview").src = newURL;
-
-        $("resultPreview").classList.remove("hidden");
-
-        $("placeholder").classList.add("hidden");
-
-        $("resultInfo").textContent =
-
-            sourceWidth + " × " +
-
-            sourceHeight + " px • " +
-
-            formatBytes(blob.size) +
-
-            " • PNG";
-
-        if (oldURL) {
-
-            URL.revokeObjectURL(oldURL);
-
-        }
-
-        $("downloadBtn").disabled = busy;
-
-    } finally {
-
-        canvas.width = 0;
-
-        canvas.height = 0;
-
-    }
-
-}
-
-
-/* REMOVE BACKGROUND */
-
-$("removeBtn").onclick = async () => {
-
-    if (busy || !originalFile) return;
+    const started = performance.now();
 
     clearResult();
-
     setBusy(true);
 
-    setStatus(
-
-        "Loading AI model. High Quality mode may take several minutes on the first use..."
-
-    );
-
     try {
+        setStatus("Preparing AI engine...");
 
-        const aiRemove = await loadAILibrary();
+        const fn = await loadAI();
+        const input = await prepareAIInput();
 
-        const inputBlob = await prepareImage();
+        const model = $("modelSelect").value;
+        const preference = $("deviceSelect").value;
 
-        const selectedModel = $("modelSelect").value;
+        let device = "cpu";
 
-        setStatus(
-
-            "AI is processing your image. Please wait..."
-
-        );
-
-        const result = await aiRemove(inputBlob, {
-
-            model: selectedModel,
-
-            device: "cpu",
-
-            publicPath:
-
-                "https://staticimgly.com/@imgly/background-removal-data/1.7.0/dist/",
-
-            output: {
-
-                format: "image/png",
-
-                quality: 1,
-
-                type: "foreground"
-
-            },
-
-            progress: (key, current, total) => {
-
-                if (total > 0) {
-
-                    const percent = Math.min(
-
-                        100,
-
-                        Math.round(
-                            current / total * 100
-                        )
-
-                    );
-
-                    setStatus(
-
-                        "Loading AI resources: " +
-
-                        percent +
-
-                        "% of current resource. Please wait..."
-
-                    );
-
-                }
-
-            }
-
-        });
-
-        if (
-            !(result instanceof Blob) ||
-            result.type !== "image/png"
-        ) {
-
-            throw new Error(
-
-                "The AI model returned an invalid result."
-
-            );
-
+        if (preference !== "cpu" && await supportsGPU()) {
+            device = "gpu";
         }
 
+        let result;
+
+        try {
+            setStatus(
+                "Removing background using " +
+                device.toUpperCase() + "..."
+            );
+
+            result = await runAI(fn,input,device,model);
+
+        } catch (error) {
+            if (device !== "gpu") throw error;
+
+            console.warn("GPU fallback:",error);
+
+            device = "cpu";
+
+            setStatus(
+                "GPU unavailable. Retrying with CPU compatibility..."
+            );
+
+            result = await runAI(fn,input,device,model);
+        }
+
+        setStatus("Preparing editable foreground...");
+
+        await readMask(result);
+
+        hasResult = true;
+
+        $("editingControls").hidden = false;
+        $("placeholder").hidden = true;
+        $("liveCanvas").hidden = false;
+
+        saveHistory();
+        renderPreview();
+
+        $("removeBtn").textContent = "Run AI Again";
+
+        const seconds =
+            ((performance.now()-started)/1000).toFixed(1);
+
+        $("engine").textContent =
+            device.toUpperCase() + " • " + seconds + "s";
+
         setStatus(
-
-            "Refining the detected foreground..."
-
-        );
-
-        await readForeground(result);
-
-        await refineForeground();
-
-        $("backgroundSettings")
-            .classList.remove("hidden");
-
-        $("edgeSettings")
-            .classList.remove("hidden");
-
-        selectBackground("transparent");
-
-        $("removeBtn").textContent =
-
-            "✨ Remove Background Again";
-
-        setStatus(
-
-            "Background processing complete. Review the result and adjust edge settings if needed.",
-
+            "Background removed in " + seconds +
+            " seconds. Review and refine your image.",
             "success"
-
         );
 
     } catch (error) {
+        console.error(error);
 
         clearResult();
 
-        console.error(
-
-            "Background removal error:",
-
-            error
-
-        );
+        $("engine").textContent = "AI Processing Failed";
 
         setStatus(
-
-            "Background removal failed: " +
-
-            (error.message || "Unknown error") +
-
-            ". Try Balanced or Fast mode, or use a smaller image.",
-
+            "Background removal failed. " +
+            (error.message || "") +
+            " Try Fast mode or CPU compatibility.",
             "error"
-
         );
 
     } finally {
-
         setBusy(false);
+    }
+}
 
+function rebuildMask() {
+    if (!rawMask || !edgeDirty) return;
+
+    const width = maskCanvas.width;
+    const height = maskCanvas.height;
+
+    const ctx = context(refinedMask);
+
+    const data = ctx.createImageData(width,height);
+
+    const low = Number($("cleanup").value) / 200;
+    const high = 1 - Number($("strength").value) / 200;
+    const range = Math.max(.01,high-low);
+
+    // Manual edits are stored separately from the AI mask.
+    const brush = context(
+        brushCanvas,
+        {willReadFrequently:true}
+    ).getImageData(0,0,width,height).data;
+
+    for (let i=0,j=0;i<rawMask.length;i++,j+=4) {
+        let alpha = Math.max(
+            0,
+            Math.min(1,(rawMask[i]/255-low)/range)
+        );
+
+        const brushOpacity = brush[j+3]/255;
+
+        if (brushOpacity > 0) {
+            const target = brush[j]/255;
+
+            alpha =
+                alpha*(1-brushOpacity) +
+                target*brushOpacity;
+        }
+
+        data.data[j+3] = Math.round(alpha*255);
     }
 
-};
+    ctx.putImageData(data,0,0);
 
+    edgeDirty = false;
+}
 
-/* EDGE SLIDERS */
+function drawCover(ctx,img,width,height) {
+    const iw = img.naturalWidth || img.width;
+    const ih = img.naturalHeight || img.height;
 
-function updateEdgeSettings() {
+    const scale = Math.max(width/iw,height/ih);
 
-    $("cleanupValue").textContent =
+    const dw = iw*scale;
+    const dh = ih*scale;
 
-        $("cleanupSlider").value + "%";
+    ctx.drawImage(
+        img,
+        (width-dw)/2,
+        (height-dh)/2,
+        dw,dh
+    );
+}
 
-    $("restoreValue").textContent =
+function renderComposite(target,width,height,exportType = "") {
+    if (!originalImage || !hasResult) return;
 
-        $("restoreSlider").value + "%";
+    rebuildMask();
 
-    if (busy || !rawForeground) return;
+    target.width = width;
+    target.height = height;
 
-    clearTimeout(refinementTimer);
+    const ctx = context(target);
 
-    refinementVersion++;
+    ctx.imageSmoothingEnabled = true;
+    ctx.imageSmoothingQuality = "high";
 
-    $("downloadBtn").disabled = true;
+    const mode = $("backgroundMode").value;
 
-    refinementTimer = setTimeout(async () => {
+    if (exportType === "image/jpeg") {
+        ctx.fillStyle = "#ffffff";
+        ctx.fillRect(0,0,width,height);
+    }
 
-        if (busy || !rawForeground) return;
+    if (mode === "solid") {
+        ctx.fillStyle = $("color1").value;
+        ctx.fillRect(0,0,width,height);
+    }
 
+    if (mode === "gradient") {
+        const gradient = ctx.createLinearGradient(
+            0,0,width,height
+        );
+
+        gradient.addColorStop(0,$("color1").value);
+        gradient.addColorStop(1,$("color2").value);
+
+        ctx.fillStyle = gradient;
+        ctx.fillRect(0,0,width,height);
+    }
+
+    if (mode === "image" && customImage) {
+        drawCover(ctx,customImage,width,height);
+    }
+
+    if (mode === "blur") {
+        const radius = Number($("blur").value) *
+            Math.max(width,height)/PREVIEW_SIZE;
+
+        ctx.save();
+
+        ctx.filter = "blur(" + radius + "px)";
+
+        const pad = radius*2;
+
+        ctx.drawImage(
+            originalImage,
+            -pad,-pad,
+            width+pad*2,height+pad*2
+        );
+
+        ctx.restore();
+    }
+
+    if (foregroundCanvas.width !== width ||
+        foregroundCanvas.height !== height) {
+        foregroundCanvas.width = width;
+        foregroundCanvas.height = height;
+    }
+
+    const fg = context(foregroundCanvas);
+
+    fg.clearRect(0,0,width,height);
+    fg.imageSmoothingQuality = "high";
+
+    fg.globalCompositeOperation = "source-over";
+
+    fg.drawImage(originalImage,0,0,width,height);
+
+    fg.globalCompositeOperation = "destination-in";
+
+    const softness = Number($("feather").value) *
+        Math.max(width,height)/PREVIEW_SIZE;
+
+    fg.filter = softness > 0 ?
+        "blur(" + softness + "px)" : "none";
+
+    fg.drawImage(refinedMask,0,0,width,height);
+
+    fg.filter = "none";
+    fg.globalCompositeOperation = "source-over";
+
+    ctx.drawImage(foregroundCanvas,0,0);
+}
+
+function renderPreview() {
+    if (!hasResult || !originalImage) return;
+
+    const width = originalCanvas.width;
+    const height = originalCanvas.height;
+
+    if (compare) {
+        liveCanvas.width = width;
+        liveCanvas.height = height;
+
+        context(liveCanvas).drawImage(
+            originalCanvas,0,0
+        );
+
+    } else {
+        renderComposite(
+            liveCanvas,width,height,
+            $("format").value
+        );
+    }
+
+    updateExportInfo();
+}
+
+function schedulePreview() {
+    cancelAnimationFrame(previewFrame);
+
+    previewFrame = requestAnimationFrame(() => {
         try {
-
-            await refineForeground();
+            renderPreview();
 
         } catch (error) {
-
             console.error(error);
 
             setStatus(
-
-                "Unable to refine edges. Please try again.",
-
+                "Preview could not be updated. Try a smaller image.",
                 "error"
-
             );
-
-            $("downloadBtn").disabled = true;
-
         }
-
-    }, 180);
-
+    });
 }
 
-$("cleanupSlider").oninput = updateEdgeSettings;
+function updateLabels() {
+    $("brushValue").textContent =
+        $("brushSize").value + " px";
 
-$("restoreSlider").oninput = updateEdgeSettings;
+    $("cleanupValue").textContent =
+        $("cleanup").value + "%";
 
-$("resetEdgesBtn").onclick = () => {
+    $("strengthValue").textContent =
+        $("strength").value + "%";
 
-    if (busy) return;
+    $("featherValue").textContent =
+        $("feather").value + " px";
 
-    $("cleanupSlider").value = 15;
+    $("blurValue").textContent =
+        $("blur").value + " px";
 
-    $("restoreSlider").value = 15;
+    $("qualityValue").textContent =
+        $("quality").value + "%";
+}
 
-    updateEdgeSettings();
+function updateBackgroundControls() {
+    const mode = $("backgroundMode").value;
 
-};
+    $("gradientOptions").hidden = mode !== "gradient";
+    $("customOptions").hidden = mode !== "image";
+    $("blurOptions").hidden = mode !== "blur";
+}
 
+function exportDimensions() {
+    const value = $("resolution").value;
 
-/* BACKGROUND COLORS */
+    const limit = value === "original" ?
+        MAX_OUTPUT_DIMENSION : Number(value);
 
-function selectBackground(color) {
-
-    backgroundColor = color;
-
-    const resultBox = $("resultBox");
-
-    resultBox.classList.toggle(
-
-        "checker",
-
-        color === "transparent"
-
+    return dimensions(
+        originalImage.naturalWidth,
+        originalImage.naturalHeight,
+        limit,
+        MAX_OUTPUT_PIXELS
     );
+}
 
-    resultBox.style.backgroundColor =
+function updateExportInfo() {
+    if (!originalImage || !hasResult) return;
 
-        color === "transparent" ? "" : color;
+    const size = exportDimensions();
 
-    $("colorLabel").textContent =
+    const format = $("format").value
+        .split("/")[1].toUpperCase();
 
-        "Background: " +
+    $("resultInfo").textContent =
+        size.width + " × " + size.height + " • " + format;
 
-        (
+    $("exportInfo").textContent =
+        "Output: " + size.width + " × " + size.height + " pixels";
 
-            color === "transparent"
+    $("formatNotice").textContent =
+        $("format").value === "image/jpeg" &&
+        $("backgroundMode").value === "transparent" ?
+        "JPG does not support transparency. White will be used." :
+        "";
+}
 
-                ? "Transparent"
+function setBrush(mode) {
+    brushMode = mode;
 
-                : color.toUpperCase()
-
-        );
-
-    document.querySelectorAll("[data-color]")
+    document.querySelectorAll("[data-brush]")
         .forEach(button => {
+            const selected = button.dataset.brush === mode;
 
-            const selected =
-
-                button.dataset.color === color;
-
-            button.classList.toggle(
-
-                "selected",
-
-                selected
-
-            );
-
-            button.setAttribute(
-
-                "aria-pressed",
-
-                String(selected)
-
-            );
-
+            button.classList.toggle("selected",selected);
+            button.setAttribute("aria-pressed",String(selected));
         });
 
+    liveCanvas.style.cursor =
+        mode === "none" ? "default" : "crosshair";
 }
 
-document.querySelectorAll("[data-color]")
-    .forEach(button => {
+function saveHistory() {
+    if (!hasResult) return;
 
-        button.onclick = () => {
+    const data = context(
+        brushCanvas,
+        {willReadFrequently:true}
+    ).getImageData(
+        0,0,brushCanvas.width,brushCanvas.height
+    );
 
-            if (!busy && foregroundBlob) {
+    // Bound history memory for larger images.
+    const maxEntries = Math.max(
+        2,
+        Math.min(
+            MAX_HISTORY,
+            Math.floor(48000000 / data.data.byteLength)
+        )
+    );
 
-                selectBackground(
+    history = history.slice(0,historyIndex+1);
 
-                    button.dataset.color
+    history.push(data);
 
-                );
-
-            }
-
-        };
-
-    });
-
-$("customColor").oninput = () => {
-
-    if (!busy && foregroundBlob) {
-
-        selectBackground(
-
-            $("customColor").value
-
-        );
-
+    while (history.length > maxEntries) {
+        history.shift();
     }
 
-};
+    historyIndex = history.length-1;
 
+    updateButtons();
+}
 
-/* DOWNLOAD FILE */
+function restoreHistory() {
+    if (!history[historyIndex]) return;
 
-function downloadBlob(blob, filename) {
+    context(brushCanvas).putImageData(
+        history[historyIndex],0,0
+    );
 
+    edgeDirty = true;
+
+    schedulePreview();
+    updateButtons();
+}
+
+function pointerPosition(event) {
+    const rect = liveCanvas.getBoundingClientRect();
+
+    return {
+        x: (event.clientX-rect.left) *
+            brushCanvas.width/rect.width,
+
+        y: (event.clientY-rect.top) *
+            brushCanvas.height/rect.height
+    };
+}
+
+function paintStroke(from,to) {
+    const ctx = context(brushCanvas);
+
+    const rect = liveCanvas.getBoundingClientRect();
+
+    const size = Number($("brushSize").value) *
+        brushCanvas.width / rect.width;
+
+    ctx.strokeStyle =
+        brushMode === "erase" ? "#000000" : "#ffffff";
+
+    ctx.fillStyle = ctx.strokeStyle;
+    ctx.lineWidth = size;
+    ctx.lineCap = "round";
+    ctx.lineJoin = "round";
+
+    ctx.beginPath();
+    ctx.moveTo(from.x,from.y);
+    ctx.lineTo(to.x,to.y);
+    ctx.stroke();
+
+    ctx.beginPath();
+    ctx.arc(to.x,to.y,size/2,0,Math.PI*2);
+    ctx.fill();
+
+    edgeDirty = true;
+
+    schedulePreview();
+}
+
+function finishStroke() {
+    if (!drawing) return;
+
+    drawing = false;
+    lastPoint = null;
+
+    if (hasResult) saveHistory();
+}
+
+liveCanvas.addEventListener("pointerdown",event => {
+    if (
+        busy || !hasResult || compare ||
+        brushMode === "none" ||
+        event.button !== 0 || !event.isPrimary
+    ) return;
+
+    event.preventDefault();
+
+    drawing = true;
+    lastPoint = pointerPosition(event);
+
+    liveCanvas.setPointerCapture(event.pointerId);
+
+    paintStroke(lastPoint,lastPoint);
+});
+
+liveCanvas.addEventListener("pointermove",event => {
+    if (!drawing || busy || !event.isPrimary) return;
+
+    const point = pointerPosition(event);
+
+    paintStroke(lastPoint,point);
+
+    lastPoint = point;
+});
+
+liveCanvas.addEventListener("pointerup",finishStroke);
+liveCanvas.addEventListener("pointercancel",finishStroke);
+liveCanvas.addEventListener("lostpointercapture",finishStroke);
+
+function applyZoom() {
+    originalCanvas.style.transform = "scale("+zoom+")";
+    liveCanvas.style.transform = "scale("+zoom+")";
+
+    $("zoomValue").textContent =
+        Math.round(zoom*100)+"%";
+}
+
+async function loadCustomBackground(file) {
+    if (!file || busy || !hasResult) return;
+
+    let url = null;
+
+    try {
+        validateFile(file);
+        setBusy(true);
+
+        url = URL.createObjectURL(file);
+
+        const img = await decodeImage(url);
+
+        validateDimensions(img);
+
+        if (customURL) URL.revokeObjectURL(customURL);
+
+        customImage = img;
+        customURL = url;
+        url = null;
+
+        $("backgroundMode").value = "image";
+        $("customInfo").textContent = file.name;
+
+        updateBackgroundControls();
+        schedulePreview();
+
+        setStatus("Custom background applied.","success");
+
+    } catch (error) {
+        if (url) URL.revokeObjectURL(url);
+
+        setStatus(error.message,"error");
+
+    } finally {
+        setBusy(false);
+    }
+}
+
+function downloadBlob(blob,filename) {
     const url = URL.createObjectURL(blob);
 
     const link = document.createElement("a");
 
     link.href = url;
-
     link.download = filename;
 
     document.body.appendChild(link);
-
     link.click();
-
     link.remove();
 
-    setTimeout(() => {
-
-        URL.revokeObjectURL(url);
-
-    }, 60000);
-
+    setTimeout(() => URL.revokeObjectURL(url),60000);
 }
 
+async function downloadImage() {
+    if (busy || !hasResult) return;
 
-/* DOWNLOAD PNG */
+    finishStroke();
 
-$("downloadBtn").onclick = async () => {
-
-    if (
-        busy ||
-        !foregroundBlob ||
-        !foregroundImage
-    ) return;
-
-    if (backgroundColor === "transparent") {
-
-        downloadBlob(
-
-            foregroundBlob,
-
-            "Image-Editor-Pixel-No-Background.png"
-
-        );
-
-        setStatus(
-
-            "Your transparent PNG download is ready.",
-
-            "success"
-
-        );
-
+    if ($("backgroundMode").value === "image" && !customImage) {
+        setStatus("Please upload a custom background first.","error");
         return;
-
     }
 
     setBusy(true);
@@ -2331,78 +2182,251 @@ $("downloadBtn").onclick = async () => {
     const canvas = document.createElement("canvas");
 
     try {
+        setStatus("Preparing high-resolution export...");
 
-        canvas.width = sourceWidth;
+        // Give the browser an opportunity to display the status.
+        await new Promise(resolve => setTimeout(resolve,30));
 
-        canvas.height = sourceHeight;
+        const size = exportDimensions();
 
-        const ctx = canvas.getContext("2d");
+        const type = $("format").value;
+        const quality = Number($("quality").value)/100;
 
-        ctx.fillStyle = backgroundColor;
-
-        ctx.fillRect(
-
-            0,
-
-            0,
-
-            canvas.width,
-
-            canvas.height
-
+        renderComposite(
+            canvas,size.width,size.height,type
         );
 
-        ctx.drawImage(
+        const blob = await canvasBlob(canvas,type,quality);
 
-            foregroundImage,
+        const extension = type === "image/jpeg" ?
+            "jpg" : type.split("/")[1];
 
-            0,
+        const name = $("filename").value
+            .replace(/[\\/:*?"<>|\u0000-\u001f]/g,"-")
+            .trim()
+            .replace(/[. ]+$/,"")
+            .slice(0,100) || "No-Background";
 
-            0
-
-        );
-
-        const blob = await canvasToPNG(canvas);
-
-        downloadBlob(
-
-            blob,
-
-            "Image-Editor-Pixel-New-Background.png"
-
-        );
+        downloadBlob(blob,name+"."+extension);
 
         setStatus(
-
-            "Your PNG download is ready.",
-
+            "Download requested • " +
+            size.width+" × "+size.height+
+            " • "+formatBytes(blob.size),
             "success"
-
         );
 
     } catch (error) {
-
         console.error(error);
 
         setStatus(
-
-            "Download failed. Please try again.",
-
+            "Export failed. Try a smaller export resolution.",
             "error"
-
         );
 
     } finally {
-
-        canvas.width = 0;
-
-        canvas.height = 0;
+        releaseCanvas(canvas);
+        releaseCanvas(foregroundCanvas);
 
         setBusy(false);
+    }
+}
 
+$("chooseBtn").onclick = () => $("fileInput").click();
+$("newBtn").onclick = () => $("fileInput").click();
+$("clearBtn").onclick = clearImage;
+
+$("fileInput").onchange = event => {
+    const file = event.target.files[0];
+
+    event.target.value = "";
+
+    loadImage(file);
+};
+
+$("dropArea").ondragover = event => {
+    event.preventDefault();
+
+    if (!busy) $("dropArea").classList.add("active");
+};
+
+$("dropArea").ondragleave = () => {
+    $("dropArea").classList.remove("active");
+};
+
+$("dropArea").ondrop = event => {
+    event.preventDefault();
+
+    $("dropArea").classList.remove("active");
+
+    if (!busy) loadImage(event.dataTransfer.files[0]);
+};
+
+$("removeBtn").onclick = removeBackground;
+$("downloadBtn").onclick = downloadImage;
+
+$("modelSelect").onchange = () => {
+    const descriptions = {
+        isnet_quint8:
+            "Smaller quantized model for lower resource usage.",
+        isnet_fp16:
+            "Balanced model size and image quality.",
+        isnet:
+            "Full precision model. May require more time and memory."
+    };
+
+    $("qualityDescription").textContent =
+        descriptions[$("modelSelect").value];
+
+    if (hasResult) {
+        setStatus("Click Run AI Again to apply the selected model.");
+    }
+};
+
+$("deviceSelect").onchange = () => {
+    if (hasResult) {
+        setStatus("Device preference applies on the next AI run.");
+    }
+};
+
+document.querySelectorAll("[data-brush]")
+    .forEach(button => {
+        button.onclick = () => {
+            finishStroke();
+
+            if (compare) {
+                compare = false;
+
+                $("compareBtn").textContent = "Show Before";
+                $("liveTitle").textContent = "Live Preview";
+            }
+
+            setBrush(button.dataset.brush);
+            schedulePreview();
+        };
+    });
+
+$("undoBtn").onclick = () => {
+    if (busy || historyIndex <= 0) return;
+
+    historyIndex--;
+    restoreHistory();
+};
+
+$("redoBtn").onclick = () => {
+    if (busy || historyIndex >= history.length-1) return;
+
+    historyIndex++;
+    restoreHistory();
+};
+
+$("compareBtn").onclick = () => {
+    finishStroke();
+
+    compare = !compare;
+
+    $("compareBtn").textContent =
+        compare ? "Show After" : "Show Before";
+
+    $("liveTitle").textContent =
+        compare ? "Before" : "Live Preview";
+
+    schedulePreview();
+};
+
+$("zoomIn").onclick = () => {
+    zoom = Math.min(3,zoom+.25);
+    applyZoom();
+};
+
+$("zoomOut").onclick = () => {
+    zoom = Math.max(1,zoom-.25);
+    applyZoom();
+};
+
+$("zoomReset").onclick = () => {
+    zoom = 1;
+    applyZoom();
+};
+
+["cleanup","strength"].forEach(id => {
+    $(id).oninput = () => {
+        updateLabels();
+        edgeDirty = true;
+        schedulePreview();
+    };
+});
+
+["feather","blur","quality","brushSize"].forEach(id => {
+    $(id).oninput = () => {
+        updateLabels();
+
+        if (id !== "brushSize" && id !== "quality") {
+            schedulePreview();
+        }
+    };
+});
+
+$("resetEdges").onclick = () => {
+    $("cleanup").value = 3;
+    $("strength").value = 5;
+    $("feather").value = 0;
+
+    edgeDirty = true;
+
+    updateLabels();
+    schedulePreview();
+};
+
+$("backgroundMode").onchange = () => {
+    updateBackgroundControls();
+    schedulePreview();
+};
+
+document.querySelectorAll("[data-color]")
+    .forEach(button => {
+        button.onclick = () => {
+            $("backgroundMode").value = "solid";
+            $("color1").value = button.dataset.color;
+
+            updateBackgroundControls();
+            schedulePreview();
+        };
+    });
+
+$("color1").oninput = () => {
+    if (
+        $("backgroundMode").value !== "solid" &&
+        $("backgroundMode").value !== "gradient"
+    ) {
+        $("backgroundMode").value = "solid";
     }
 
+    updateBackgroundControls();
+    schedulePreview();
 };
+
+$("color2").oninput = schedulePreview;
+
+$("customBtn").onclick = () => $("backgroundInput").click();
+
+$("backgroundInput").onchange = event => {
+    const file = event.target.files[0];
+
+    event.target.value = "";
+
+    loadCustomBackground(file);
+};
+
+$("format").onchange = () => {
+    updateButtons();
+    schedulePreview();
+};
+
+$("resolution").onchange = updateExportInfo;
+
+updateLabels();
+updateButtons();
 
 </script>
 
