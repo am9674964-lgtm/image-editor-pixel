@@ -5,34 +5,118 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-<title>Free HD Image Enhancer Online | Image Editor Pixel</title>
+<title>HD Image Enhancer Online Free - Improve Photo Quality & Upscale</title>
 
-<meta name="description" content="Enhance images online with live preview. Adjust sharpness, brightness, contrast and saturation. Upscale and download images for free.">
+<meta name="description" content="Enhance photo quality online for free. Sharpen images, reduce noise, adjust clarity, exposure and colors, and upscale images up to 4X with live preview.">
 
-<meta name="robots" content="index, follow">
+<meta name="robots" content="index, follow, max-image-preview:large">
+<meta name="theme-color" content="#111827">
+
+<link rel="canonical" href="https://image-editor-pixel.pages.dev/image-enhancer">
+
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Image Editor Pixel">
+<meta property="og:title" content="Free HD Image Enhancement Studio">
+<meta property="og:description" content="Improve photo quality with advanced image enhancement controls, live preview and high-resolution export.">
+<meta property="og:url" content="https://image-editor-pixel.pages.dev/image-enhancer">
+
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="HD Image Enhancer Online Free">
+<meta name="twitter:description" content="Sharpen, enhance and upscale your photos directly in your browser.">
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebApplication",
+  "name": "HD Image Enhancement Studio",
+  "url": "https://image-editor-pixel.pages.dev/image-enhancer",
+  "applicationCategory": "MultimediaApplication",
+  "operatingSystem": "Any",
+  "browserRequirements": "Modern browser with JavaScript enabled",
+  "description": "Browser-based photo enhancer with sharpening, noise reduction, color adjustments and image upscaling.",
+  "isAccessibleForFree": true,
+  "offers": {
+    "@type": "Offer",
+    "price": "0",
+    "priceCurrency": "USD"
+  },
+  "publisher": {
+    "@type": "Organization",
+    "name": "Image Editor Pixel"
+  },
+  "featureList": [
+    "Live image preview",
+    "GPU accelerated image processing",
+    "Noise reduction",
+    "Image sharpening",
+    "Clarity adjustment",
+    "Exposure adjustment",
+    "Color correction",
+    "Image upscaling up to 4X",
+    "JPG PNG and WebP export",
+    "Local browser processing"
+  ]
+}
+</script>
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    {
+      "@type": "ListItem",
+      "position": 1,
+      "name": "Home",
+      "item": "https://image-editor-pixel.pages.dev/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 2,
+      "name": "HD Image Enhancer",
+      "item": "https://image-editor-pixel.pages.dev/image-enhancer"
+    }
+  ]
+}
+</script>
 
 <style>
+
+:root {
+    --primary: #4f46e5;
+    --accent: #818cf8;
+    --dark: #111827;
+    --panel: #1f2937;
+    --border: #374151;
+    --light: #f8fafc;
+    --muted: #cbd5e1;
+}
+
 * {
     box-sizing: border-box;
     margin: 0;
     padding: 0;
 }
 
+[hidden] {
+    display: none !important;
+}
+
 body {
     font-family: Arial, sans-serif;
-    background: #f8fafc;
+    background: var(--light);
     color: #172033;
 }
 
 header {
     background: white;
-    padding: 20px 6%;
     border-bottom: 1px solid #e2e8f0;
+    padding: 18px 6%;
     display: flex;
-    justify-content: space-between;
     align-items: center;
+    justify-content: space-between;
     flex-wrap: wrap;
-    gap: 15px;
+    gap: 12px;
 }
 
 header a {
@@ -41,589 +125,924 @@ header a {
 }
 
 .logo {
-    font-size: 24px;
+    font-size: 23px;
     font-weight: bold;
-    color: #4f46e5;
+    color: var(--primary);
 }
 
 .hero {
     text-align: center;
-    padding: 50px 20px;
-    background: linear-gradient(135deg, #eef2ff, #f3e8ff);
+    padding: 40px 20px;
+    background: linear-gradient(135deg,#eef2ff,#f3e8ff);
 }
 
 .hero h1 {
-    font-size: clamp(28px, 5vw, 42px);
-    margin-bottom: 15px;
+    font-size: clamp(27px,5vw,42px);
+    margin-bottom: 14px;
 }
 
 .hero p {
-    color: #64748b;
-    line-height: 1.7;
-    max-width: 750px;
+    max-width: 760px;
     margin: auto;
+    line-height: 1.7;
+    color: #475569;
 }
 
 .container {
-    max-width: 1050px;
-    margin: 30px auto;
-    padding: 0 20px;
+    max-width: 1150px;
+    margin: 25px auto;
+    padding: 0 16px;
 }
 
-.editor {
-    background: white;
-    padding: 25px;
-    border: 1px solid #e2e8f0;
-    border-radius: 20px;
-    box-shadow: 0 5px 25px #00000008;
+button,
+select,
+input {
+    font: inherit;
+}
+
+button {
+    border: none;
+    border-radius: 8px;
+    padding: 12px 16px;
+    background: var(--primary);
+    color: white;
+    cursor: pointer;
+    font-weight: bold;
+}
+
+button:hover:not(:disabled) {
+    filter: brightness(1.12);
+}
+
+button:disabled {
+    opacity: .45;
+    cursor: not-allowed;
+}
+
+button:focus-visible,
+input:focus-visible,
+select:focus-visible,
+a:focus-visible,
+summary:focus-visible,
+.controls-scroll:focus-visible {
+    outline: 3px solid #818cf8;
+    outline-offset: 3px;
 }
 
 .upload-area {
+    background: white;
     border: 2px dashed #818cf8;
-    background: #f5f3ff;
-    border-radius: 16px;
-    padding: 45px 15px;
+    border-radius: 18px;
     text-align: center;
+    padding: 55px 18px;
 }
 
 .upload-area.active {
-    background: #ddd6fe;
+    background: #e0e7ff;
 }
 
 .upload-icon {
-    font-size: 50px;
+    font-size: 48px;
     margin-bottom: 15px;
 }
 
 .upload-area p {
-    color: #64748b;
-    margin: 15px 0;
-}
-
-button {
-    background: #4f46e5;
-    color: white;
-    border: none;
-    border-radius: 9px;
-    padding: 14px 22px;
-    font-size: 15px;
-    font-weight: bold;
-    cursor: pointer;
-}
-
-button:hover:not(:disabled) {
-    background: #4338ca;
-}
-
-button:disabled {
-    opacity: 0.5;
-    cursor: not-allowed;
+    color: #475569;
+    margin: 14px 0;
+    line-height: 1.6;
 }
 
 #fileInput {
     display: none;
 }
 
-.toolbar {
+/* Studio layout */
+
+.studio {
+    background: var(--dark);
+    color: #f8fafc;
+    border-radius: 18px;
+    border: 1px solid var(--border);
+    overflow: hidden;
+    box-shadow: 0 10px 35px #00000018;
+}
+
+.studio-toolbar {
     display: flex;
-    justify-content: center;
-    gap: 12px;
+    align-items: center;
+    justify-content: space-between;
     flex-wrap: wrap;
-    margin-top: 20px;
+    gap: 8px;
+    padding: 12px;
+    border-bottom: 1px solid var(--border);
 }
 
-#removeBtn {
-    background: #fee2e2;
-    color: #dc2626;
+.toolbar-group {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 7px;
 }
 
-#removeBtn:hover:not(:disabled) {
-    background: #fecaca;
+.secondary {
+    background: #374151;
+    color: white;
+}
+
+.danger {
+    background: #7f1d1d;
+    color: white;
+}
+
+.small-button {
+    padding: 9px 12px;
+    font-size: 13px;
+}
+
+.engine-label {
+    font-size: 12px;
+    color: #a7f3d0;
+}
+
+/* Fixed preview area */
+
+.preview-panel {
+    padding: 12px;
+    background: #111827;
+    flex-shrink: 0;
 }
 
 .preview-grid {
     display: grid;
-    grid-template-columns: 1fr 1fr;
-    gap: 20px;
-    margin-top: 25px;
+    grid-template-columns: minmax(0,1fr) minmax(0,1fr);
+    gap: 12px;
 }
 
 .preview-card {
-    border: 1px solid #e2e8f0;
-    padding: 15px;
-    border-radius: 12px;
-    text-align: center;
     min-width: 0;
-}
-
-.preview-card h3 {
-    margin-bottom: 15px;
-}
-
-.image-box {
-    height: 300px;
-    background: #f1f5f9;
-    border-radius: 8px;
-    display: flex;
-    justify-content: center;
-    align-items: center;
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    background: #1f2937;
     overflow: hidden;
 }
 
-.image-box img,
-.image-box canvas {
-    display: block;
-    width: 100%;
-    height: 100%;
-    object-fit: contain;
-}
-
-.preview-card p {
-    margin-top: 12px;
+.preview-heading {
+    padding: 10px;
+    text-align: center;
     font-size: 14px;
     font-weight: bold;
-    line-height: 1.7;
 }
 
 .live-label {
-    display: inline-block;
-    background: #dcfce7;
-    color: #15803d;
-    padding: 5px 10px;
-    font-size: 12px;
-    border-radius: 20px;
+    color: #86efac;
+    font-size: 11px;
     margin-left: 5px;
-    vertical-align: middle;
 }
 
-.settings {
-    margin-top: 25px;
-    background: #f8fafc;
-    padding: 20px;
-    border-radius: 12px;
+.image-box {
+    height: clamp(160px,30vh,330px);
+    overflow: hidden;
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background-color: #111827;
+    background-image:
+        linear-gradient(45deg,#293241 25%,transparent 25%),
+        linear-gradient(-45deg,#293241 25%,transparent 25%),
+        linear-gradient(45deg,transparent 75%,#293241 75%),
+        linear-gradient(-45deg,transparent 75%,#293241 75%);
+    background-size: 20px 20px;
+    background-position: 0 0,0 10px,10px -10px,-10px 0;
 }
 
-.settings h3 {
+.image-box canvas {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    transform-origin: center;
+    display: block;
+}
+
+.image-info {
+    font-size: 12px;
+    color: #cbd5e1;
+    text-align: center;
+    padding: 10px 5px;
+    min-height: 48px;
+    line-height: 1.5;
+    overflow-wrap: anywhere;
+}
+
+.preview-options {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 8px;
+    flex-wrap: wrap;
+    margin-top: 10px;
+}
+
+.preview-options select {
+    width: auto;
+}
+
+/* Only controls scroll */
+
+.controls-scroll {
+    height: clamp(210px,34vh,390px);
+    overflow-y: auto;
+    overscroll-behavior-y: contain;
+    scrollbar-width: thin;
+    scrollbar-color: #64748b #1f2937;
+    background: #1f2937;
+    border-top: 1px solid var(--border);
+    border-bottom: 1px solid var(--border);
+    padding: 16px;
+}
+
+.controls-scroll::-webkit-scrollbar {
+    width: 8px;
+}
+
+.controls-scroll::-webkit-scrollbar-thumb {
+    background: #64748b;
+    border-radius: 8px;
+}
+
+.control-heading {
+    font-size: 17px;
+    margin-bottom: 12px;
+}
+
+.control-note {
+    color: #cbd5e1;
+    font-size: 12px;
+    line-height: 1.6;
+    margin-bottom: 15px;
+}
+
+.preset-grid {
+    display: grid;
+    grid-template-columns: repeat(4,minmax(0,1fr));
+    gap: 8px;
     margin-bottom: 20px;
 }
 
-label {
-    display: block;
-    font-weight: bold;
-    margin: 20px 0 10px;
+.preset-grid button {
+    background: #374151;
+    font-size: 13px;
+    padding: 12px 8px;
 }
 
-select {
-    width: 100%;
-    padding: 13px;
-    border: 1px solid #cbd5e1;
-    border-radius: 8px;
-    background: white;
-    font-size: 16px;
+.preset-grid button:hover:not(:disabled) {
+    background: #4338ca;
+}
+
+.control-section {
+    margin-bottom: 12px;
+    border: 1px solid #475569;
+    border-radius: 10px;
+    background: #111827;
+}
+
+.control-section summary {
+    cursor: pointer;
+    font-weight: bold;
+    padding: 14px;
+}
+
+.slider-grid {
+    display: grid;
+    grid-template-columns: repeat(2,minmax(0,1fr));
+    gap: 18px;
+    padding: 12px 14px 20px;
+}
+
+.slider-item {
+    min-width: 0;
+}
+
+.slider-item label {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 6px;
+    font-size: 13px;
+    margin-bottom: 10px;
+}
+
+.slider-value {
+    color: #a5b4fc;
+    font-variant-numeric: tabular-nums;
 }
 
 input[type="range"] {
     width: 100%;
-    accent-color: #4f46e5;
+    accent-color: #818cf8;
     cursor: pointer;
+    min-height: 24px;
 }
 
-.value {
-    float: right;
-    color: #4f46e5;
+select,
+input[type="text"] {
+    width: 100%;
+    padding: 11px;
+    border: 1px solid #64748b;
+    border-radius: 8px;
+    background: #111827;
+    color: white;
+    font-size: 14px;
 }
 
-.presets {
-    display: flex;
-    gap: 10px;
-    flex-wrap: wrap;
-    margin-top: 20px;
-}
-
-.presets button {
-    background: #e0e7ff;
-    color: #4338ca;
-    padding: 10px 15px;
-}
-
-.presets button:hover:not(:disabled) {
-    background: #c7d2fe;
-}
-
-.actions {
+.export-grid {
     display: grid;
-    grid-template-columns: 1fr 1fr;
-    gap: 15px;
-    margin-top: 25px;
+    grid-template-columns: repeat(2,minmax(0,1fr));
+    gap: 14px;
+    padding: 14px;
+}
+
+.export-grid label {
+    display: block;
+    font-size: 13px;
+    margin-bottom: 8px;
+}
+
+.full-width {
+    grid-column: 1/-1;
+}
+
+.export-bar {
+    padding: 14px;
+    background: #111827;
+}
+
+.export-info {
+    text-align: center;
+    color: #cbd5e1;
+    font-size: 13px;
+    line-height: 1.6;
+    margin-bottom: 12px;
+}
+
+.export-actions {
+    display: grid;
+    grid-template-columns: 1fr 2fr;
+    gap: 10px;
 }
 
 #downloadBtn {
-    background: #16a34a;
-}
-
-#downloadBtn:hover:not(:disabled) {
     background: #15803d;
+    min-height: 46px;
 }
 
 #status {
+    padding: 12px 4px;
+    line-height: 1.6;
     text-align: center;
     color: #475569;
-    margin-top: 15px;
-    line-height: 1.7;
+    overflow-wrap: anywhere;
 }
 
-.hidden {
-    display: none !important;
+#status.error {
+    color: #b91c1c;
+}
+
+#status.success {
+    color: #166534;
+}
+
+progress {
+    width: 100%;
+    height: 12px;
+    accent-color: #818cf8;
+    margin-bottom: 12px;
 }
 
 .notice {
-    margin-top: 20px;
     background: #eef2ff;
-    color: #4338ca;
+    color: #3730a3;
     padding: 15px;
     border-radius: 10px;
-    font-size: 14px;
+    margin-top: 15px;
+    font-size: 13px;
     line-height: 1.7;
 }
 
+/* SEO content */
+
 .content {
-    max-width: 850px;
-    margin: 50px auto;
+    max-width: 900px;
+    margin: 45px auto;
     padding: 0 20px;
     line-height: 1.8;
 }
 
 .content h2 {
-    margin: 25px 0 15px;
+    font-size: 25px;
+    margin: 28px 0 14px;
+    line-height: 1.4;
 }
 
+.content h3 {
+    margin: 20px 0 10px;
+}
+
+.content p {
+    margin-bottom: 14px;
+    color: #475569;
+}
+
+.content ul,
 .content ol {
-    padding-left: 25px;
+    padding-left: 24px;
+    margin-bottom: 18px;
 }
 
-details {
+.content li {
+    margin-bottom: 8px;
+}
+
+.content a {
+    color: #4338ca;
+}
+
+.faq {
     background: white;
     border: 1px solid #e2e8f0;
     border-radius: 10px;
-    padding: 18px;
-    margin-bottom: 12px;
+    padding: 15px;
+    margin-bottom: 10px;
 }
 
-summary {
+.faq summary {
     cursor: pointer;
     font-weight: bold;
 }
 
-details p {
+.faq p {
     margin-top: 10px;
-    color: #64748b;
+    margin-bottom: 0;
+}
+
+.related-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit,minmax(210px,1fr));
+    gap: 12px;
+}
+
+.related-card {
+    display: block;
+    background: white;
+    border: 1px solid #e2e8f0;
+    border-radius: 12px;
+    padding: 18px;
+    text-decoration: none;
+}
+
+.related-card:hover {
+    border-color: #818cf8;
+}
+
+.related-card p {
+    font-size: 14px;
+    margin: 8px 0 0;
 }
 
 footer {
     background: #111827;
     color: #cbd5e1;
-    padding: 35px 20px;
     text-align: center;
+    padding: 30px 15px;
     line-height: 2;
 }
 
 footer a {
+    display: inline-block;
     color: #cbd5e1;
     text-decoration: none;
-    margin: 8px;
+    margin: 5px 9px;
 }
 
-@media(max-width: 600px) {
-
-    .preview-grid,
-    .actions {
-        grid-template-columns: 1fr;
-    }
-
-    .editor {
-        padding: 15px;
-    }
+@media(max-width:600px) {
 
     header {
         justify-content: center;
     }
 
-    .image-box {
-        height: 240px;
+    .logo {
+        font-size: 21px;
     }
 
-    .settings {
-        padding: 15px;
+    .container {
+        padding: 0 8px;
+    }
+
+    .hero {
+        padding: 30px 15px;
+    }
+
+    .preview-panel {
+        padding: 8px;
+    }
+
+    .preview-grid {
+        gap: 6px;
+    }
+
+    .image-box {
+        height: clamp(125px,25vh,220px);
+    }
+
+    .preview-heading {
+        font-size: 12px;
+        padding: 9px 3px;
+    }
+
+    .image-info {
+        font-size: 10px;
+        min-height: 45px;
+    }
+
+    .controls-scroll {
+        padding: 12px;
+        height: clamp(180px,32vh,300px);
+    }
+
+    .preset-grid {
+        grid-template-columns: repeat(2,minmax(0,1fr));
+    }
+
+    .slider-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .small-button {
+        padding: 8px 10px;
+        font-size: 12px;
+    }
+
+    .export-bar {
+        padding: 10px;
+    }
+
+    .export-actions button {
+        font-size: 13px;
+        padding: 12px 8px;
+    }
+
+    .content h2 {
+        font-size: 22px;
+    }
+
+}
+
+@media(prefers-reduced-motion:reduce) {
+    * {
+        scroll-behavior: auto !important;
     }
 }
+
 </style>
 </head>
 
 <body>
 
 <header>
-
-    <a href="index.html" class="logo">
-        ◈ Image Editor Pixel
-    </a>
-
-    <a href="index.html">← All Tools</a>
-
+    <a class="logo" href="/">◈ Image Editor Pixel</a>
+    <a href="/">← All Tools</a>
 </header>
 
 <section class="hero">
-
-    <h1>HD Image Enhancer</h1>
-
+    <h1>Free HD Image Enhancement Studio</h1>
     <p>
-        Bring out the best in your images.
-        Adjust sharpness, brightness, contrast and colors
-        with instant live preview.
-        Free, easy and no sign-up required.
+        Improve photo quality with advanced sharpening,
+        noise reduction, clarity, lighting and color controls.
+        Preview changes live and export high-resolution images.
     </p>
-
 </section>
 
 <main class="container">
 
-<div class="editor">
+<input type="file"
+       id="fileInput"
+       accept="image/jpeg,image/png,image/webp"
+       aria-label="Select an image">
 
-    <input type="file"
-           id="fileInput"
-           accept="image/jpeg,image/png,image/webp">
+<section class="upload-area" id="dropArea">
 
-    <div class="upload-area" id="dropArea">
+    <div class="upload-icon" aria-hidden="true">✨</div>
 
-        <div class="upload-icon">✨</div>
+    <h2>Upload Your Image</h2>
 
-        <h2>Upload Your Image</h2>
+    <p>Drag and drop a JPG, PNG or WebP image here.</p>
 
-        <p>Drag & drop JPG, PNG or WebP images here</p>
+    <button type="button" id="chooseBtn">
+        Select Image
+    </button>
 
-        <button id="chooseBtn">
-            Select Image
-        </button>
+    <p>
+        Maximum file size: 20 MB<br>
+        Maximum input resolution: 40 megapixels
+    </p>
 
-        <p>Maximum file size: 20 MB</p>
+</section>
 
-    </div>
+<section class="studio" id="studio" hidden>
 
-    <div id="editorPanel" class="hidden">
+    <div class="studio-toolbar">
 
-        <div class="toolbar">
+        <div class="toolbar-group">
 
-            <button id="newImageBtn">
-                Upload New Image
+            <button class="small-button secondary"
+                    id="newImageBtn">
+                New Image
             </button>
 
-            <button id="removeBtn">
-                Remove Image
+            <button class="small-button danger"
+                    id="removeBtn">
+                Remove
+            </button>
+
+            <button class="small-button secondary"
+                    id="undoBtn"
+                    disabled>
+                ↶ Undo
+            </button>
+
+            <button class="small-button secondary"
+                    id="redoBtn"
+                    disabled>
+                ↷ Redo
             </button>
 
         </div>
+
+        <span class="engine-label" id="engineLabel">
+            Initializing engine
+        </span>
+
+    </div>
+
+    <!-- Photos remain outside the scrolling controls -->
+
+    <div class="preview-panel">
 
         <div class="preview-grid">
 
             <div class="preview-card">
 
-                <h3>Original Image</h3>
+                <div class="preview-heading">
+                    Original Image
+                </div>
 
                 <div class="image-box">
 
-                    <img id="originalPreview"
-                         alt="Original image">
+                    <canvas id="originalCanvas"
+                            aria-label="Original image preview">
+                    </canvas>
 
                 </div>
 
-                <p id="originalInfo"></p>
+                <div class="image-info" id="originalInfo"></div>
 
             </div>
 
             <div class="preview-card">
 
-                <h3>
+                <div class="preview-heading">
                     Enhanced Image
                     <span class="live-label">LIVE</span>
-                </h3>
+                </div>
 
                 <div class="image-box">
 
                     <canvas id="liveCanvas"
-                            aria-label="Live enhanced image preview">
+                            aria-label="Enhanced image preview">
                     </canvas>
 
                 </div>
 
-                <p id="enhancedInfo">
-                    Live Preview
-                </p>
+                <div class="image-info" id="enhancedInfo"></div>
 
             </div>
 
         </div>
 
-        <div class="settings">
+        <div class="preview-options">
 
-            <h3>Image Enhancement Settings</h3>
-
-            <label for="scale">
-                Image Upscaling
-            </label>
-
-            <select id="scale">
-
-                <option value="1">
-                    1X - Original Size
-                </option>
-
-                <option value="2" selected>
-                    2X - HD Upscale
-                </option>
-
-                <option value="3">
-                    3X - Upscale
-                </option>
-
-                <option value="4">
-                    4X - Upscale
-                </option>
-
-            </select>
-
-            <label for="sharpness">
-
-                Sharpness
-
-                <span class="value"
-                      id="sharpnessValue">25%</span>
-
-            </label>
-
-            <input type="range"
-                   id="sharpness"
-                   min="0"
-                   max="100"
-                   value="25">
-
-            <label for="brightness">
-
-                Brightness
-
-                <span class="value"
-                      id="brightnessValue">100%</span>
-
-            </label>
-
-            <input type="range"
-                   id="brightness"
-                   min="50"
-                   max="150"
-                   value="100">
-
-            <label for="contrast">
-
-                Contrast
-
-                <span class="value"
-                      id="contrastValue">105%</span>
-
-            </label>
-
-            <input type="range"
-                   id="contrast"
-                   min="50"
-                   max="150"
-                   value="105">
-
-            <label for="saturation">
-
-                Saturation
-
-                <span class="value"
-                      id="saturationValue">105%</span>
-
-            </label>
-
-            <input type="range"
-                   id="saturation"
-                   min="0"
-                   max="200"
-                   value="105">
-
-            <div class="presets">
-
-                <button id="autoBtn">
-                    Quick Enhance
-                </button>
-
-                <button id="portraitBtn">
-                    Portrait
-                </button>
-
-                <button id="vividBtn">
-                    Vivid Colors
-                </button>
-
-                <button id="resetBtn">
-                    Reset
-                </button>
-
-            </div>
-
-            <label for="format">
-                Output Format
-            </label>
-
-            <select id="format">
-
-                <option value="image/jpeg">
-                    JPG
-                </option>
-
-                <option value="image/png">
-                    PNG
-                </option>
-
-                <option value="image/webp">
-                    WebP
-                </option>
-
-            </select>
-
-        </div>
-
-        <div class="actions">
-
-            <button id="enhanceBtn">
-                Enhance Image
+            <button class="small-button secondary"
+                    id="compareBtn"
+                    aria-pressed="false">
+                Show Before
             </button>
 
-            <button id="downloadBtn" disabled>
-                Download HD Image
-            </button>
+            <label for="zoom">Zoom</label>
 
-        </div>
+            <select id="zoom">
 
-        <div class="notice">
+                <option value="1">Fit</option>
+                <option value="1.5">150%</option>
+                <option value="2">200%</option>
+                <option value="3">300%</option>
 
-            Adjust your image with instant live preview
-            and download it directly.
-
-            This tool uses image interpolation,
-            sharpening and color adjustments.
-            It does not use an AI super-resolution
-            model or recover lost details.
+            </select>
 
         </div>
 
     </div>
 
-    <p id="status"
-       role="status"
-       aria-live="polite">
-    </p>
+    <!-- Scrollable editing controls -->
 
+    <div class="controls-scroll"
+         tabindex="0"
+         aria-label="Scrollable image enhancement controls">
+
+        <h2 class="control-heading">
+            Enhancement Controls
+        </h2>
+
+        <p class="control-note">
+            Scroll this panel to explore all editing tools.
+            Your image previews remain above the controls.
+        </p>
+
+        <div class="preset-grid">
+
+            <button data-preset="auto">
+                ✨ Auto Enhance
+            </button>
+
+            <button data-preset="portrait">
+                Portrait
+            </button>
+
+            <button data-preset="nature">
+                Nature
+            </button>
+
+            <button data-preset="old">
+                Old Photo
+            </button>
+
+            <button data-preset="document">
+                Document
+            </button>
+
+            <button data-preset="night">
+                Low Light
+            </button>
+
+            <button data-preset="sharp">
+                Ultra Sharp
+            </button>
+
+            <button data-preset="vivid">
+                Vivid Colors
+            </button>
+
+        </div>
+
+        <details class="control-section" open>
+
+            <summary>Detail & HD Enhancement</summary>
+
+            <div class="slider-grid" id="detailControls"></div>
+
+        </details>
+
+        <details class="control-section" open>
+
+            <summary>Light & Exposure</summary>
+
+            <div class="slider-grid" id="lightControls"></div>
+
+        </details>
+
+        <details class="control-section" open>
+
+            <summary>Color Correction</summary>
+
+            <div class="slider-grid" id="colorControls"></div>
+
+        </details>
+
+        <details class="control-section">
+
+            <summary>Creative Effects</summary>
+
+            <div class="slider-grid" id="effectControls"></div>
+
+        </details>
+
+        <details class="control-section" open>
+
+            <summary>Resolution & Export Settings</summary>
+
+            <div class="export-grid">
+
+                <div>
+
+                    <label for="scale">Image Upscaling</label>
+
+                    <select id="scale">
+
+                        <option value="1">1X Original</option>
+                        <option value="2">2X HD</option>
+                        <option value="3">3X Upscale</option>
+                        <option value="4">4X Upscale</option>
+
+                    </select>
+
+                </div>
+
+                <div>
+
+                    <label for="format">Output Format</label>
+
+                    <select id="format">
+
+                        <option value="image/jpeg">JPG</option>
+                        <option value="image/png">PNG</option>
+                        <option value="image/webp">WebP</option>
+
+                    </select>
+
+                </div>
+
+                <div class="full-width">
+
+                    <label for="quality">
+                        Export Quality:
+                        <span id="qualityValue">95%</span>
+                    </label>
+
+                    <input type="range"
+                           id="quality"
+                           min="40"
+                           max="100"
+                           value="95">
+
+                </div>
+
+                <div class="full-width">
+
+                    <label for="fileName">File Name</label>
+
+                    <input type="text"
+                           id="fileName"
+                           maxlength="100"
+                           value="Image-Editor-Pixel-HD">
+
+                </div>
+
+            </div>
+
+        </details>
+
+    </div>
+
+    <!-- Download controls outside scrollable panel -->
+
+    <div class="export-bar">
+
+        <div class="export-info" id="exportInfo">
+            Select your output resolution.
+        </div>
+
+        <progress id="progressBar"
+                  aria-label="Image export progress"
+                  hidden>
+        </progress>
+
+        <div class="export-actions">
+
+            <button class="secondary" id="resetBtn">
+                Reset All
+            </button>
+
+            <button id="downloadBtn">
+                Download HD Image
+            </button>
+
+        </div>
+
+    </div>
+
+</section>
+
+<p id="status" role="status" aria-live="polite"></p>
+
+<div class="notice">
+    Images are processed locally in your browser.
+    This tool uses interpolation, sharpening and image
+    adjustments rather than AI super-resolution.
+    Upscaling increases pixel dimensions but cannot
+    reconstruct genuinely missing image details.
 </div>
+
+<noscript>
+    <p>Please enable JavaScript to use this image enhancer.</p>
+</noscript>
 
 </main>
 
@@ -632,120 +1051,257 @@ footer a {
     <h2>How to Enhance Image Quality Online?</h2>
 
     <ol>
-
         <li>Upload a JPG, PNG or WebP image.</li>
-
-        <li>Select your preferred upscale level.</li>
-
-        <li>Adjust sharpness, brightness, contrast and saturation.</li>
-
-        <li>View changes instantly with live preview.</li>
-
-        <li>Choose your preferred output format.</li>
-
-        <li>Download your enhanced image.</li>
-
+        <li>Choose an enhancement preset or adjust individual controls.</li>
+        <li>Compare the original and enhanced image previews.</li>
+        <li>Select your preferred output resolution.</li>
+        <li>Choose the output format and export quality.</li>
+        <li>Click Download HD Image.</li>
     </ol>
 
     <h2>Free Online HD Image Enhancer</h2>
 
     <p>
+        Image Editor Pixel is a free browser-based photo
+        enhancement studio. Improve the appearance of
+        photographs, screenshots, graphics and scanned
+        documents using advanced image adjustment controls.
+    </p>
 
-        Image Editor Pixel helps you improve the
-        appearance of your images with easy-to-use
-        photo enhancement tools.
+    <p>
+        Adjust lighting, contrast, colors, texture and
+        sharpness while comparing the original and
+        enhanced previews side by side.
+    </p>
 
-        Adjust image clarity, lighting, contrast
-        and colors with real-time preview.
+    <h2>Increase Image Resolution Up to 4X</h2>
 
-        Upscale images for personal, professional
-        or creative use.
+    <p>
+        The image upscaler supports 1X, 2X, 3X and 4X
+        scaling, subject to browser and output resolution
+        limits. Interpolation creates additional pixels
+        while maintaining the original image proportions.
+    </p>
 
-        All image processing takes place directly
-        inside your browser.
+    <p>
+        Upscaling is useful when preparing small images
+        for larger displays. It does not recover details
+        that were absent from the original photograph.
+    </p>
 
+    <h2>Sharpen Images Online</h2>
+
+    <p>
+        Use the sharpening and detail controls to increase
+        local contrast around image edges. Moderate
+        sharpening can improve perceived clarity.
+        Excessive sharpening may create halos and
+        emphasize unwanted image noise.
+    </p>
+
+    <h2>Photo Noise Reduction</h2>
+
+    <p>
+        Reduce small variations in image pixels using
+        neighborhood smoothing. This can soften visible
+        grain in low-light photographs. High noise
+        reduction settings may also soften fine details.
+    </p>
+
+    <h2>Clarity and Dehaze Controls</h2>
+
+    <p>
+        Clarity enhances local image contrast.
+        The dehaze adjustment uses contrast and
+        tonal changes to improve the appearance
+        of low-contrast photographs.
+        It is not a physical atmospheric haze removal model.
+    </p>
+
+    <h2>Advanced Lighting Adjustments</h2>
+
+    <ul>
+        <li>Exposure: adjust overall image intensity.</li>
+        <li>Brightness: lighten or darken the image.</li>
+        <li>Contrast: change tonal separation.</li>
+        <li>Highlights: adjust brighter image regions.</li>
+        <li>Shadows: adjust darker image regions.</li>
+        <li>Gamma: control midtone brightness.</li>
+    </ul>
+
+    <h2>Advanced Photo Color Correction</h2>
+
+    <p>
+        Adjust saturation, vibrance, temperature and tint
+        to create natural-looking or creative color effects.
+        Use black and white, sepia and vignette controls
+        for additional styling.
+    </p>
+
+    <h2>One-Click Photo Enhancement Presets</h2>
+
+    <p>
+        Choose from portrait, nature, old photo,
+        document, low light, ultra sharp and vivid
+        color presets. Auto Enhance analyzes the
+        brightness and tonal distribution of the
+        uploaded image to suggest adjustments.
+    </p>
+
+    <p>
+        These presets are adjustable starting points,
+        not AI face restoration or photo reconstruction.
+    </p>
+
+    <h2>Fast Live Image Preview</h2>
+
+    <p>
+        The editor uses a smaller preview image during
+        interactive editing. Supported browsers can use
+        WebGL graphics processing, while a CPU fallback
+        is available for other devices.
+    </p>
+
+    <p>
+        Final export processes the selected output
+        resolution separately. Processing time depends
+        on image dimensions, settings and device performance.
+    </p>
+
+    <h2>Download Enhanced Images in JPG, PNG or WebP</h2>
+
+    <p>
+        Choose JPG for photographs, PNG for lossless
+        encoding of the processed pixels and WebP for
+        supported browsers. JPG and WebP offer adjustable
+        export quality. PNG does not use the lossy
+        quality slider.
+    </p>
+
+    <p>
+        If you need a smaller file after enhancement,
+        use our <a href="/image-compressor">Image Compressor</a>.
+        For exact pixel dimensions, use the
+        <a href="/image-resizer">Image Resizer</a>.
+    </p>
+
+    <h2>Private Browser-Based Photo Enhancement</h2>
+
+    <p>
+        Your selected image is processed on your device.
+        This editor does not require a remote image
+        processing API or an account.
+        Read our <a href="/privacy-policy">Privacy Policy</a>
+        for more information.
     </p>
 
     <h2>Frequently Asked Questions</h2>
 
-    <details>
-
-        <summary>
-            Can I upscale an image to 4X?
-        </summary>
-
-        <p>
-            Yes, subject to the maximum output
-            resolution supported by this tool.
-        </p>
-
+    <details class="faq">
+        <summary>Is this HD image enhancer free?</summary>
+        <p>Yes. The enhancement controls and image export are free to use.</p>
     </details>
 
-    <details>
-
-        <summary>
-            Can I preview changes in real time?
-        </summary>
-
-        <p>
-            Yes. Sharpness, brightness, contrast
-            and saturation adjustments are
-            automatically displayed in the live preview.
-        </p>
-
+    <details class="faq">
+        <summary>Can I enhance a blurry photo?</summary>
+        <p>Sharpening may improve perceived clarity, but cannot reconstruct missing details or completely correct severe blur.</p>
     </details>
 
-    <details>
-
-        <summary>
-            Can this tool fix blurry photos?
-        </summary>
-
-        <p>
-            Sharpening may improve perceived clarity,
-            but it cannot recover missing image details.
-        </p>
-
+    <details class="faq">
+        <summary>Is this an AI image enhancer?</summary>
+        <p>No. This tool uses image interpolation, graphics processing and conventional image enhancement algorithms.</p>
     </details>
 
-    <details>
-
-        <summary>
-            Is this an AI image enhancer?
-        </summary>
-
-        <p>
-            No. This version uses browser-based
-            image processing rather than an AI model.
-        </p>
-
+    <details class="faq">
+        <summary>Can I upscale an image by 4X?</summary>
+        <p>Yes, when the requested dimensions fit within the supported output limits. The actual output dimensions are displayed before export.</p>
     </details>
 
-    <details>
-
-        <summary>
-            Are my images uploaded to a server?
-        </summary>
-
-        <p>
-            No. Your images are processed locally
-            inside your browser.
-        </p>
-
+    <details class="faq">
+        <summary>Why is my output resolution limited?</summary>
+        <p>Resolution limits reduce memory usage and help protect browser stability, particularly on mobile devices.</p>
     </details>
 
-    <details>
-
-        <summary>
-            Is Image Enhancer free to use?
-        </summary>
-
-        <p>
-            Yes. Enhance and download your images
-            without creating an account.
-        </p>
-
+    <details class="faq">
+        <summary>Can I reduce image noise?</summary>
+        <p>Yes. The noise reduction slider applies smoothing to reduce visible pixel variations.</p>
     </details>
+
+    <details class="faq">
+        <summary>Can I improve a dark photograph?</summary>
+        <p>Use exposure, shadows, brightness and gamma controls, or start with the Low Light preset.</p>
+    </details>
+
+    <details class="faq">
+        <summary>Can I restore an old photograph?</summary>
+        <p>The Old Photo preset can improve tones and perceived clarity, but cannot repair missing regions or reconstruct damaged faces.</p>
+    </details>
+
+    <details class="faq">
+        <summary>Does PNG preserve transparency?</summary>
+        <p>Yes. The editor preserves alpha transparency when exporting PNG and supported WebP images. JPG uses a white background.</p>
+    </details>
+
+    <details class="faq">
+        <summary>Can I undo image adjustments?</summary>
+        <p>Yes. Use Undo and Redo to navigate recent enhancement settings.</p>
+    </details>
+
+    <details class="faq">
+        <summary>Are my images uploaded to a server?</summary>
+        <p>No. The image processing takes place locally in your browser.</p>
+    </details>
+
+    <details class="faq">
+        <summary>Why does high-resolution export take longer?</summary>
+        <p>Larger images require more pixel processing and encoding. Live previews use fewer pixels to remain responsive.</p>
+    </details>
+
+    <details class="faq">
+        <summary>Can I use the enhancer on mobile?</summary>
+        <p>Yes, in modern supported mobile browsers. Available device memory may limit large image exports.</p>
+    </details>
+
+    <h2>Explore More Free Image Tools</h2>
+
+    <div class="related-grid">
+
+        <a class="related-card" href="/image-compressor">
+            <strong>Image Compressor</strong>
+            <p>Reduce image file sizes.</p>
+        </a>
+
+        <a class="related-card" href="/image-resizer">
+            <strong>Image Resizer</strong>
+            <p>Resize images to exact dimensions.</p>
+        </a>
+
+        <a class="related-card" href="/image-to-pdf">
+            <strong>Image to PDF</strong>
+            <p>Combine photos into a PDF.</p>
+        </a>
+
+        <a class="related-card" href="/jpg-to-png">
+            <strong>JPG to PNG</strong>
+            <p>Convert JPG images to PNG.</p>
+        </a>
+
+        <a class="related-card" href="/png-to-jpg">
+            <strong>PNG to JPG</strong>
+            <p>Convert PNG images to JPG.</p>
+        </a>
+
+        <a class="related-card" href="/background-remover">
+            <strong>Background Remover</strong>
+            <p>Remove image backgrounds.</p>
+        </a>
+
+        <a class="related-card" href="/watermark-remover">
+            <strong>Watermark Remover</strong>
+            <p>Edit small areas of images you own or may edit.</p>
+        </a>
+
+    </div>
 
 </section>
 
@@ -753,92 +1309,1710 @@ footer a {
 
     <h3>Image Editor Pixel</h3>
 
-    <a href="index.html">Home</a>
+    <a href="/">Home</a>
+    <a href="/about">About Us</a>
+    <a href="/contact">Contact Us</a>
+    <a href="/privacy-policy">Privacy Policy</a>
+    <a href="/terms">Terms</a>
+    <a href="/disclaimer">Disclaimer</a>
 
-    <a href="about.html">About Us</a>
-
-    <a href="contact.html">Contact Us</a>
-
-    <a href="privacy-policy.html">Privacy Policy</a>
-
-    <a href="terms.html">Terms</a>
-
-    <a href="disclaimer.html">Disclaimer</a>
-
-    <p>
-        © 2026 Image Editor Pixel.
-        All Rights Reserved.
-    </p>
+    <p>© 2026 Image Editor Pixel. All Rights Reserved.</p>
 
 </footer>
 
 <script>
 
+"use strict";
+
 const $ = id => document.getElementById(id);
+
+const MAX_FILE_SIZE = 20 * 1024 * 1024;
+const MAX_INPUT_PIXELS = 40000000;
+const MAX_OUTPUT_PIXELS = 16000000;
+const MAX_DIMENSION = 4096;
+const PREVIEW_SIZE = 900;
+const HISTORY_LIMIT = 40;
+
+const allowedTypes = [
+    "image/jpeg",
+    "image/png",
+    "image/webp"
+];
+
+const definitions = [
+
+    ["sharpness","Sharpness",0,100,"detailControls"],
+    ["noise","Noise Reduction",0,100,"detailControls"],
+    ["clarity","Clarity",-100,100,"detailControls"],
+    ["detail","Detail Enhancement",0,100,"detailControls"],
+    ["dehaze","Dehaze",-100,100,"detailControls"],
+
+    ["exposure","Exposure",-100,100,"lightControls"],
+    ["brightness","Brightness",-100,100,"lightControls"],
+    ["contrast","Contrast",-100,100,"lightControls"],
+    ["highlights","Highlights",-100,100,"lightControls"],
+    ["shadows","Shadows",-100,100,"lightControls"],
+    ["gamma","Gamma",-100,100,"lightControls"],
+
+    ["saturation","Saturation",-100,100,"colorControls"],
+    ["vibrance","Vibrance",-100,100,"colorControls"],
+    ["temperature","Temperature",-100,100,"colorControls"],
+    ["tint","Tint",-100,100,"colorControls"],
+
+    ["monochrome","Black & White",0,100,"effectControls"],
+    ["sepia","Sepia",0,100,"effectControls"],
+    ["vignette","Vignette",0,100,"effectControls"]
+
+];
+
+const keys = definitions.map(item => item[0]);
+
+const defaults = Object.fromEntries(
+    keys.map(key => [key,0])
+);
 
 let originalImage = null;
 let originalURL = null;
-let enhancedBlob = null;
+let sourceFile = null;
 let busy = false;
-let previewFrame = null;
+let compareMode = false;
+let previewFrame = 0;
+let history = [];
+let historyIndex = -1;
+let workerURL = null;
+let cachedBlob = null;
+let cachedSignature = "";
+let gpu = null;
 
-const MAX_DIMENSION = 4096;
-const MAX_PIXELS = 8000000;
-const PREVIEW_SIZE = 720;
+const previewSource = document.createElement("canvas");
 
-const sliders = [
-    "sharpness",
-    "brightness",
-    "contrast",
-    "saturation"
-];
+const clamp = (value,min=0,max=1) =>
+    Math.min(max,Math.max(min,value));
 
-const controls = [
-    "chooseBtn",
-    "newImageBtn",
-    "removeBtn",
-    "fileInput",
-    "scale",
-    "format",
-    "enhanceBtn",
-    "autoBtn",
-    "portraitBtn",
-    "vividBtn",
-    "resetBtn",
-    ...sliders
-];
+function setStatus(message,type="") {
 
-// File selection.
+    $("status").textContent = message;
+    $("status").className = type;
 
-$("chooseBtn").onclick = () => {
+}
 
-    $("fileInput").click();
+function formatBytes(bytes) {
+
+    if(bytes < 1024) return bytes + " B";
+
+    if(bytes < 1048576) {
+        return (bytes / 1024).toFixed(2) + " KB";
+    }
+
+    return (bytes / 1048576).toFixed(2) + " MB";
+
+}
+
+/* Generate adjustment sliders */
+
+for(const [id,label,min,max,group] of definitions) {
+
+    const item = document.createElement("div");
+    item.className = "slider-item";
+
+    const title = document.createElement("label");
+    title.htmlFor = id;
+
+    const text = document.createElement("span");
+    text.textContent = label;
+
+    const value = document.createElement("span");
+    value.id = id + "Value";
+    value.className = "slider-value";
+    value.textContent = "0";
+
+    title.append(text,value);
+
+    const input = document.createElement("input");
+    input.type = "range";
+    input.id = id;
+    input.min = min;
+    input.max = max;
+    input.step = 1;
+    input.value = 0;
+
+    item.append(title,input);
+    $(group).appendChild(item);
+
+    input.addEventListener("input",settingsChanged);
+    input.addEventListener("change",saveHistory);
+
+}
+
+function readSettings() {
+
+    const result = {};
+
+    for(const key of keys) {
+        result[key] = Number($(key).value);
+    }
+
+    return result;
+
+}
+
+function updateLabels() {
+
+    for(const key of keys) {
+        $(key + "Value").textContent = $(key).value;
+    }
+
+    $("qualityValue").textContent =
+        $("quality").value + "%";
+
+}
+
+function snapshot() {
+
+    return {
+        settings: readSettings(),
+        scale: $("scale").value,
+        format: $("format").value,
+        quality: $("quality").value
+    };
+
+}
+
+function updateHistoryButtons() {
+
+    $("undoBtn").disabled =
+        busy || historyIndex <= 0;
+
+    $("redoBtn").disabled =
+        busy || historyIndex >= history.length - 1;
+
+}
+
+function saveHistory() {
+
+    if(!originalImage || busy) return;
+
+    const current = JSON.stringify(snapshot());
+
+    if(history[historyIndex] === current) return;
+
+    history = history.slice(0,historyIndex + 1);
+    history.push(current);
+
+    if(history.length > HISTORY_LIMIT) {
+        history.shift();
+    }
+
+    historyIndex = history.length - 1;
+
+    updateHistoryButtons();
+
+}
+
+function restoreHistory() {
+
+    if(!history[historyIndex]) return;
+
+    const data = JSON.parse(history[historyIndex]);
+
+    for(const key of keys) {
+        $(key).value = data.settings[key];
+    }
+
+    $("scale").value = data.scale;
+    $("format").value = data.format;
+    $("quality").value = data.quality;
+
+    settingsChanged();
+    updateHistoryButtons();
+
+}
+
+$("undoBtn").onclick = () => {
+
+    if(busy || historyIndex <= 0) return;
+
+    historyIndex--;
+    restoreHistory();
 
 };
 
-$("newImageBtn").onclick = () => {
+$("redoBtn").onclick = () => {
 
-    $("fileInput").click();
+    if(busy || historyIndex >= history.length - 1) return;
+
+    historyIndex++;
+    restoreHistory();
 
 };
 
-$("fileInput").onchange = async event => {
+function setBusy(value) {
+
+    busy = value;
+
+    $("fileInput").disabled = value;
+    $("chooseBtn").disabled = value;
+
+    $("studio").querySelectorAll(
+        "button,input,select"
+    ).forEach(control => {
+        control.disabled = value;
+    });
+
+    $("studio").setAttribute(
+        "aria-busy",
+        String(value)
+    );
+
+    $("downloadBtn").textContent = value
+        ? "Processing..."
+        : "Download HD Image";
+
+    $("quality").disabled =
+        value || $("format").value === "image/png";
+
+    updateHistoryButtons();
+
+}
+
+function outputDimensions() {
+
+    const width = originalImage.naturalWidth;
+    const height = originalImage.naturalHeight;
+    const requested = Number($("scale").value);
+
+    const factor = Math.min(
+        requested,
+        MAX_DIMENSION / Math.max(width,height),
+        Math.sqrt(MAX_OUTPUT_PIXELS / (width * height))
+    );
+
+    return {
+        width: Math.max(1,Math.floor(width * factor)),
+        height: Math.max(1,Math.floor(height * factor)),
+        limited: factor < requested
+    };
+
+}
+
+function updateOutputInfo() {
+
+    if(!originalImage) return;
+
+    const size = outputDimensions();
+
+    $("enhancedInfo").textContent =
+        size.width + " × " + size.height + " px output";
+
+    $("exportInfo").textContent =
+        "Output: " +
+        size.width + " × " + size.height +
+        " px" +
+        (size.limited
+            ? " • Resolution limited for device safety"
+            : "");
+
+}
+
+function drawSource(canvas,image,width,height) {
+
+    canvas.width = width;
+    canvas.height = height;
+
+    const ctx = canvas.getContext("2d");
+
+    if(!ctx) throw new Error("Canvas unavailable");
+
+    ctx.clearRect(0,0,width,height);
+    ctx.imageSmoothingEnabled = true;
+    ctx.imageSmoothingQuality = "high";
+
+    ctx.drawImage(image,0,0,width,height);
+
+    return ctx;
+
+}
+
+/* GPU processing engine */
+
+const vertexShader = `
+attribute vec2 aPosition;
+varying vec2 vUV;
+
+void main() {
+    vUV = aPosition * 0.5 + 0.5;
+    gl_Position = vec4(aPosition,0.0,1.0);
+}
+`;
+
+const fragmentShader = `
+precision mediump float;
+
+varying vec2 vUV;
+
+uniform sampler2D uImage;
+uniform vec2 uPixel;
+uniform float uS[18];
+
+float lum(vec3 c) {
+    return dot(c,vec3(0.2126,0.7152,0.0722));
+}
+
+void main() {
+
+    vec4 center = texture2D(uImage,vUV);
+
+    vec4 a = texture2D(
+        uImage,vUV+vec2(uPixel.x,0.0)
+    );
+
+    vec4 b = texture2D(
+        uImage,vUV-vec2(uPixel.x,0.0)
+    );
+
+    vec4 c = texture2D(
+        uImage,vUV+vec2(0.0,uPixel.y)
+    );
+
+    vec4 d = texture2D(
+        uImage,vUV-vec2(0.0,uPixel.y)
+    );
+
+    vec3 color = center.rgb;
+
+    float opaque = step(
+        0.999,
+        min(
+            center.a,
+            min(min(a.a,b.a),min(c.a,d.a))
+        )
+    );
+
+    vec3 average = (
+        a.rgb+b.rgb+c.rgb+d.rgb
+    )*0.25;
+
+    float edge = abs(lum(color)-lum(average));
+
+    float smoothing =
+        uS[1]*0.65*(1.0-smoothstep(0.02,0.18,edge));
+
+    color = mix(
+        color,average,smoothing*opaque
+    );
+
+    vec3 detail = color-average;
+
+    color += detail * (
+        uS[0]*1.3 +
+        uS[2]*0.65 +
+        uS[3]*0.75
+    ) * opaque;
+
+    color *= exp2(uS[5]*1.5);
+
+    color += uS[6]*0.25;
+
+    color = (
+        color-0.5
+    )*(1.0+uS[7]*0.8+uS[4]*0.3)+0.5;
+
+    float l = clamp(lum(color),0.0,1.0);
+
+    color += uS[8]*l*l*0.25;
+
+    color += uS[9]*(1.0-l)*(1.0-l)*0.30;
+
+    color = pow(
+        clamp(color,0.0,1.0),
+        vec3(exp2(-uS[10]))
+    );
+
+    float gray = lum(color);
+
+    float spread =
+        max(max(color.r,color.g),color.b)-
+        min(min(color.r,color.g),color.b);
+
+    float sat =
+        1.0+uS[11]+uS[12]*(1.0-clamp(spread,0.0,1.0));
+
+    color = vec3(gray)+(color-vec3(gray))*sat;
+
+    color.r += uS[13]*0.12;
+    color.b -= uS[13]*0.12;
+
+    color.r += uS[14]*0.045;
+    color.g -= uS[14]*0.09;
+    color.b += uS[14]*0.045;
+
+    color = mix(
+        color,
+        vec3(lum(color)),
+        uS[15]
+    );
+
+    vec3 sepia = vec3(
+        dot(color,vec3(0.393,0.769,0.189)),
+        dot(color,vec3(0.349,0.686,0.168)),
+        dot(color,vec3(0.272,0.534,0.131))
+    );
+
+    color = mix(color,sepia,uS[16]);
+
+    float radius = length(
+        (vUV-0.5)*2.0
+    );
+
+    color *= 1.0-uS[17]*0.65*
+        smoothstep(0.35,1.4,radius);
+
+    gl_FragColor = vec4(
+        clamp(color,0.0,1.0),
+        center.a
+    );
+}
+`;
+
+function createGPU() {
+
+    const canvas = document.createElement("canvas");
+
+    const gl = canvas.getContext("webgl",{
+        alpha:true,
+        premultipliedAlpha:false,
+        preserveDrawingBuffer:true,
+        antialias:false
+    });
+
+    if(!gl) return null;
+
+    function compile(type,source) {
+
+        const shader = gl.createShader(type);
+
+        gl.shaderSource(shader,source);
+        gl.compileShader(shader);
+
+        if(!gl.getShaderParameter(
+            shader,gl.COMPILE_STATUS
+        )) {
+            throw new Error(
+                gl.getShaderInfoLog(shader)
+            );
+        }
+
+        return shader;
+
+    }
+
+    try {
+
+        const vs = compile(
+            gl.VERTEX_SHADER,vertexShader
+        );
+
+        const fs = compile(
+            gl.FRAGMENT_SHADER,fragmentShader
+        );
+
+        const program = gl.createProgram();
+
+        gl.attachShader(program,vs);
+        gl.attachShader(program,fs);
+        gl.linkProgram(program);
+
+        if(!gl.getProgramParameter(
+            program,gl.LINK_STATUS
+        )) {
+            throw new Error("GPU program failed");
+        }
+
+        gl.deleteShader(vs);
+        gl.deleteShader(fs);
+
+        gl.useProgram(program);
+
+        const buffer = gl.createBuffer();
+
+        gl.bindBuffer(gl.ARRAY_BUFFER,buffer);
+
+        gl.bufferData(
+            gl.ARRAY_BUFFER,
+            new Float32Array([
+                -1,-1,
+                 1,-1,
+                -1, 1,
+                 1, 1
+            ]),
+            gl.STATIC_DRAW
+        );
+
+        const position = gl.getAttribLocation(
+            program,"aPosition"
+        );
+
+        gl.enableVertexAttribArray(position);
+
+        gl.vertexAttribPointer(
+            position,2,gl.FLOAT,false,0,0
+        );
+
+        const texture = gl.createTexture();
+
+        gl.activeTexture(gl.TEXTURE0);
+        gl.bindTexture(gl.TEXTURE_2D,texture);
+
+        gl.texParameteri(
+            gl.TEXTURE_2D,
+            gl.TEXTURE_MIN_FILTER,
+            gl.LINEAR
+        );
+
+        gl.texParameteri(
+            gl.TEXTURE_2D,
+            gl.TEXTURE_MAG_FILTER,
+            gl.LINEAR
+        );
+
+        gl.texParameteri(
+            gl.TEXTURE_2D,
+            gl.TEXTURE_WRAP_S,
+            gl.CLAMP_TO_EDGE
+        );
+
+        gl.texParameteri(
+            gl.TEXTURE_2D,
+            gl.TEXTURE_WRAP_T,
+            gl.CLAMP_TO_EDGE
+        );
+
+        gl.pixelStorei(
+            gl.UNPACK_FLIP_Y_WEBGL,true
+        );
+
+        gl.uniform1i(
+            gl.getUniformLocation(program,"uImage"),
+            0
+        );
+
+        const pixelLocation = gl.getUniformLocation(
+            program,"uPixel"
+        );
+
+        const settingsLocation = gl.getUniformLocation(
+            program,"uS[0]"
+        );
+
+        let lastSource = null;
+
+        canvas.addEventListener(
+            "webglcontextlost",
+            event => {
+                event.preventDefault();
+                gpu = null;
+                $("engineLabel").textContent =
+                    "CPU fallback";
+                if(originalImage && !busy) {
+                    settingsChanged();
+                }
+            }
+        );
+
+        return {
+
+            canvas,
+
+            maxTexture: Math.min(
+                gl.getParameter(gl.MAX_TEXTURE_SIZE),
+                gl.getParameter(gl.MAX_VIEWPORT_DIMS)[0],
+                gl.getParameter(gl.MAX_VIEWPORT_DIMS)[1]
+            ),
+
+            invalidate() {
+                lastSource = null;
+            },
+
+            render(source,settings) {
+
+                if(gl.isContextLost()) {
+                    throw new Error("GPU context lost");
+                }
+
+                if(
+                    canvas.width !== source.width ||
+                    canvas.height !== source.height
+                ) {
+                    canvas.width = source.width;
+                    canvas.height = source.height;
+                }
+
+                gl.viewport(
+                    0,0,canvas.width,canvas.height
+                );
+
+                gl.useProgram(program);
+
+                gl.activeTexture(gl.TEXTURE0);
+                gl.bindTexture(gl.TEXTURE_2D,texture);
+
+                if(lastSource !== source) {
+
+                    gl.texImage2D(
+                        gl.TEXTURE_2D,
+                        0,
+                        gl.RGBA,
+                        gl.RGBA,
+                        gl.UNSIGNED_BYTE,
+                        source
+                    );
+
+                    lastSource = source;
+
+                }
+
+                gl.uniform2f(
+                    pixelLocation,
+                    1/source.width,
+                    1/source.height
+                );
+
+                gl.uniform1fv(
+                    settingsLocation,
+                    new Float32Array(
+                        keys.map(key => settings[key]/100)
+                    )
+                );
+
+                gl.drawArrays(
+                    gl.TRIANGLE_STRIP,0,4
+                );
+
+                if(gl.getError() !== gl.NO_ERROR) {
+                    throw new Error("GPU processing failed");
+                }
+
+                return canvas;
+
+            },
+
+            releaseTexture() {
+
+                gl.bindTexture(gl.TEXTURE_2D,texture);
+
+                gl.texImage2D(
+                    gl.TEXTURE_2D,
+                    0,
+                    gl.RGBA,
+                    1,
+                    1,
+                    0,
+                    gl.RGBA,
+                    gl.UNSIGNED_BYTE,
+                    new Uint8Array(4)
+                );
+
+                lastSource = null;
+
+                canvas.width = 1;
+                canvas.height = 1;
+
+            }
+
+        };
+
+    } catch(error) {
+
+        console.warn("GPU unavailable",error);
+
+        const extension = gl.getExtension(
+            "WEBGL_lose_context"
+        );
+
+        if(extension) extension.loseContext();
+
+        return null;
+
+    }
+
+}
+
+/* CPU processing fallback.
+   The same function can run inside a Web Worker. */
+
+function cpuProcess(data,width,height,s) {
+
+    const source = new Uint8ClampedArray(data);
+
+    const clamp01 = v =>
+        Math.max(0,Math.min(1,v));
+
+    const luminance = (r,g,b) =>
+        r*0.2126+g*0.7152+b*0.0722;
+
+    const smoothstep = (a,b,x) => {
+
+        const t = clamp01((x-a)/(b-a));
+
+        return t*t*(3-2*t);
+
+    };
+
+    const exposure = Math.pow(2,s.exposure*1.5);
+    const gamma = Math.pow(2,-s.gamma);
+    const contrast = 1+s.contrast*.8+s.dehaze*.3;
+
+    const stride = width*4;
+
+    const spatial =
+        s.noise !== 0 ||
+        s.sharpness !== 0 ||
+        s.clarity !== 0 ||
+        s.detail !== 0;
+
+    const sharp =
+        s.sharpness*1.3+
+        s.clarity*.65+
+        s.detail*.75;
+
+    for(let y=0;y<height;y++) {
+
+        for(let x=0;x<width;x++) {
+
+            const i = (y*width+x)*4;
+
+            if(source[i+3] === 0) continue;
+
+            let r = source[i]/255;
+            let g = source[i+1]/255;
+            let b = source[i+2]/255;
+
+            if(spatial && source[i+3] === 255) {
+
+                const left = x>0 ? i-4 : i;
+                const right = x<width-1 ? i+4 : i;
+                const up = y>0 ? i-stride : i;
+                const down = y<height-1 ? i+stride : i;
+
+                if(
+                    source[left+3] === 255 &&
+                    source[right+3] === 255 &&
+                    source[up+3] === 255 &&
+                    source[down+3] === 255
+                ) {
+
+                    const ar = (
+                        source[left]+source[right]+
+                        source[up]+source[down]
+                    )/1020;
+
+                    const ag = (
+                        source[left+1]+source[right+1]+
+                        source[up+1]+source[down+1]
+                    )/1020;
+
+                    const ab = (
+                        source[left+2]+source[right+2]+
+                        source[up+2]+source[down+2]
+                    )/1020;
+
+                    const edge = Math.abs(
+                        luminance(r,g,b)-
+                        luminance(ar,ag,ab)
+                    );
+
+                    const smoothing =
+                        s.noise*.65*
+                        (1-smoothstep(.02,.18,edge));
+
+                    r += (ar-r)*smoothing;
+                    g += (ag-g)*smoothing;
+                    b += (ab-b)*smoothing;
+
+                    r += (r-ar)*sharp;
+                    g += (g-ag)*sharp;
+                    b += (b-ab)*sharp;
+
+                }
+
+            }
+
+            r = (r*exposure+s.brightness*.25-.5)
+                *contrast+.5;
+
+            g = (g*exposure+s.brightness*.25-.5)
+                *contrast+.5;
+
+            b = (b*exposure+s.brightness*.25-.5)
+                *contrast+.5;
+
+            const l = clamp01(luminance(r,g,b));
+
+            const tone =
+                s.highlights*l*l*.25+
+                s.shadows*(1-l)*(1-l)*.30;
+
+            r = clamp01(r+tone);
+            g = clamp01(g+tone);
+            b = clamp01(b+tone);
+
+            if(gamma !== 1) {
+
+                r = Math.pow(r,gamma);
+                g = Math.pow(g,gamma);
+                b = Math.pow(b,gamma);
+
+            }
+
+            const gray = luminance(r,g,b);
+
+            const spread =
+                Math.max(r,g,b)-Math.min(r,g,b);
+
+            const sat =
+                1+s.saturation+
+                s.vibrance*(1-clamp01(spread));
+
+            r = gray+(r-gray)*sat;
+            g = gray+(g-gray)*sat;
+            b = gray+(b-gray)*sat;
+
+            r += s.temperature*.12+s.tint*.045;
+            g -= s.tint*.09;
+            b -= s.temperature*.12-s.tint*.045;
+
+            if(s.monochrome) {
+
+                const mono = luminance(r,g,b);
+
+                r += (mono-r)*s.monochrome;
+                g += (mono-g)*s.monochrome;
+                b += (mono-b)*s.monochrome;
+
+            }
+
+            if(s.sepia) {
+
+                const sr = r*.393+g*.769+b*.189;
+                const sg = r*.349+g*.686+b*.168;
+                const sb = r*.272+g*.534+b*.131;
+
+                r += (sr-r)*s.sepia;
+                g += (sg-g)*s.sepia;
+                b += (sb-b)*s.sepia;
+
+            }
+
+            if(s.vignette) {
+
+                const nx = ((x+.5)/width-.5)*2;
+                const ny = ((y+.5)/height-.5)*2;
+
+                const radius = Math.sqrt(nx*nx+ny*ny);
+
+                const factor =
+                    1-s.vignette*.65*
+                    smoothstep(.35,1.4,radius);
+
+                r *= factor;
+                g *= factor;
+                b *= factor;
+
+            }
+
+            data[i] = clamp01(r)*255;
+            data[i+1] = clamp01(g)*255;
+            data[i+2] = clamp01(b)*255;
+
+        }
+
+    }
+
+    return data;
+
+}
+
+function normalizedSettings(settings) {
+
+    return Object.fromEntries(
+        Object.entries(settings).map(
+            ([key,value]) => [key,value/100]
+        )
+    );
+
+}
+
+function processCPU(canvas,settings) {
+
+    const ctx = canvas.getContext("2d");
+
+    const imageData = ctx.getImageData(
+        0,0,canvas.width,canvas.height
+    );
+
+    cpuProcess(
+        imageData.data,
+        canvas.width,
+        canvas.height,
+        normalizedSettings(settings)
+    );
+
+    ctx.putImageData(imageData,0,0);
+
+}
+
+function processInWorker(canvas,settings) {
+
+    if(!window.Worker) {
+
+        processCPU(canvas,settings);
+        return Promise.resolve();
+
+    }
+
+    return new Promise((resolve,reject) => {
+
+        let worker;
+        let timeout;
+
+        function cleanup() {
+
+            clearTimeout(timeout);
+
+            if(worker) worker.terminate();
+
+            if(workerURL) {
+
+                URL.revokeObjectURL(workerURL);
+                workerURL = null;
+
+            }
+
+        }
+
+        try {
+
+            const code = `
+                ${cpuProcess.toString()}
+
+                self.onmessage = event => {
+
+                    try {
+
+                        const {
+                            buffer,width,height,settings
+                        } = event.data;
+
+                        const pixels =
+                            new Uint8ClampedArray(buffer);
+
+                        cpuProcess(
+                            pixels,width,height,settings
+                        );
+
+                        self.postMessage(
+                            {buffer:pixels.buffer},
+                            [pixels.buffer]
+                        );
+
+                    } catch(error) {
+
+                        self.postMessage({
+                            error:error.message
+                        });
+
+                    }
+
+                };
+            `;
+
+            workerURL = URL.createObjectURL(
+                new Blob([code],{
+                    type:"application/javascript"
+                })
+            );
+
+            worker = new Worker(workerURL);
+
+            const ctx = canvas.getContext("2d");
+
+            const imageData = ctx.getImageData(
+                0,0,canvas.width,canvas.height
+            );
+
+            worker.onmessage = event => {
+
+                try {
+
+                    if(event.data.error) {
+                        throw new Error(event.data.error);
+                    }
+
+                    const result = new ImageData(
+                        new Uint8ClampedArray(
+                            event.data.buffer
+                        ),
+                        canvas.width,
+                        canvas.height
+                    );
+
+                    ctx.putImageData(result,0,0);
+
+                    cleanup();
+                    resolve();
+
+                } catch(error) {
+
+                    cleanup();
+                    reject(error);
+
+                }
+
+            };
+
+            worker.onerror = () => {
+
+                cleanup();
+                reject(new Error("Worker unavailable"));
+
+            };
+
+            timeout = setTimeout(() => {
+
+                cleanup();
+                reject(new Error("Processing timed out"));
+
+            },120000);
+
+            worker.postMessage({
+
+                buffer:imageData.data.buffer,
+                width:canvas.width,
+                height:canvas.height,
+                settings:normalizedSettings(settings)
+
+            },[imageData.data.buffer]);
+
+        } catch(error) {
+
+            cleanup();
+            reject(error);
+
+        }
+
+    });
+
+}
+
+/* Preview rendering */
+
+function fillWhiteBackground(canvas) {
+
+    const ctx = canvas.getContext("2d");
+
+    ctx.save();
+
+    ctx.globalCompositeOperation =
+        "destination-over";
+
+    ctx.fillStyle = "#ffffff";
+
+    ctx.fillRect(
+        0,0,canvas.width,canvas.height
+    );
+
+    ctx.restore();
+
+}
+
+function renderPreview() {
+
+    previewFrame = 0;
+
+    if(!originalImage || busy) return;
+
+    try {
+
+        const target = $("liveCanvas");
+
+        const settings = readSettings();
+
+        if(compareMode) {
+
+            drawSource(
+                target,
+                previewSource,
+                previewSource.width,
+                previewSource.height
+            );
+
+            return;
+
+        }
+
+        let rendered = false;
+
+        if(gpu) {
+
+            try {
+
+                const result = gpu.render(
+                    previewSource,settings
+                );
+
+                drawSource(
+                    target,
+                    result,
+                    result.width,
+                    result.height
+                );
+
+                rendered = true;
+
+            } catch(error) {
+
+                console.warn(error);
+                gpu = null;
+
+                $("engineLabel").textContent =
+                    "CPU fallback";
+
+            }
+
+        }
+
+        if(!rendered) {
+
+            drawSource(
+                target,
+                previewSource,
+                previewSource.width,
+                previewSource.height
+            );
+
+            processCPU(target,settings);
+
+        }
+
+        if($("format").value === "image/jpeg") {
+            fillWhiteBackground(target);
+        }
+
+        updateOutputInfo();
+
+    } catch(error) {
+
+        console.error(error);
+
+        setStatus(
+            "Unable to render preview. Try a smaller image.",
+            "error"
+        );
+
+    }
+
+}
+
+function settingsChanged() {
+
+    if(!originalImage || busy) return;
+
+    cachedBlob = null;
+    cachedSignature = "";
+
+    updateLabels();
+    updateOutputInfo();
+
+    $("quality").disabled =
+        $("format").value === "image/png";
+
+    if(previewFrame) {
+        cancelAnimationFrame(previewFrame);
+    }
+
+    previewFrame = requestAnimationFrame(
+        renderPreview
+    );
+
+}
+
+for(const id of ["scale","format","quality"]) {
+
+    $(id).addEventListener("input",settingsChanged);
+    $(id).addEventListener("change",saveHistory);
+
+}
+
+/* Enhancement presets */
+
+const presets = {
+
+    portrait:{
+        sharpness:18,
+        noise:22,
+        clarity:8,
+        brightness:5,
+        contrast:6,
+        shadows:10,
+        highlights:-8,
+        vibrance:10,
+        temperature:4
+    },
+
+    nature:{
+        sharpness:35,
+        clarity:25,
+        detail:18,
+        dehaze:18,
+        contrast:12,
+        highlights:-15,
+        shadows:12,
+        vibrance:28,
+        saturation:8
+    },
+
+    old:{
+        sharpness:25,
+        noise:35,
+        clarity:12,
+        contrast:15,
+        saturation:-10,
+        shadows:15,
+        highlights:-10
+    },
+
+    document:{
+        sharpness:45,
+        detail:20,
+        contrast:35,
+        brightness:8,
+        monochrome:100,
+        noise:12
+    },
+
+    night:{
+        exposure:25,
+        shadows:35,
+        highlights:-18,
+        noise:45,
+        sharpness:15,
+        vibrance:12,
+        gamma:12
+    },
+
+    sharp:{
+        sharpness:65,
+        detail:35,
+        clarity:22,
+        noise:10,
+        contrast:10
+    },
+
+    vivid:{
+        sharpness:28,
+        clarity:18,
+        saturation:22,
+        vibrance:35,
+        contrast:12
+    }
+
+};
+
+function autoSettings() {
+
+    const ctx = previewSource.getContext("2d");
+
+    const pixels = ctx.getImageData(
+        0,0,previewSource.width,previewSource.height
+    ).data;
+
+    let sum = 0;
+    let sumSquares = 0;
+    let count = 0;
+    let dark = 0;
+    let bright = 0;
+
+    for(let i=0;i<pixels.length;i+=16) {
+
+        if(pixels[i+3] < 128) continue;
+
+        const l = (
+            pixels[i]*.2126+
+            pixels[i+1]*.7152+
+            pixels[i+2]*.0722
+        )/255;
+
+        sum += l;
+        sumSquares += l*l;
+
+        if(l < .2) dark++;
+        if(l > .85) bright++;
+
+        count++;
+
+    }
+
+    if(!count) return {};
+
+    const mean = sum/count;
+
+    const deviation = Math.sqrt(
+        Math.max(0,sumSquares/count-mean*mean)
+    );
+
+    return {
+
+        exposure:Math.round(
+            clamp((.48-mean)*95,-25,35)
+        ),
+
+        contrast:Math.round(
+            clamp((.22-deviation)*100,-8,18)
+        ),
+
+        shadows:Math.round(
+            clamp(dark/count*55,0,30)
+        ),
+
+        highlights:-Math.round(
+            clamp(bright/count*50,0,25)
+        ),
+
+        sharpness:24,
+        clarity:12,
+        detail:10,
+        noise:mean < .3 ? 25 : 8,
+        vibrance:12
+
+    };
+
+}
+
+function applyPreset(values) {
+
+    if(!originalImage || busy) return;
+
+    const settings = {
+        ...defaults,
+        ...values
+    };
+
+    for(const key of keys) {
+        $(key).value = settings[key];
+    }
+
+    compareMode = false;
+
+    $("compareBtn").textContent = "Show Before";
+
+    $("compareBtn").setAttribute(
+        "aria-pressed","false"
+    );
+
+    settingsChanged();
+    saveHistory();
+
+}
+
+document.querySelectorAll("[data-preset]")
+.forEach(button => {
+
+    button.onclick = () => {
+
+        try {
+
+            const name = button.dataset.preset;
+
+            applyPreset(
+                name === "auto"
+                    ? autoSettings()
+                    : presets[name]
+            );
+
+            setStatus("Enhancement preset applied.");
+
+        } catch(error) {
+
+            setStatus(
+                "Unable to apply preset.",
+                "error"
+            );
+
+        }
+
+    };
+
+});
+
+$("resetBtn").onclick = () => {
+
+    if(busy || !originalImage) return;
+
+    $("scale").value = "1";
+    $("quality").value = "95";
+    $("zoom").value = "1";
+
+    $("format").value = sourceFile.type;
+
+    applyZoom();
+    applyPreset(defaults);
+
+    setStatus("All enhancement settings reset.");
+
+};
+
+/* Comparison and zoom */
+
+$("compareBtn").onclick = () => {
+
+    if(busy) return;
+
+    compareMode = !compareMode;
+
+    $("compareBtn").textContent =
+        compareMode ? "Show After" : "Show Before";
+
+    $("compareBtn").setAttribute(
+        "aria-pressed",
+        String(compareMode)
+    );
+
+    renderPreview();
+
+};
+
+function applyZoom() {
+
+    const zoom = Number($("zoom").value);
+
+    for(const id of ["originalCanvas","liveCanvas"]) {
+
+        $(id).style.transform =
+            `scale(${zoom})`;
+
+    }
+
+}
+
+$("zoom").onchange = applyZoom;
+
+/* File loading */
+
+function decodeImage(url) {
+
+    return new Promise((resolve,reject) => {
+
+        const img = new Image();
+
+        img.onload = () => resolve(img);
+
+        img.onerror = () =>
+            reject(new Error("Invalid image"));
+
+        img.src = url;
+
+    });
+
+}
+
+async function loadImage(file) {
+
+    if(!file || busy) return;
+
+    if(!allowedTypes.includes(file.type)) {
+
+        setStatus(
+            "Please select a valid JPG, PNG or WebP image.",
+            "error"
+        );
+
+        return;
+
+    }
+
+    if(!file.size || file.size > MAX_FILE_SIZE) {
+
+        setStatus(
+            "Select a non-empty image smaller than 20 MB.",
+            "error"
+        );
+
+        return;
+
+    }
+
+    setBusy(true);
+
+    setStatus("Opening image...");
+
+    const url = URL.createObjectURL(file);
+
+    let accepted = false;
+
+    try {
+
+        const img = await decodeImage(url);
+
+        const width = img.naturalWidth;
+        const height = img.naturalHeight;
+
+        if(!width || !height) {
+            throw new Error("Invalid dimensions");
+        }
+
+        if(width*height > MAX_INPUT_PIXELS) {
+
+            throw new Error(
+                "Image exceeds 40 megapixels. Resize it first."
+            );
+
+        }
+
+        const previewScale = Math.min(
+            1,
+            PREVIEW_SIZE/Math.max(width,height)
+        );
+
+        const pw = Math.max(
+            1,Math.round(width*previewScale)
+        );
+
+        const ph = Math.max(
+            1,Math.round(height*previewScale)
+        );
+
+        const temporary = document.createElement(
+            "canvas"
+        );
+
+        drawSource(temporary,img,pw,ph);
+
+        drawSource(
+            previewSource,temporary,pw,ph
+        );
+
+        drawSource(
+            $("originalCanvas"),temporary,pw,ph
+        );
+
+        temporary.width = 0;
+        temporary.height = 0;
+
+        if(originalURL) {
+            URL.revokeObjectURL(originalURL);
+        }
+
+        if(originalImage) {
+            originalImage.removeAttribute("src");
+        }
+
+        originalImage = img;
+        originalURL = url;
+        sourceFile = file;
+        accepted = true;
+
+        if(!gpu) gpu = createGPU();
+
+        if(gpu) gpu.invalidate();
+
+        $("engineLabel").textContent = gpu
+            ? "WebGL GPU Engine"
+            : "CPU Fallback Engine";
+
+        for(const key of keys) {
+            $(key).value = 0;
+        }
+
+        $("scale").value = "1";
+        $("format").value = file.type;
+        $("quality").value = "95";
+        $("zoom").value = "1";
+
+        $("fileName").value =
+            file.name.replace(/\.[^.]+$/,"")
+                .slice(0,80)+"-HD";
+
+        compareMode = false;
+
+        $("compareBtn").textContent = "Show Before";
+
+        $("compareBtn").setAttribute(
+            "aria-pressed","false"
+        );
+
+        cachedBlob = null;
+        cachedSignature = "";
+
+        history = [];
+        historyIndex = -1;
+
+        $("originalInfo").textContent =
+            width+" × "+height+" px • "+
+            formatBytes(file.size);
+
+        $("studio").hidden = false;
+        $("dropArea").hidden = true;
+
+        applyZoom();
+        updateLabels();
+
+        setStatus(
+            "Image ready. Choose Auto Enhance or adjust the controls.",
+            "success"
+        );
+
+    } catch(error) {
+
+        if(!accepted) {
+            URL.revokeObjectURL(url);
+        }
+
+        setStatus(
+            error.message || "Unable to open image.",
+            "error"
+        );
+
+        console.error(error);
+
+    } finally {
+
+        setBusy(false);
+
+        if(originalImage) {
+
+            updateOutputInfo();
+            renderPreview();
+            saveHistory();
+
+        }
+
+    }
+
+}
+
+$("chooseBtn").onclick = () =>
+    $("fileInput").click();
+
+$("newImageBtn").onclick = () =>
+    $("fileInput").click();
+
+$("fileInput").onchange = event => {
 
     const file = event.target.files[0];
 
     event.target.value = "";
 
-    await loadImage(file);
+    loadImage(file);
 
 };
-
-// Drag and drop.
 
 $("dropArea").ondragover = event => {
 
     event.preventDefault();
 
-    $("dropArea").classList.add("active");
+    if(!busy) {
+        $("dropArea").classList.add("active");
+    }
 
 };
 
@@ -848,702 +3022,292 @@ $("dropArea").ondragleave = () => {
 
 };
 
-$("dropArea").ondrop = async event => {
+$("dropArea").ondrop = event => {
 
     event.preventDefault();
 
     $("dropArea").classList.remove("active");
 
-    await loadImage(event.dataTransfer.files[0]);
+    loadImage(event.dataTransfer.files[0]);
 
 };
 
-// File size formatting.
-
-function formatBytes(bytes) {
-
-    if (bytes < 1024) {
-
-        return bytes + " B";
-
-    }
-
-    if (bytes < 1048576) {
-
-        return (bytes / 1024).toFixed(2) + " KB";
-
-    }
-
-    return (bytes / 1048576).toFixed(2) + " MB";
-
-}
-
-// Enable and disable controls.
-
-function setBusy(value) {
-
-    busy = value;
-
-    controls.forEach(id => {
-
-        $(id).disabled = value;
-
-    });
-
-    $("downloadBtn").disabled =
-        value || !originalImage;
-
-}
-
-// Update slider labels.
-
-function updateValues() {
-
-    sliders.forEach(id => {
-
-        $(id + "Value").textContent =
-            $(id).value + "%";
-
-    });
-
-}
-
-// Load original image.
-
-async function loadImage(file) {
-
-    if (!file || busy) return;
-
-    if (![
-
-        "image/jpeg",
-        "image/png",
-        "image/webp"
-
-    ].includes(file.type)) {
-
-        $("status").textContent =
-            "Please select a valid JPG, PNG or WebP image.";
-
-        return;
-
-    }
-
-    if (file.size > 20 * 1024 * 1024) {
-
-        $("status").textContent =
-            "Maximum upload size is 20 MB.";
-
-        return;
-
-    }
-
-    setBusy(true);
-
-    const url = URL.createObjectURL(file);
-
-    try {
-
-        const img = new Image();
-
-        await new Promise((resolve, reject) => {
-
-            img.onload = resolve;
-
-            img.onerror = reject;
-
-            img.src = url;
-
-        });
-
-        if (!img.naturalWidth || !img.naturalHeight) {
-
-            throw new Error("Invalid image");
-
-        }
-
-        if (originalURL) {
-
-            URL.revokeObjectURL(originalURL);
-
-        }
-
-        originalImage = img;
-
-        originalURL = url;
-
-        enhancedBlob = null;
-
-        $("originalPreview").src = url;
-
-        $("originalInfo").textContent =
-
-            img.naturalWidth + " × " +
-
-            img.naturalHeight + " px • " +
-
-            formatBytes(file.size);
-
-        $("format").value = file.type;
-
-        $("editorPanel").classList.remove("hidden");
-
-        $("dropArea").classList.add("hidden");
-
-        updateValues();
-
-        $("status").textContent =
-            "Image ready. Adjust the sliders or download directly.";
-
-        renderPreview();
-
-    } catch (error) {
-
-        URL.revokeObjectURL(url);
-
-        $("status").textContent =
-            "Unable to open this image.";
-
-        console.error(error);
-
-    } finally {
-
-        setBusy(false);
-
-    }
-
-}
-
-// Calculate output dimensions.
-
-function outputDimensions() {
-
-    const iw = originalImage.naturalWidth;
-
-    const ih = originalImage.naturalHeight;
-
-    const requestedScale = Number($("scale").value);
-
-    const scale = Math.min(
-
-        requestedScale,
-
-        MAX_DIMENSION / Math.max(iw, ih),
-
-        Math.sqrt(MAX_PIXELS / (iw * ih))
-
-    );
-
-    return {
-
-        width: Math.max(1, Math.floor(iw * scale)),
-
-        height: Math.max(1, Math.floor(ih * scale)),
-
-        limited: scale < requestedScale
-
-    };
-
-}
-
-// Color adjustment processing.
-// Does not depend on Canvas filter support.
-
-function applyColorAdjustments(ctx, width, height) {
-
-    const brightness =
-        Number($("brightness").value) / 100;
-
-    const contrast =
-        Number($("contrast").value) / 100;
-
-    const saturation =
-        Number($("saturation").value) / 100;
-
-    if (
-
-        brightness === 1 &&
-
-        contrast === 1 &&
-
-        saturation === 1
-
+window.addEventListener("dragover",event => {
+
+    if(
+        event.dataTransfer &&
+        Array.from(event.dataTransfer.types)
+            .includes("Files")
     ) {
-
-        return;
-
+        event.preventDefault();
     }
-
-    const imageData = ctx.getImageData(
-
-        0, 0, width, height
-
-    );
-
-    const data = imageData.data;
-
-    const clamp = value =>
-
-        Math.max(0, Math.min(255, value));
-
-    for (let i = 0; i < data.length; i += 4) {
-
-        if (data[i + 3] === 0) continue;
-
-        let r = clamp(data[i] * brightness);
-
-        let g = clamp(data[i + 1] * brightness);
-
-        let b = clamp(data[i + 2] * brightness);
-
-        r = clamp((r - 127.5) * contrast + 127.5);
-
-        g = clamp((g - 127.5) * contrast + 127.5);
-
-        b = clamp((b - 127.5) * contrast + 127.5);
-
-        const gray =
-
-            r * 0.213 +
-
-            g * 0.715 +
-
-            b * 0.072;
-
-        data[i] =
-
-            gray + (r - gray) * saturation;
-
-        data[i + 1] =
-
-            gray + (g - gray) * saturation;
-
-        data[i + 2] =
-
-            gray + (b - gray) * saturation;
-
-    }
-
-    ctx.putImageData(imageData, 0, 0);
-
-}
-
-// Real image sharpening.
-
-function applySharpness(ctx, width, height) {
-
-    const amount =
-
-        Number($("sharpness").value) / 100;
-
-    if (amount <= 0 || width < 3 || height < 3) {
-
-        return;
-
-    }
-
-    const imageData = ctx.getImageData(
-
-        0, 0, width, height
-
-    );
-
-    const source = new Uint8ClampedArray(
-
-        imageData.data
-
-    );
-
-    const output = imageData.data;
-
-    const strength = amount * 0.8;
-
-    const stride = width * 4;
-
-    for (let y = 1; y < height - 1; y++) {
-
-        for (let x = 1; x < width - 1; x++) {
-
-            const index = (y * width + x) * 4;
-
-            // Preserve transparent edges.
-
-            if (
-
-                source[index + 3] !== 255 ||
-
-                source[index - 4 + 3] !== 255 ||
-
-                source[index + 4 + 3] !== 255 ||
-
-                source[index - stride + 3] !== 255 ||
-
-                source[index + stride + 3] !== 255
-
-            ) {
-
-                continue;
-
-            }
-
-            for (let c = 0; c < 3; c++) {
-
-                const center = source[index + c];
-
-                const neighbors =
-
-                    source[index - 4 + c] +
-
-                    source[index + 4 + c] +
-
-                    source[index - stride + c] +
-
-                    source[index + stride + c];
-
-                output[index + c] =
-
-                    center * (1 + 4 * strength)
-
-                    - neighbors * strength;
-
-            }
-
-        }
-
-    }
-
-    ctx.putImageData(imageData, 0, 0);
-
-}
-
-// Shared image processing.
-
-function drawAdjusted(canvas, width, height) {
-
-    canvas.width = width;
-
-    canvas.height = height;
-
-    const ctx = canvas.getContext("2d", {
-
-        willReadFrequently: true
-
-    });
-
-    if (!ctx || !originalImage) {
-
-        throw new Error("Canvas unavailable");
-
-    }
-
-    ctx.clearRect(0, 0, width, height);
-
-    ctx.imageSmoothingEnabled = true;
-
-    ctx.imageSmoothingQuality = "high";
-
-    ctx.drawImage(
-
-        originalImage,
-
-        0, 0, width, height
-
-    );
-
-    applyColorAdjustments(ctx, width, height);
-
-    applySharpness(ctx, width, height);
-
-    // JPG requires an opaque background.
-
-    if ($("format").value === "image/jpeg") {
-
-        ctx.save();
-
-        ctx.globalCompositeOperation =
-            "destination-over";
-
-        ctx.fillStyle = "#ffffff";
-
-        ctx.fillRect(0, 0, width, height);
-
-        ctx.restore();
-
-    }
-
-}
-
-// Live preview stays visible at all times.
-
-function renderPreview() {
-
-    if (!originalImage) return;
-
-    try {
-
-        const dimensions = outputDimensions();
-
-        const ratio = Math.min(
-
-            1,
-
-            PREVIEW_SIZE /
-
-            Math.max(
-
-                dimensions.width,
-
-                dimensions.height
-
-            )
-
-        );
-
-        const previewWidth = Math.max(
-
-            1,
-
-            Math.round(dimensions.width * ratio)
-
-        );
-
-        const previewHeight = Math.max(
-
-            1,
-
-            Math.round(dimensions.height * ratio)
-
-        );
-
-        drawAdjusted(
-
-            $("liveCanvas"),
-
-            previewWidth,
-
-            previewHeight
-
-        );
-
-        $("enhancedInfo").textContent =
-
-            "Live Preview • Output: " +
-
-            dimensions.width + " × " +
-
-            dimensions.height + " px" +
-
-            (dimensions.limited ? " (Limited)" : "");
-
-    } catch (error) {
-
-        $("enhancedInfo").textContent =
-            "Preview unavailable. Try a smaller image.";
-
-        $("status").textContent =
-            "Unable to generate live preview.";
-
-        console.error(error);
-
-    }
-
-}
-
-// Update preview when settings change.
-
-function settingsChanged() {
-
-    if (!originalImage || busy) return;
-
-    enhancedBlob = null;
-
-    updateValues();
-
-    if (previewFrame !== null) {
-
-        cancelAnimationFrame(previewFrame);
-
-    }
-
-    previewFrame = requestAnimationFrame(() => {
-
-        previewFrame = null;
-
-        renderPreview();
-
-    });
-
-    $("downloadBtn").disabled = false;
-
-    $("status").textContent =
-        "Adjust your image or download when ready.";
-
-}
-
-sliders.forEach(id => {
-
-    $(id).addEventListener(
-
-        "input",
-
-        settingsChanged
-
-    );
 
 });
 
-$("scale").onchange = settingsChanged;
+window.addEventListener("drop",event => {
 
-$("format").onchange = settingsChanged;
+    if(
+        event.dataTransfer &&
+        event.dataTransfer.files.length
+    ) {
+        event.preventDefault();
+    }
 
-// Enhancement presets.
+});
 
-function setPreset(sharpness, brightness, contrast, saturation) {
-
-    $("sharpness").value = sharpness;
-
-    $("brightness").value = brightness;
-
-    $("contrast").value = contrast;
-
-    $("saturation").value = saturation;
-
-    updateValues();
-
-    settingsChanged();
-
-}
-
-$("autoBtn").onclick = () => {
-
-    setPreset(30, 105, 110, 110);
-
-};
-
-$("portraitBtn").onclick = () => {
-
-    setPreset(15, 105, 103, 100);
-
-};
-
-$("vividBtn").onclick = () => {
-
-    setPreset(35, 105, 115, 130);
-
-};
-
-$("resetBtn").onclick = () => {
-
-    $("scale").value = "1";
-
-    setPreset(0, 100, 100, 100);
-
-};
-
-// Remove current image.
+/* Remove image and release memory */
 
 $("removeBtn").onclick = () => {
 
-    if (busy) return;
+    if(busy) return;
 
-    if (previewFrame !== null) {
-
+    if(previewFrame) {
         cancelAnimationFrame(previewFrame);
-
-        previewFrame = null;
-
+        previewFrame = 0;
     }
 
-    if (originalURL) {
-
+    if(originalURL) {
         URL.revokeObjectURL(originalURL);
+    }
 
+    if(originalImage) {
+        originalImage.removeAttribute("src");
     }
 
     originalImage = null;
-
     originalURL = null;
+    sourceFile = null;
 
-    enhancedBlob = null;
+    cachedBlob = null;
+    cachedSignature = "";
 
-    $("originalPreview").removeAttribute("src");
+    history = [];
+    historyIndex = -1;
 
-    $("originalInfo").textContent = "";
+    for(const canvas of [
+        previewSource,
+        $("originalCanvas"),
+        $("liveCanvas")
+    ]) {
 
-    $("enhancedInfo").textContent = "";
-
-    $("liveCanvas").width = 0;
-
-    $("liveCanvas").height = 0;
-
-    $("fileInput").value = "";
-
-    $("editorPanel").classList.add("hidden");
-
-    $("dropArea").classList.remove("hidden");
-
-    $("downloadBtn").disabled = true;
-
-    $("status").textContent =
-        "Image removed. Upload another image.";
-
-};
-
-// Generate full-resolution output.
-// Uses a separate canvas without hiding live preview.
-
-async function generateFinalImage() {
-
-    if (!originalImage) {
-
-        throw new Error("No image selected");
+        canvas.width = 0;
+        canvas.height = 0;
 
     }
 
-    const dimensions = outputDimensions();
+    if(gpu) {
 
-    const format = $("format").value;
+        try {
+            gpu.releaseTexture();
+        } catch(error) {
+            gpu = null;
+        }
 
-    const canvas = document.createElement("canvas");
+    }
 
-    try {
+    $("studio").hidden = true;
+    $("dropArea").hidden = false;
 
-        drawAdjusted(
+    $("fileInput").value = "";
 
-            canvas,
+    setStatus("Image removed.");
 
-            dimensions.width,
+    $("chooseBtn").focus();
 
-            dimensions.height
+};
 
-        );
+/* High-resolution export */
 
-        const blob = await new Promise(
+function canvasToBlob(canvas,type,quality) {
 
-            (resolve, reject) => {
+    return new Promise((resolve,reject) => {
 
-                canvas.toBlob(blob => {
+        canvas.toBlob(blob => {
 
-                    if (!blob || blob.type !== format) {
+            if(!blob || blob.type !== type) {
 
-                        reject(
+                reject(
+                    new Error("Output format unsupported")
+                );
 
-                            new Error(
-                                "Unsupported output format"
-                            )
-
-                        );
-
-                    } else {
-
-                        resolve(blob);
-
-                    }
-
-                }, format, 0.95);
+                return;
 
             }
 
+            resolve(blob);
+
+        },type,quality);
+
+    });
+
+}
+
+function safeFilename(type) {
+
+    const extension = {
+        "image/jpeg":"jpg",
+        "image/png":"png",
+        "image/webp":"webp"
+    }[type];
+
+    let name = $("fileName").value.trim();
+
+    name = name.replace(
+        /\.(jpg|jpeg|png|webp)$/i,""
+    );
+
+    name = name.replace(
+        /[<>:"/\\|?*\u0000-\u001f]/g,"-"
+    );
+
+    name = name.replace(/[. ]+$/g,"");
+
+    if(
+        !name ||
+        /^(con|prn|aux|nul|com[1-9]|lpt[1-9])$/i
+            .test(name)
+    ) {
+
+        name = "Image-Editor-Pixel-HD";
+
+    }
+
+    return name.slice(0,100)+"."+extension;
+
+}
+
+function waitForUI() {
+
+    return new Promise(resolve => {
+
+        setTimeout(resolve,20);
+
+    });
+
+}
+
+async function generateFinalImage() {
+
+    const dimensions = outputDimensions();
+
+    const settings = readSettings();
+
+    const format = $("format").value;
+
+    const quality = Number($("quality").value)/100;
+
+    const canvas = document.createElement("canvas");
+
+    let usedGPU = false;
+
+    try {
+
+        drawSource(
+            canvas,
+            originalImage,
+            dimensions.width,
+            dimensions.height
+        );
+
+        const hasAdjustments = Object.values(
+            settings
+        ).some(value => value !== 0);
+
+        if(hasAdjustments) {
+
+            if(
+                gpu &&
+                dimensions.width <= gpu.maxTexture &&
+                dimensions.height <= gpu.maxTexture
+            ) {
+
+                try {
+
+                    setStatus(
+                        "Enhancing full-resolution image with GPU..."
+                    );
+
+                    await waitForUI();
+
+                    const result = gpu.render(
+                        canvas,settings
+                    );
+
+                    drawSource(
+                        canvas,
+                        result,
+                        dimensions.width,
+                        dimensions.height
+                    );
+
+                    usedGPU = true;
+
+                } catch(error) {
+
+                    console.warn(error);
+
+                    drawSource(
+                        canvas,
+                        originalImage,
+                        dimensions.width,
+                        dimensions.height
+                    );
+
+                }
+
+            }
+
+            if(!usedGPU) {
+
+                setStatus(
+                    "Enhancing image with CPU processing..."
+                );
+
+                await waitForUI();
+
+                try {
+
+                    await processInWorker(
+                        canvas,settings
+                    );
+
+                } catch(error) {
+
+                    console.warn(error);
+
+                    drawSource(
+                        canvas,
+                        originalImage,
+                        dimensions.width,
+                        dimensions.height
+                    );
+
+                    setStatus(
+                        "Using compatibility processing. Please wait..."
+                    );
+
+                    await waitForUI();
+
+                    processCPU(canvas,settings);
+
+                }
+
+            }
+
+        }
+
+        if(format === "image/jpeg") {
+
+            fillWhiteBackground(canvas);
+
+        }
+
+        setStatus("Encoding your enhanced image...");
+
+        await waitForUI();
+
+        const blob = await canvasToBlob(
+            canvas,format,quality
         );
 
         return blob;
@@ -1551,168 +3315,126 @@ async function generateFinalImage() {
     } finally {
 
         canvas.width = 0;
-
         canvas.height = 0;
+
+        if(gpu) {
+
+            try {
+
+                gpu.releaseTexture();
+
+            } catch(error) {
+
+                gpu = null;
+
+            }
+
+        }
 
     }
 
 }
 
-// Enhance Image button.
+$("downloadBtn").onclick = async () => {
 
-$("enhanceBtn").onclick = async () => {
+    if(!originalImage || busy) return;
 
-    if (!originalImage || busy) return;
+    if(previewFrame) {
 
-    setBusy(true);
-
-    $("status").textContent =
-        "Enhancing your image. Please wait...";
-
-    try {
-
-        await new Promise(resolve =>
-
-            setTimeout(resolve, 50)
-
-        );
-
-        enhancedBlob = await generateFinalImage();
-
-        const dimensions = outputDimensions();
-
-        $("enhancedInfo").textContent =
-
-            dimensions.width + " × " +
-
-            dimensions.height + " px • " +
-
-            formatBytes(enhancedBlob.size);
-
-        $("status").textContent =
-
-            dimensions.limited
-
-            ? "Image enhanced. Output resolution was limited to protect device memory."
-
-            : "Image enhanced successfully. Ready to download.";
-
-    } catch (error) {
-
-        enhancedBlob = null;
-
-        $("status").textContent =
-            "Enhancement failed. Try a smaller image or another format.";
-
-        console.error(error);
-
-    } finally {
-
-        setBusy(false);
+        cancelAnimationFrame(previewFrame);
+        previewFrame = 0;
 
     }
 
-};
-
-// Direct download button.
-
-$("downloadBtn").onclick = async () => {
-
-    if (!originalImage || busy) return;
-
     setBusy(true);
 
-    $("status").textContent =
-        "Preparing your image for download...";
+    $("progressBar").hidden = false;
 
     try {
 
-        await new Promise(resolve =>
-
-            setTimeout(resolve, 50)
-
+        const signature = JSON.stringify(
+            snapshot()
         );
 
-        if (!enhancedBlob) {
+        if(
+            !cachedBlob ||
+            cachedSignature !== signature
+        ) {
 
-            enhancedBlob = await generateFinalImage();
+            cachedBlob = await generateFinalImage();
+
+            cachedSignature = signature;
 
         }
 
-        const extensions = {
-
-            "image/jpeg": "jpg",
-
-            "image/png": "png",
-
-            "image/webp": "webp"
-
-        };
-
-        const url = URL.createObjectURL(
-
-            enhancedBlob
-
-        );
+        const url = URL.createObjectURL(cachedBlob);
 
         const link = document.createElement("a");
 
         link.href = url;
 
-        link.download =
-
-            "Image-Editor-Pixel-HD." +
-
-            extensions[enhancedBlob.type];
+        link.download = safeFilename(
+            cachedBlob.type
+        );
 
         document.body.appendChild(link);
 
-        link.click();
+        try {
 
-        link.remove();
+            link.click();
 
-        // Allow the browser time to start the download.
+        } finally {
 
-        setTimeout(() => {
+            link.remove();
 
-            URL.revokeObjectURL(url);
+            setTimeout(() => {
 
-        }, 60000);
+                URL.revokeObjectURL(url);
+
+            },60000);
+
+        }
 
         const dimensions = outputDimensions();
 
-        $("enhancedInfo").textContent =
+        $("exportInfo").textContent =
+            dimensions.width+" × "+
+            dimensions.height+" px • "+
+            formatBytes(cachedBlob.size)+
+            (dimensions.limited
+                ? " • Resolution limited"
+                : "");
 
-            dimensions.width + " × " +
+        setStatus(
+            "Enhanced image ready. Download requested. Check your browser downloads.",
+            "success"
+        );
 
-            dimensions.height + " px • " +
+    } catch(error) {
 
-            formatBytes(enhancedBlob.size);
+        cachedBlob = null;
+        cachedSignature = "";
 
-        $("status").textContent =
-
-            dimensions.limited
-
-            ? "Download requested. Output resolution was limited to protect device memory."
-
-            : "Your enhanced image is ready. Download requested.";
-
-    } catch (error) {
-
-        enhancedBlob = null;
-
-        $("status").textContent =
-            "Download failed. Try a smaller image or another format.";
+        setStatus(
+            "Export failed. Try a smaller resolution or another image format.",
+            "error"
+        );
 
         console.error(error);
 
     } finally {
 
+        $("progressBar").hidden = true;
+
         setBusy(false);
+
+        renderPreview();
 
     }
 
 };
+
+updateLabels();
 
 </script>
 
