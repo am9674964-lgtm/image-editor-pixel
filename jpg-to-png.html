@@ -5,29 +5,142 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-<title>JPG to PNG Converter Online Free | Image Editor Pixel</title>
+<title>JPG to PNG Converter Online Free - Convert JPEG to PNG</title>
 
-<meta name="description" content="Convert JPG and JPEG images to PNG online for free. Convert multiple images, preserve original resolution and download PNG files without registration.">
+<meta name="description" content="Convert JPG and JPEG to PNG online for free. Batch convert up to 10 images, preserve original resolution and download PNG files individually or as a ZIP.">
 
-<meta name="robots" content="index, follow">
+<meta name="robots" content="index, follow, max-image-preview:large">
+<meta name="theme-color" content="#4f46e5">
+
+<link rel="canonical" href="https://image-editor-pixel.pages.dev/jpg-to-png">
+
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Image Editor Pixel">
+<meta property="og:title" content="Free JPG to PNG Converter Online">
+<meta property="og:description" content="Convert multiple JPG and JPEG images to PNG with original resolution and private browser-based processing.">
+<meta property="og:url" content="https://image-editor-pixel.pages.dev/jpg-to-png">
+
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="JPG to PNG Converter Online Free">
+<meta name="twitter:description" content="Convert JPG images to PNG and download multiple converted images as a ZIP file.">
+
+<script type="application/ld+json">
+{
+    "@context": "https://schema.org",
+    "@type": "WebApplication",
+    "name": "JPG to PNG Converter",
+    "url": "https://image-editor-pixel.pages.dev/jpg-to-png",
+    "applicationCategory": "MultimediaApplication",
+    "operatingSystem": "Any",
+    "browserRequirements": "Modern browser with JavaScript enabled",
+    "description": "Free browser-based JPG and JPEG to PNG converter with batch conversion and ZIP downloads.",
+    "isAccessibleForFree": true,
+    "offers": {
+        "@type": "Offer",
+        "price": "0",
+        "priceCurrency": "USD"
+    },
+    "publisher": {
+        "@type": "Organization",
+        "name": "Image Editor Pixel"
+    },
+    "featureList": [
+        "JPG to PNG conversion",
+        "JPEG to PNG conversion",
+        "Batch conversion",
+        "Original resolution preservation",
+        "Individual PNG downloads",
+        "ZIP download",
+        "Local browser processing"
+    ]
+}
+</script>
+
+<script type="application/ld+json">
+{
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    "itemListElement": [
+        {
+            "@type": "ListItem",
+            "position": 1,
+            "name": "Home",
+            "item": "https://image-editor-pixel.pages.dev/"
+        },
+        {
+            "@type": "ListItem",
+            "position": 2,
+            "name": "JPG to PNG Converter",
+            "item": "https://image-editor-pixel.pages.dev/jpg-to-png"
+        }
+    ]
+}
+</script>
 
 <style>
+
+:root {
+    --primary: #4f46e5;
+    --primary-dark: #4338ca;
+    --background: #f8fafc;
+    --border: #e2e8f0;
+    --text: #172033;
+    --muted: #475569;
+    --green: #15803d;
+    --red: #b91c1c;
+}
+
 * {
     box-sizing: border-box;
     margin: 0;
     padding: 0;
 }
 
+[hidden] {
+    display: none !important;
+}
+
 body {
     font-family: Arial, sans-serif;
-    background: #f8fafc;
-    color: #172033;
+    background: var(--background);
+    color: var(--text);
+}
+
+button,
+input {
+    font: inherit;
+}
+
+button,
+a {
+    -webkit-tap-highlight-color: transparent;
+}
+
+button:focus-visible,
+a:focus-visible,
+summary:focus-visible {
+    outline: 3px solid #818cf8;
+    outline-offset: 4px;
+}
+
+.skip-link {
+    position: absolute;
+    left: 12px;
+    top: -100px;
+    padding: 12px;
+    background: white;
+    color: var(--primary);
+    z-index: 100;
+}
+
+.skip-link:focus {
+    top: 12px;
 }
 
 header {
     background: white;
     padding: 20px 6%;
-    border-bottom: 1px solid #e2e8f0;
+    border-bottom: 1px solid var(--border);
     display: flex;
     justify-content: space-between;
     align-items: center;
@@ -37,42 +150,60 @@ header {
 
 header a {
     text-decoration: none;
-    color: #475569;
+    color: var(--muted);
 }
 
 .logo {
     font-size: 24px;
     font-weight: bold;
-    color: #4f46e5;
+    color: var(--primary);
 }
 
 .hero {
     text-align: center;
-    padding: 50px 20px;
-    background: linear-gradient(135deg, #eef2ff, #fff7ed);
+    padding: 45px 20px;
+    background: linear-gradient(
+        135deg,
+        #eef2ff,
+        #fff7ed
+    );
 }
 
 .hero h1 {
-    font-size: clamp(28px, 5vw, 42px);
+    font-size: clamp(28px,5vw,42px);
     margin-bottom: 15px;
+    line-height: 1.2;
 }
 
 .hero p {
-    color: #64748b;
+    max-width: 750px;
+    margin: auto;
+    color: var(--muted);
     line-height: 1.7;
 }
 
+.hero-features {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 10px 20px;
+    margin-top: 20px;
+    color: #3730a3;
+    font-size: 13px;
+    font-weight: bold;
+}
+
 .container {
-    max-width: 1050px;
+    max-width: 1100px;
     margin: 30px auto;
-    padding: 0 20px;
+    padding: 0 18px;
 }
 
 .editor {
     background: white;
-    border: 1px solid #e2e8f0;
+    border: 1px solid var(--border);
     border-radius: 20px;
-    padding: 25px;
+    padding: 24px;
     box-shadow: 0 5px 25px #00000008;
 }
 
@@ -80,42 +211,48 @@ header a {
     border: 2px dashed #818cf8;
     background: #f5f3ff;
     border-radius: 16px;
-    padding: 45px 15px;
+    padding: 40px 15px;
     text-align: center;
 }
 
 .upload-area.active {
     background: #ddd6fe;
+    border-color: #4338ca;
 }
 
 .upload-icon {
-    font-size: 50px;
+    font-size: 48px;
     margin-bottom: 15px;
 }
 
 .upload-area p {
-    color: #64748b;
+    color: var(--muted);
     margin: 15px 0;
-    line-height: 1.6;
+    line-height: 1.7;
+}
+
+.upload-limits {
+    font-size: 12px;
 }
 
 button {
-    background: #4f46e5;
+    background: var(--primary);
     color: white;
     border: none;
-    padding: 14px 22px;
+    padding: 13px 20px;
     border-radius: 9px;
-    font-size: 15px;
+    font-size: 14px;
     font-weight: bold;
     cursor: pointer;
+    min-height: 44px;
 }
 
 button:hover:not(:disabled) {
-    background: #4338ca;
+    background: var(--primary-dark);
 }
 
 button:disabled {
-    opacity: 0.5;
+    opacity: .5;
     cursor: not-allowed;
 }
 
@@ -127,41 +264,150 @@ button:disabled {
     display: flex;
     justify-content: space-between;
     align-items: center;
-    gap: 15px;
-    margin: 25px 0 15px;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin: 24px 0 15px;
 }
 
-.clear-btn {
+.toolbar h2 {
+    font-size: 18px;
+}
+
+.secondary-btn {
+    background: #eef2ff;
+    color: #3730a3;
+}
+
+.secondary-btn:hover:not(:disabled) {
+    background: #e0e7ff;
+}
+
+.clear-btn,
+.remove-btn {
     background: #fee2e2;
-    color: #dc2626;
-    padding: 10px 15px;
+    color: var(--red);
 }
 
-.clear-btn:hover:not(:disabled) {
+.clear-btn:hover:not(:disabled),
+.remove-btn:hover:not(:disabled) {
     background: #fecaca;
+}
+
+.stats-grid {
+    display: grid;
+    grid-template-columns: repeat(3,minmax(0,1fr));
+    gap: 10px;
+    margin-bottom: 20px;
+}
+
+.stat {
+    background: #f8fafc;
+    border: 1px solid var(--border);
+    padding: 14px 8px;
+    border-radius: 10px;
+    text-align: center;
+}
+
+.stat strong {
+    display: block;
+    font-size: 21px;
+    color: var(--primary);
+    margin-bottom: 6px;
+    overflow-wrap: anywhere;
+}
+
+.stat span {
+    font-size: 12px;
+    color: var(--muted);
+}
+
+.batch-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin: 15px 0;
+}
+
+.batch-actions button {
+    flex: 1 1 160px;
+}
+
+.download-btn,
+.zip-btn {
+    background: var(--green);
+}
+
+.download-btn:hover:not(:disabled),
+.zip-btn:hover:not(:disabled) {
+    background: #166534;
+}
+
+.cancel-btn {
+    background: #b45309;
+}
+
+.cancel-btn:hover:not(:disabled) {
+    background: #92400e;
+}
+
+.progress-track {
+    width: 100%;
+    height: 12px;
+    accent-color: var(--primary);
+    margin: 8px 0;
+}
+
+.progress-text {
+    font-size: 13px;
+    color: var(--muted);
+    text-align: center;
+    margin-bottom: 18px;
 }
 
 .image-list {
     display: grid;
-    gap: 18px;
+    gap: 16px;
 }
 
 .image-card {
-    border: 1px solid #e2e8f0;
-    padding: 18px;
+    border: 1px solid var(--border);
     border-radius: 14px;
+    padding: 16px;
+}
+
+.card-heading {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-bottom: 15px;
 }
 
 .file-name {
     font-size: 15px;
-    margin-bottom: 15px;
     overflow-wrap: anywhere;
+    min-width: 0;
+}
+
+.file-state {
+    font-size: 12px;
+    font-weight: bold;
+    color: var(--muted);
+}
+
+.file-state.success {
+    color: var(--green);
+}
+
+.file-state.error {
+    color: var(--red);
 }
 
 .preview-grid {
     display: grid;
-    grid-template-columns: 1fr 1fr;
-    gap: 15px;
+    grid-template-columns: repeat(2,minmax(0,1fr));
+    gap: 12px;
 }
 
 .preview {
@@ -171,102 +417,150 @@ button:disabled {
 
 .preview h4 {
     margin-bottom: 10px;
+    font-size: 14px;
 }
 
-.preview img {
-    width: 100%;
+.preview-box {
     height: 180px;
-    object-fit: contain;
     border-radius: 8px;
     background: #f1f5f9;
+    overflow: hidden;
+    display: grid;
+    place-items: center;
+}
+
+.preview-box img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+}
+
+.placeholder {
+    color: var(--muted);
+    font-size: 13px;
+    padding: 10px;
 }
 
 .preview p {
-    color: #64748b;
-    font-size: 13px;
-    line-height: 1.7;
+    color: var(--muted);
+    font-size: 12px;
+    line-height: 1.6;
     margin-top: 8px;
+    overflow-wrap: anywhere;
+}
+
+.size-comparison {
+    font-size: 13px;
+    color: var(--muted);
+    text-align: center;
+    margin-top: 12px;
+    line-height: 1.6;
 }
 
 .card-actions {
     display: flex;
     flex-wrap: wrap;
-    gap: 10px;
-    margin-top: 15px;
+    gap: 8px;
+    margin-top: 14px;
 }
 
-.download-btn {
-    background: #16a34a;
+.card-actions .download-btn {
     flex: 1;
-}
-
-.download-btn:hover:not(:disabled) {
-    background: #15803d;
-}
-
-.remove-btn {
-    background: #fee2e2;
-    color: #dc2626;
-}
-
-.remove-btn:hover:not(:disabled) {
-    background: #fecaca;
-}
-
-.convert-btn {
-    width: 100%;
-    margin-top: 25px;
-    padding: 17px;
-    font-size: 17px;
 }
 
 #status {
     text-align: center;
-    color: #475569;
-    margin-top: 15px;
+    color: var(--muted);
+    margin-top: 16px;
+    line-height: 1.7;
+    font-size: 14px;
+    overflow-wrap: anywhere;
+}
+
+#status.error {
+    color: var(--red);
+}
+
+#status.success {
+    color: var(--green);
+}
+
+.privacy-note {
+    background: #eef2ff;
+    color: #3730a3;
+    border-radius: 10px;
+    padding: 15px;
+    margin-top: 18px;
+    font-size: 13px;
     line-height: 1.7;
 }
 
-.progress-track {
-    height: 8px;
-    background: #e2e8f0;
-    border-radius: 20px;
-    overflow: hidden;
-    margin-top: 20px;
-}
-
-#progressBar {
-    height: 100%;
-    width: 0;
-    background: #4f46e5;
-    transition: width 0.3s;
-}
-
-.hidden {
-    display: none;
-}
-
 .content {
-    max-width: 850px;
-    margin: 50px auto;
+    max-width: 900px;
+    margin: 45px auto;
     padding: 0 20px;
     line-height: 1.8;
 }
 
 .content h2 {
-    margin: 25px 0 15px;
+    margin: 28px 0 14px;
+    font-size: 25px;
+    line-height: 1.4;
 }
 
-.content ol {
-    padding-left: 25px;
+.content h3 {
+    margin: 20px 0 10px;
+}
+
+.content p {
+    color: var(--muted);
+    margin-bottom: 14px;
+}
+
+.content ol,
+.content ul {
+    padding-left: 24px;
+    margin-bottom: 18px;
+}
+
+.content li {
+    margin-bottom: 7px;
+}
+
+.content a {
+    color: var(--primary-dark);
+}
+
+.table-wrapper {
+    overflow-x: auto;
+    margin: 18px 0;
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+    background: white;
+    font-size: 14px;
+}
+
+th,
+td {
+    border: 1px solid var(--border);
+    padding: 12px;
+    text-align: left;
+}
+
+th {
+    background: #eef2ff;
 }
 
 details {
     background: white;
-    border: 1px solid #e2e8f0;
+    border: 1px solid var(--border);
     border-radius: 10px;
-    padding: 18px;
-    margin-bottom: 12px;
+    padding: 16px;
+    margin-bottom: 10px;
 }
 
 summary {
@@ -276,125 +570,302 @@ summary {
 
 details p {
     margin-top: 10px;
-    color: #64748b;
+    margin-bottom: 0 !important;
+}
+
+.related-grid {
+    display: grid;
+    grid-template-columns:
+        repeat(auto-fit,minmax(210px,1fr));
+    gap: 12px;
+}
+
+.related-card {
+    display: block;
+    background: white;
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 18px;
+    text-decoration: none;
+}
+
+.related-card:hover {
+    border-color: #818cf8;
+}
+
+.related-card p {
+    font-size: 13px;
+    margin: 8px 0 0;
 }
 
 footer {
     background: #111827;
     color: #cbd5e1;
-    padding: 35px 20px;
+    padding: 30px 15px;
     text-align: center;
     line-height: 2;
 }
 
 footer a {
+    display: inline-block;
     color: #cbd5e1;
     text-decoration: none;
-    margin: 8px;
+    margin: 5px 8px;
 }
 
-@media(max-width: 600px) {
+@media(max-width:600px) {
+
     header {
         justify-content: center;
     }
 
+    .logo {
+        font-size: 21px;
+    }
+
+    .hero {
+        padding: 30px 15px;
+    }
+
+    .container {
+        padding: 0 10px;
+        margin-top: 18px;
+    }
+
     .editor {
-        padding: 15px;
+        padding: 12px;
+    }
+
+    .upload-area {
+        padding: 30px 12px;
     }
 
     .image-card {
-        padding: 12px;
+        padding: 10px;
     }
 
-    .preview img {
+    .preview-grid {
+        gap: 7px;
+    }
+
+    .preview-box {
         height: 130px;
     }
 
-    .toolbar h3 {
-        font-size: 15px;
+    .preview h4 {
+        font-size: 12px;
+    }
+
+    .preview p {
+        font-size: 11px;
+    }
+
+    .stat strong {
+        font-size: 16px;
+    }
+
+    .stat span {
+        font-size: 11px;
     }
 
     .card-actions button {
-        padding: 12px;
+        padding: 10px 12px;
+        font-size: 13px;
     }
+
+    .content h2 {
+        font-size: 22px;
+    }
+
 }
+
+@media(prefers-reduced-motion:reduce) {
+
+    * {
+        scroll-behavior: auto !important;
+    }
+
+}
+
 </style>
 </head>
 
 <body>
 
+<a href="#main" class="skip-link">
+    Skip to converter
+</a>
+
 <header>
-    <a href="index.html" class="logo">
+
+    <a href="/" class="logo">
         ◈ Image Editor Pixel
     </a>
 
-    <a href="index.html">← All Tools</a>
+    <a href="/">← All Tools</a>
+
 </header>
 
 <section class="hero">
 
-    <h1>JPG to PNG Converter</h1>
+    <h1>Free JPG to PNG Converter Online</h1>
 
     <p>
         Convert JPG and JPEG images to PNG format
-        online for free.
+        without additional lossy compression.
+        Convert multiple images, preserve original
+        resolution and download your PNG files.
     </p>
+
+    <div class="hero-features">
+
+        <span>✓ Free Conversion</span>
+        <span>✓ Batch Processing</span>
+        <span>✓ Original Resolution</span>
+        <span>✓ Private & Secure</span>
+
+    </div>
 
 </section>
 
-<main class="container">
+<main class="container" id="main">
 
 <div class="editor">
 
     <div class="upload-area" id="dropArea">
 
-        <div class="upload-icon">🖼️</div>
+        <div class="upload-icon" aria-hidden="true">
+            🖼️
+        </div>
 
-        <h2>Upload JPG Images</h2>
+        <h2>Select JPG or JPEG Images</h2>
 
         <p>
-            Drag & drop JPG or JPEG images here<br>
-            Select up to 10 images at once
+            Drag and drop your images here<br>
+            or select up to 10 images.
         </p>
 
-        <button id="chooseBtn">
+        <button type="button" id="chooseBtn">
             Select JPG Images
         </button>
 
-        <input type="file" id="fileInput"
+        <input type="file"
+               id="fileInput"
                accept="image/jpeg,.jpg,.jpeg"
+               aria-label="Select JPG or JPEG images"
                multiple>
+
+        <p class="upload-limits">
+            Maximum 20 MB per image • 16 megapixels<br>
+            Maximum dimension: 8192 pixels<br>
+            Maximum combined input size: 100 MB
+        </p>
 
     </div>
 
-    <div id="editorPanel" class="hidden">
+    <section id="editorPanel" hidden>
 
         <div class="toolbar">
 
-            <h3>
+            <h2>
                 Selected Images
-                (<span id="count">0</span>)
-            </h3>
+                (<span id="count">0</span>/10)
+            </h2>
 
-            <button class="clear-btn" id="clearBtn">
+            <button type="button"
+                    class="clear-btn"
+                    id="clearBtn">
                 Clear All
             </button>
 
         </div>
 
-        <div class="image-list" id="imageList"></div>
+        <div class="stats-grid">
 
-        <div class="progress-track">
-            <div id="progressBar"></div>
+            <div class="stat">
+
+                <strong id="selectedCount">0</strong>
+
+                <span>Selected Images</span>
+
+            </div>
+
+            <div class="stat">
+
+                <strong id="convertedCount">0</strong>
+
+                <span>Converted Images</span>
+
+            </div>
+
+            <div class="stat">
+
+                <strong id="totalSize">0 B</strong>
+
+                <span>Total PNG Size</span>
+
+            </div>
+
         </div>
 
-        <button class="convert-btn" id="convertBtn">
-            Convert All to PNG
-        </button>
+        <div class="batch-actions">
+
+            <button type="button" id="convertBtn">
+                Convert All to PNG
+            </button>
+
+            <button type="button"
+                    class="zip-btn"
+                    id="zipBtn"
+                    disabled>
+                Download All as ZIP
+            </button>
+
+            <button type="button"
+                    class="cancel-btn"
+                    id="cancelBtn"
+                    hidden>
+                Cancel Conversion
+            </button>
+
+        </div>
+
+        <progress class="progress-track"
+                  id="progressBar"
+                  max="100"
+                  value="0"
+                  aria-label="Conversion progress">
+        </progress>
+
+        <p class="progress-text" id="progressText">
+            Ready to convert
+        </p>
+
+        <div class="image-list" id="imageList"></div>
+
+    </section>
+
+    <p id="status"
+       role="status"
+       aria-live="polite">
+    </p>
+
+    <div class="privacy-note">
+
+        Your images are processed directly on your device.
+        No image upload to a remote processing server
+        is required. PNG conversion preserves decoded
+        image pixels without additional lossy compression.
 
     </div>
 
-    <p id="status" role="status" aria-live="polite"></p>
+    <noscript>
+
+        <p>
+            Please enable JavaScript to use this converter.
+        </p>
+
+    </noscript>
 
 </div>
 
@@ -405,83 +876,466 @@ footer a {
     <h2>How to Convert JPG to PNG Online?</h2>
 
     <ol>
+
         <li>Click the Select JPG Images button.</li>
-        <li>Choose one or multiple JPG or JPEG files.</li>
+
+        <li>Select one or multiple JPG or JPEG files.</li>
+
         <li>Click Convert All to PNG.</li>
-        <li>Preview your converted images.</li>
-        <li>Download each PNG image.</li>
+
+        <li>Preview your converted PNG images.</li>
+
+        <li>
+            Download individual images or download
+            all converted images as a ZIP file.
+        </li>
+
     </ol>
 
     <h2>Free Online JPG to PNG Converter</h2>
 
     <p>
-        Image Editor Pixel allows you to convert
-        JPG and JPEG images into PNG format without
-        installing any software or creating an account.
-        Your images are processed directly inside
-        your browser.
+        Image Editor Pixel provides a free JPG to PNG
+        conversion tool that works directly in your
+        web browser. Convert photographs, screenshots
+        and other JPEG images without installing
+        additional software or creating an account.
+    </p>
+
+    <p>
+        The converter preserves the original decoded
+        image dimensions and saves the result using
+        lossless PNG encoding.
+    </p>
+
+    <h2>Convert JPEG to PNG Online</h2>
+
+    <p>
+        JPG and JPEG refer to the same image format.
+        Both .jpg and .jpeg files are supported by
+        this online image converter.
+    </p>
+
+    <p>
+        Select your JPEG image and convert it to a
+        PNG file that can be used in supported image
+        editors, websites, presentations and documents.
+    </p>
+
+    <h2>Batch JPG to PNG Conversion</h2>
+
+    <p>
+        Convert up to 10 images in a single batch.
+        Images are processed sequentially to reduce
+        unnecessary memory usage.
+    </p>
+
+    <p>
+        You can download each converted image
+        individually or collect all successful
+        conversions into one ZIP archive.
+    </p>
+
+    <h2>JPG to PNG Without Losing Image Quality</h2>
+
+    <p>
+        PNG uses lossless compression. This means
+        the decoded image pixels can be stored
+        without another round of lossy JPEG compression.
+    </p>
+
+    <p>
+        However, converting JPG to PNG cannot recover
+        image details already lost during previous
+        JPEG compression. Browser decoding, color
+        management and metadata handling may also
+        differ from the original file.
+    </p>
+
+    <p>
+        To adjust sharpness, clarity or resolution,
+        try our
+        <a href="/image-enhancer">HD Image Enhancer</a>.
     </p>
 
     <h2>JPG vs PNG: What Is the Difference?</h2>
 
+    <div class="table-wrapper">
+
+        <table>
+
+            <thead>
+
+                <tr>
+                    <th scope="col">Feature</th>
+                    <th scope="col">JPG / JPEG</th>
+                    <th scope="col">PNG</th>
+                </tr>
+
+            </thead>
+
+            <tbody>
+
+                <tr>
+                    <th scope="row">Compression</th>
+                    <td>Lossy</td>
+                    <td>Lossless</td>
+                </tr>
+
+                <tr>
+                    <th scope="row">Transparency</th>
+                    <td>Not supported</td>
+                    <td>Supported</td>
+                </tr>
+
+                <tr>
+                    <th scope="row">File Size</th>
+                    <td>Usually smaller for photos</td>
+                    <td>Often larger for photos</td>
+                </tr>
+
+                <tr>
+                    <th scope="row">Common Uses</th>
+                    <td>Photographs</td>
+                    <td>Graphics and screenshots</td>
+                </tr>
+
+                <tr>
+                    <th scope="row">File Extension</th>
+                    <td>.jpg or .jpeg</td>
+                    <td>.png</td>
+                </tr>
+
+            </tbody>
+
+        </table>
+
+    </div>
+
+    <h2>When Should You Convert JPG to PNG?</h2>
+
+    <ul>
+
+        <li>
+            When an application requires PNG format.
+        </li>
+
+        <li>
+            When preparing images for further editing.
+        </li>
+
+        <li>
+            When avoiding additional JPEG compression.
+        </li>
+
+        <li>
+            When preparing compatible graphics
+            for documents and websites.
+        </li>
+
+    </ul>
+
+    <h2>Convert JPG to Transparent PNG</h2>
+
     <p>
-        JPG uses lossy compression and is commonly
-        used for photographs. PNG uses lossless
-        compression and supports transparency,
-        making it useful for graphics, logos and
-        screenshots.
+        PNG supports transparent pixels, but converting
+        a JPG image to PNG does not automatically
+        remove its existing background.
+    </p>
+
+    <p>
+        If you need a transparent background, use our
+        <a href="/background-remover">
+            Background Remover
+        </a>
+        to remove the background separately.
+    </p>
+
+    <h2>Why Is PNG Larger Than JPG?</h2>
+
+    <p>
+        JPEG reduces file size by discarding some image
+        information. PNG uses lossless compression and
+        may require more storage for detailed photographs.
+    </p>
+
+    <p>
+        If your converted PNG is too large, use our
+        <a href="/image-compressor">Image Compressor</a>
+        or
+        <a href="/image-resizer">Image Resizer</a>
+        to adjust its file size or dimensions.
+    </p>
+
+    <h2>Fast and Private Image Conversion</h2>
+
+    <p>
+        Image conversion takes place locally in your
+        browser. The converter uses small preview
+        thumbnails while creating PNG files at the
+        original decoded resolution.
+    </p>
+
+    <p>
+        Conversion speed depends on image dimensions,
+        file complexity and device performance.
+        No paid conversion API is required.
     </p>
 
     <h2>Frequently Asked Questions</h2>
 
     <details>
-        <summary>Is this JPG to PNG converter free?</summary>
+
+        <summary>
+            Is this JPG to PNG converter free?
+        </summary>
+
         <p>
-            Yes. You can convert images without
-            registration or payment.
+            Yes. You can convert supported images
+            without registration or payment.
         </p>
+
     </details>
 
     <details>
-        <summary>Does converting JPG to PNG improve quality?</summary>
+
+        <summary>
+            Can I convert JPEG files to PNG?
+        </summary>
+
         <p>
-            PNG preserves the decoded image without
-            additional lossy compression, but it cannot
-            recover details previously lost in JPG compression.
+            Yes. Both JPG and JPEG files are supported.
         </p>
+
     </details>
 
     <details>
-        <summary>Can I convert multiple JPG images?</summary>
+
+        <summary>
+            Can I convert multiple JPG images at once?
+        </summary>
+
         <p>
-            Yes. You can select and convert up to
-            10 images in a batch.
+            Yes. You can select up to 10 images
+            within the displayed file and resolution limits.
         </p>
+
     </details>
 
     <details>
-        <summary>Will my PNG have a transparent background?</summary>
+
+        <summary>
+            Can I download all converted images together?
+        </summary>
+
         <p>
-            No. Converting JPG to PNG does not automatically
-            remove the background.
+            Yes. Download All as ZIP creates an archive
+            containing the successfully converted PNG files.
         </p>
+
     </details>
 
     <details>
-        <summary>Are my images uploaded to a server?</summary>
+
+        <summary>
+            Does JPG to PNG conversion improve image quality?
+        </summary>
+
         <p>
-            No. Image conversion takes place locally
-            inside your browser.
+            No. PNG avoids additional lossy compression
+            but cannot restore previously lost image details.
         </p>
+
     </details>
 
-    <h2>Related Image Tools</h2>
+    <details>
 
-    <p>
-        <a href="png-to-jpg.html">PNG to JPG Converter</a> |
-        <a href="image-compressor.html">Image Compressor</a> |
-        <a href="image-resizer.html">Image Resizer</a>
-    </p>
+        <summary>
+            Will my image resolution change?
+        </summary>
+
+        <p>
+            No resizing is applied during conversion.
+            The original browser-decoded dimensions
+            are preserved.
+        </p>
+
+    </details>
+
+    <details>
+
+        <summary>
+            Does converting JPG to PNG remove the background?
+        </summary>
+
+        <p>
+            No. Background removal requires a separate
+            image editing operation.
+        </p>
+
+    </details>
+
+    <details>
+
+        <summary>
+            What is the maximum supported file size?
+        </summary>
+
+        <p>
+            Each input image can be up to 20 MB,
+            with a maximum of 16 megapixels and
+            8192 pixels per dimension.
+            Combined input size is limited to 100 MB.
+        </p>
+
+    </details>
+
+    <details>
+
+        <summary>
+            Are my images uploaded to a server?
+        </summary>
+
+        <p>
+            No. This converter processes the selected
+            image files locally in your browser.
+        </p>
+
+    </details>
+
+    <details>
+
+        <summary>
+            Why is my PNG file larger than my JPG?
+        </summary>
+
+        <p>
+            PNG uses lossless compression, which can
+            produce larger files than JPEG, especially
+            for photographs.
+        </p>
+
+    </details>
+
+    <details>
+
+        <summary>
+            Can I cancel batch conversion?
+        </summary>
+
+        <p>
+            Yes. Cancellation stops the remaining
+            batch after the current image finishes.
+            Completed PNG files remain available.
+        </p>
+
+    </details>
+
+    <details>
+
+        <summary>
+            Does conversion preserve EXIF metadata?
+        </summary>
+
+        <p>
+            Original EXIF metadata is not intentionally
+            copied into the output PNG. Do not use this
+            converter when exact metadata preservation
+            is required.
+        </p>
+
+    </details>
+
+    <details>
+
+        <summary>
+            Does this converter work on mobile phones?
+        </summary>
+
+        <p>
+            It supports modern mobile browsers.
+            Large batches may require more memory
+            than some mobile devices provide.
+        </p>
+
+    </details>
+
+    <details>
+
+        <summary>
+            Can I convert PNG back to JPG?
+        </summary>
+
+        <p>
+            Yes. Use our
+            <a href="/png-to-jpg">
+                PNG to JPG Converter
+            </a>.
+        </p>
+
+    </details>
+
+    <h2>Explore More Free Image Tools</h2>
+
+    <div class="related-grid">
+
+        <a class="related-card" href="/png-to-jpg">
+
+            <strong>PNG to JPG Converter</strong>
+
+            <p>Convert PNG images to JPEG format.</p>
+
+        </a>
+
+        <a class="related-card" href="/image-compressor">
+
+            <strong>Image Compressor</strong>
+
+            <p>Reduce image file sizes online.</p>
+
+        </a>
+
+        <a class="related-card" href="/image-resizer">
+
+            <strong>Image Resizer</strong>
+
+            <p>Resize images to exact dimensions.</p>
+
+        </a>
+
+        <a class="related-card" href="/image-to-pdf">
+
+            <strong>Image to PDF</strong>
+
+            <p>Combine multiple images into a PDF.</p>
+
+        </a>
+
+        <a class="related-card" href="/image-enhancer">
+
+            <strong>HD Image Enhancer</strong>
+
+            <p>Adjust image clarity and sharpness.</p>
+
+        </a>
+
+        <a class="related-card" href="/background-remover">
+
+            <strong>Background Remover</strong>
+
+            <p>Create images with transparent backgrounds.</p>
+
+        </a>
+
+        <a class="related-card" href="/watermark-remover">
+
+            <strong>Watermark Remover</strong>
+
+            <p>Edit small areas of authorized images.</p>
+
+        </a>
+
+    </div>
 
 </section>
 
@@ -489,265 +1343,529 @@ footer a {
 
     <h3>Image Editor Pixel</h3>
 
-    <a href="index.html">Home</a>
-    <a href="about.html">About Us</a>
-    <a href="contact.html">Contact Us</a>
-    <a href="privacy-policy.html">Privacy Policy</a>
-    <a href="terms.html">Terms</a>
+    <a href="/">Home</a>
+    <a href="/about">About Us</a>
+    <a href="/contact">Contact Us</a>
+    <a href="/privacy-policy">Privacy Policy</a>
+    <a href="/terms">Terms</a>
+    <a href="/disclaimer">Disclaimer</a>
 
-    <p>© 2026 Image Editor Pixel. All Rights Reserved.</p>
+    <p>
+        © 2026 Image Editor Pixel. All Rights Reserved.
+    </p>
 
 </footer>
 
 <script>
 
+"use strict";
+
 const $ = id => document.getElementById(id);
 
 const MAX_FILES = 10;
+
 const MAX_FILE_SIZE = 20 * 1024 * 1024;
+
+const MAX_TOTAL_INPUT = 100 * 1024 * 1024;
+
+const MAX_TOTAL_OUTPUT = 200 * 1024 * 1024;
+
 const MAX_PIXELS = 16000000;
+
 const MAX_DIMENSION = 8192;
 
+const THUMB_SIZE = 420;
+
 let images = [];
+
 let busy = false;
 
-$("chooseBtn").onclick = () => {
-    $("fileInput").click();
-};
+let mode = "";
 
-$("fileInput").onchange = async event => {
+let cancelRequested = false;
 
-    await addImages(event.target.files);
+let nextId = 1;
 
-    event.target.value = "";
-};
+function setStatus(message,type="") {
 
-$("dropArea").ondragover = event => {
+    $("status").textContent = message;
 
-    event.preventDefault();
+    $("status").className = type;
 
-    $("dropArea").classList.add("active");
-};
-
-$("dropArea").ondragleave = () => {
-
-    $("dropArea").classList.remove("active");
-};
-
-$("dropArea").ondrop = async event => {
-
-    event.preventDefault();
-
-    $("dropArea").classList.remove("active");
-
-    await addImages(event.dataTransfer.files);
-};
+}
 
 function formatBytes(bytes) {
 
-    if (bytes < 1024) {
+    if(bytes < 1024) {
+
         return bytes + " B";
+
     }
 
-    if (bytes < 1048576) {
+    if(bytes < 1048576) {
+
         return (bytes / 1024).toFixed(2) + " KB";
+
     }
 
     return (bytes / 1048576).toFixed(2) + " MB";
+
+}
+
+function waitForUI() {
+
+    return new Promise(resolve => {
+
+        setTimeout(resolve,20);
+
+    });
+
+}
+
+function totalInputSize() {
+
+    return images.reduce(
+        (total,item) => total + item.size,
+        0
+    );
+
+}
+
+function totalOutputSize() {
+
+    return images.reduce(
+        (total,item) =>
+            total + (item.pngBlob?.size || 0),
+        0
+    );
+
 }
 
 function loadImage(url) {
 
-    return new Promise((resolve, reject) => {
+    return new Promise((resolve,reject) => {
 
         const img = new Image();
 
         img.onload = () => resolve(img);
 
-        img.onerror = reject;
+        img.onerror = () => {
+
+            reject(
+                new Error("Image is corrupt or unsupported.")
+            );
+
+        };
 
         img.src = url;
+
     });
+
 }
 
-function setBusy(value) {
+function canvasToBlob(canvas,type,quality) {
+
+    return new Promise((resolve,reject) => {
+
+        try {
+
+            canvas.toBlob(blob => {
+
+                if(!blob || blob.type !== type) {
+
+                    reject(
+                        new Error("Image encoding failed.")
+                    );
+
+                    return;
+
+                }
+
+                resolve(blob);
+
+            },type,quality);
+
+        } catch(error) {
+
+            reject(error);
+
+        }
+
+    });
+
+}
+
+/* Verify actual JPEG file signature */
+
+async function validateJPEG(file) {
+
+    if(!file || file.size < 3) {
+
+        throw new Error("Empty or invalid file.");
+
+    }
+
+    if(file.size > MAX_FILE_SIZE) {
+
+        throw new Error("File exceeds 20 MB.");
+
+    }
+
+    const header = new Uint8Array(
+        await file.slice(0,3).arrayBuffer()
+    );
+
+    if(
+        header[0] !== 0xff ||
+        header[1] !== 0xd8 ||
+        header[2] !== 0xff
+    ) {
+
+        throw new Error("File is not a valid JPEG image.");
+
+    }
+
+}
+
+/* Create a lightweight preview thumbnail */
+
+async function createThumbnail(img) {
+
+    const width = img.naturalWidth;
+
+    const height = img.naturalHeight;
+
+    const scale = Math.min(
+        1,
+        THUMB_SIZE / Math.max(width,height)
+    );
+
+    const canvas = document.createElement("canvas");
+
+    try {
+
+        canvas.width = Math.max(
+            1,
+            Math.round(width * scale)
+        );
+
+        canvas.height = Math.max(
+            1,
+            Math.round(height * scale)
+        );
+
+        const ctx = canvas.getContext("2d");
+
+        if(!ctx) {
+
+            throw new Error("Canvas unavailable.");
+
+        }
+
+        ctx.imageSmoothingEnabled = true;
+
+        ctx.imageSmoothingQuality = "high";
+
+        ctx.drawImage(
+            img,
+            0,
+            0,
+            canvas.width,
+            canvas.height
+        );
+
+        const blob = await canvasToBlob(
+            canvas,
+            "image/jpeg",
+            0.85
+        );
+
+        return URL.createObjectURL(blob);
+
+    } finally {
+
+        canvas.width = 0;
+
+        canvas.height = 0;
+
+    }
+
+}
+
+function setBusy(value,newMode="") {
 
     busy = value;
 
+    mode = value ? newMode : "";
+
     $("chooseBtn").disabled = value;
+
     $("fileInput").disabled = value;
+
     $("clearBtn").disabled = value;
 
-    renderImages();
+    $("cancelBtn").hidden =
+        !value || mode !== "convert";
+
+    $("cancelBtn").disabled = cancelRequested;
+
+    $("editorPanel").setAttribute(
+        "aria-busy",
+        String(value)
+    );
+
+    updateUI();
+
 }
 
-function updateProgress() {
+/* Update statistics and button states */
+
+function updateUI() {
 
     const completed = images.filter(
         item => item.pngBlob
     ).length;
 
-    const percent = images.length
-        ? completed / images.length * 100
-        : 0;
-
-    $("progressBar").style.width = percent + "%";
-}
-
-async function addImages(files) {
-
-    if (busy || !files.length) return;
-
-    setBusy(true);
-
-    let skipped = 0;
-
-    for (const file of files) {
-
-        const validType =
-            file.type === "image/jpeg" ||
-            (!file.type && /\.(jpg|jpeg)$/i.test(file.name));
-
-        if (
-            !validType ||
-            file.size > MAX_FILE_SIZE ||
-            images.length >= MAX_FILES
-        ) {
-            skipped++;
-            continue;
-        }
-
-        const url = URL.createObjectURL(file);
-
-        try {
-
-            const img = await loadImage(url);
-
-            const width = img.naturalWidth;
-            const height = img.naturalHeight;
-
-            if (
-                width * height > MAX_PIXELS ||
-                width > MAX_DIMENSION ||
-                height > MAX_DIMENSION
-            ) {
-                throw new Error("Image resolution too large");
-            }
-
-            images.push({
-                name: file.name,
-                size: file.size,
-                width: width,
-                height: height,
-                originalURL: url,
-                pngBlob: null,
-                pngURL: null,
-                error: false
-            });
-
-        } catch (error) {
-
-            URL.revokeObjectURL(url);
-
-            skipped++;
-        }
-    }
-
-    setBusy(false);
-
-    $("status").textContent = skipped
-        ? `${skipped} file(s) skipped. Use valid JPG files within the size and resolution limits.`
-        : "Images ready to convert.";
-}
-
-function renderImages() {
-
-    const list = $("imageList");
-
-    list.replaceChildren();
+    const failed = images.filter(
+        item => item.error && !item.pngBlob
+    ).length;
 
     $("count").textContent = images.length;
 
-    $("editorPanel").classList.toggle(
-        "hidden",
-        images.length === 0
+    $("selectedCount").textContent = images.length;
+
+    $("convertedCount").textContent = completed;
+
+    $("totalSize").textContent = formatBytes(
+        totalOutputSize()
     );
 
-    images.forEach((item, index) => {
-
-        const card = document.createElement("div");
-
-        card.className = "image-card";
-
-        const title = document.createElement("h3");
-
-        title.className = "file-name";
-
-        title.textContent =
-            `${index + 1}. ${item.name}`;
-
-        const grid = document.createElement("div");
-
-        grid.className = "preview-grid";
-
-        const original = createPreview(
-            "Original JPG",
-            item.originalURL,
-            `${item.width} × ${item.height} px • ${formatBytes(item.size)}`
-        );
-
-        const converted = createPreview(
-            "Converted PNG",
-            item.pngURL,
-            item.pngBlob
-                ? `${item.width} × ${item.height} px • ${formatBytes(item.pngBlob.size)}`
-                : item.error
-                    ? "Conversion failed"
-                    : "Waiting for conversion"
-        );
-
-        grid.append(original, converted);
-
-        const actions = document.createElement("div");
-
-        actions.className = "card-actions";
-
-        const download = document.createElement("button");
-
-        download.className = "download-btn";
-
-        download.textContent = "Download PNG";
-
-        download.disabled = busy || !item.pngBlob;
-
-        download.onclick = () => downloadImage(item);
-
-        const remove = document.createElement("button");
-
-        remove.className = "remove-btn";
-
-        remove.textContent = "Remove";
-
-        remove.disabled = busy;
-
-        remove.onclick = () => removeImage(index);
-
-        actions.append(download, remove);
-
-        card.append(title, grid, actions);
-
-        list.appendChild(card);
-    });
+    $("editorPanel").hidden = images.length === 0;
 
     $("convertBtn").disabled =
         busy ||
         images.length === 0 ||
-        images.every(item => item.pngBlob);
+        completed === images.length;
 
-    updateProgress();
+    $("convertBtn").textContent =
+        busy && mode === "convert"
+            ? "Converting..."
+            : failed
+                ? "Convert / Retry Remaining"
+                : "Convert All to PNG";
+
+    $("zipBtn").disabled =
+        busy || completed === 0;
+
+    $("zipBtn").textContent =
+        busy && mode === "zip"
+            ? "Creating ZIP..."
+            : `Download All as ZIP (${completed})`;
+
+    $("progressBar").value = images.length
+        ? completed / images.length * 100
+        : 0;
+
+    $("progressText").textContent =
+        `${completed} of ${images.length} images converted` +
+        (failed ? ` • ${failed} failed` : "");
+
+    for(const item of images) {
+
+        updateCard(item);
+
+    }
+
 }
 
-function createPreview(title, url, info) {
+/* Add selected images */
+
+async function addImages(fileList) {
+
+    const files = Array.from(fileList);
+
+    if(busy || !files.length) return;
+
+    setBusy(true,"load");
+
+    let added = 0;
+
+    const errors = [];
+
+    try {
+
+        for(const file of files) {
+
+            if(images.length >= MAX_FILES) {
+
+                errors.push(
+                    "Maximum 10 images allowed."
+                );
+
+                break;
+
+            }
+
+            let originalURL = null;
+
+            let thumbnailURL = null;
+
+            let img = null;
+
+            try {
+
+                await validateJPEG(file);
+
+                if(
+                    totalInputSize() + file.size >
+                    MAX_TOTAL_INPUT
+                ) {
+
+                    throw new Error(
+                        "Combined input limit of 100 MB exceeded."
+                    );
+
+                }
+
+                setStatus(
+                    `Opening ${file.name}...`
+                );
+
+                originalURL = URL.createObjectURL(file);
+
+                img = await loadImage(originalURL);
+
+                const width = img.naturalWidth;
+
+                const height = img.naturalHeight;
+
+                if(!width || !height) {
+
+                    throw new Error(
+                        "Invalid image dimensions."
+                    );
+
+                }
+
+                if(
+                    width * height > MAX_PIXELS ||
+                    width > MAX_DIMENSION ||
+                    height > MAX_DIMENSION
+                ) {
+
+                    throw new Error(
+                        "Image exceeds the supported resolution."
+                    );
+
+                }
+
+                thumbnailURL = await createThumbnail(img);
+
+                const item = {
+
+                    id: nextId++,
+
+                    name: file.name,
+
+                    size: file.size,
+
+                    width,
+
+                    height,
+
+                    originalURL,
+
+                    thumbnailURL,
+
+                    pngBlob: null,
+
+                    pngURL: null,
+
+                    error: "",
+
+                    converting: false,
+
+                    elements: null
+
+                };
+
+                createCard(item);
+
+                images.push(item);
+
+                originalURL = null;
+
+                thumbnailURL = null;
+
+                added++;
+
+                updateUI();
+
+                await waitForUI();
+
+            } catch(error) {
+
+                errors.push(
+                    `${file.name}: ${error.message}`
+                );
+
+            } finally {
+
+                if(img) {
+
+                    img.removeAttribute("src");
+
+                }
+
+                if(originalURL) {
+
+                    URL.revokeObjectURL(originalURL);
+
+                }
+
+                if(thumbnailURL) {
+
+                    URL.revokeObjectURL(thumbnailURL);
+
+                }
+
+            }
+
+        }
+
+        if(errors.length) {
+
+            setStatus(
+                `${added} image(s) added. ` +
+                errors.slice(0,3).join(" | ") +
+                (
+                    errors.length > 3
+                        ? ` | ${errors.length-3} more issue(s).`
+                        : ""
+                ),
+                "error"
+            );
+
+        } else {
+
+            setStatus(
+                `${added} image(s) ready to convert.`,
+                "success"
+            );
+
+        }
+
+    } finally {
+
+        setBusy(false);
+
+    }
+
+}
+
+/* Create each image card once */
+
+function createPreview(title) {
 
     const wrapper = document.createElement("div");
 
@@ -757,187 +1875,1044 @@ function createPreview(title, url, info) {
 
     heading.textContent = title;
 
-    wrapper.appendChild(heading);
+    const box = document.createElement("div");
 
-    if (url) {
+    box.className = "preview-box";
 
-        const img = document.createElement("img");
+    const img = document.createElement("img");
 
-        img.src = url;
-        img.alt = title;
-        img.loading = "lazy";
+    img.alt = title;
 
-        wrapper.appendChild(img);
+    img.loading = "lazy";
+
+    img.decoding = "async";
+
+    img.hidden = true;
+
+    const placeholder = document.createElement("span");
+
+    placeholder.className = "placeholder";
+
+    placeholder.textContent = "Waiting for conversion";
+
+    const info = document.createElement("p");
+
+    box.append(img,placeholder);
+
+    wrapper.append(heading,box,info);
+
+    return {
+
+        wrapper,
+
+        img,
+
+        placeholder,
+
+        info
+
+    };
+
+}
+
+function createCard(item) {
+
+    const card = document.createElement("article");
+
+    card.className = "image-card";
+
+    const heading = document.createElement("div");
+
+    heading.className = "card-heading";
+
+    const title = document.createElement("h3");
+
+    title.className = "file-name";
+
+    title.textContent = item.name;
+
+    const state = document.createElement("span");
+
+    state.className = "file-state";
+
+    heading.append(title,state);
+
+    const grid = document.createElement("div");
+
+    grid.className = "preview-grid";
+
+    const original = createPreview("Original JPG");
+
+    original.img.src = item.thumbnailURL;
+
+    original.img.hidden = false;
+
+    original.placeholder.hidden = true;
+
+    original.info.textContent =
+        `${item.width} × ${item.height} px • ` +
+        formatBytes(item.size);
+
+    const converted = createPreview("Converted PNG");
+
+    grid.append(
+        original.wrapper,
+        converted.wrapper
+    );
+
+    const comparison = document.createElement("p");
+
+    comparison.className = "size-comparison";
+
+    const actions = document.createElement("div");
+
+    actions.className = "card-actions";
+
+    const download = document.createElement("button");
+
+    download.type = "button";
+
+    download.className = "download-btn";
+
+    download.textContent = "Download PNG";
+
+    download.disabled = true;
+
+    download.onclick = () => {
+
+        downloadImage(item);
+
+    };
+
+    const remove = document.createElement("button");
+
+    remove.type = "button";
+
+    remove.className = "remove-btn";
+
+    remove.textContent = "Remove";
+
+    remove.setAttribute(
+        "aria-label",
+        `Remove ${item.name}`
+    );
+
+    remove.onclick = () => {
+
+        removeImage(item.id);
+
+    };
+
+    actions.append(download,remove);
+
+    card.append(
+        heading,
+        grid,
+        comparison,
+        actions
+    );
+
+    item.elements = {
+
+        card,
+
+        state,
+
+        converted,
+
+        comparison,
+
+        download,
+
+        remove
+
+    };
+
+    $("imageList").appendChild(card);
+
+    updateCard(item);
+
+}
+
+function updateCard(item) {
+
+    const e = item.elements;
+
+    if(!e) return;
+
+    e.download.disabled =
+        busy || !item.pngBlob;
+
+    e.remove.disabled = busy;
+
+    e.state.className = "file-state";
+
+    if(item.pngBlob) {
+
+        e.state.textContent = "✓ Converted";
+
+        e.state.classList.add("success");
+
+        /*
+          JPG to PNG does not change the decoded pixels.
+          Reuse the lightweight source thumbnail instead
+          of decoding a second full-resolution image.
+        */
+
+        if(!e.converted.img.hasAttribute("src")) {
+
+            e.converted.img.src = item.thumbnailURL;
+
+        }
+
+        e.converted.img.hidden = false;
+
+        e.converted.placeholder.hidden = true;
+
+        e.converted.info.textContent =
+            `${item.width} × ${item.height} px • ` +
+            formatBytes(item.pngBlob.size);
+
+        const change =
+            (item.pngBlob.size-item.size) /
+            item.size * 100;
+
+        if(Math.abs(change) < 0.05) {
+
+            e.comparison.textContent =
+                "Output size is approximately unchanged.";
+
+        } else {
+
+            e.comparison.textContent =
+                `PNG is ${Math.abs(change).toFixed(1)}% ` +
+                (change > 0 ? "larger" : "smaller") +
+                " than the original JPG.";
+
+        }
 
     } else {
 
-        const placeholder = document.createElement("div");
+        e.converted.img.hidden = true;
 
-        placeholder.style.cssText =
-            "height:130px;background:#f1f5f9;" +
-            "border-radius:8px;display:grid;place-items:center;" +
-            "color:#64748b;font-size:14px;";
+        e.converted.placeholder.hidden = false;
 
-        placeholder.textContent = "PNG Preview";
+        e.comparison.textContent = "";
 
-        wrapper.appendChild(placeholder);
+        if(item.converting) {
+
+            e.state.textContent = "Converting...";
+
+            e.converted.placeholder.textContent =
+                "Processing image...";
+
+            e.converted.info.textContent = "";
+
+        } else if(item.error) {
+
+            e.state.textContent = "Failed";
+
+            e.state.classList.add("error");
+
+            e.converted.placeholder.textContent =
+                "Conversion failed";
+
+            e.converted.info.textContent = item.error;
+
+        } else {
+
+            e.state.textContent = "Ready";
+
+            e.converted.placeholder.textContent =
+                "PNG Preview";
+
+            e.converted.info.textContent =
+                "Waiting for conversion";
+
+        }
+
     }
 
-    const text = document.createElement("p");
-
-    text.textContent = info;
-
-    wrapper.appendChild(text);
-
-    return wrapper;
 }
 
-function releaseImage(item) {
+/* File selection and drag and drop */
 
-    URL.revokeObjectURL(item.originalURL);
+$("chooseBtn").onclick = () => {
 
-    if (item.pngURL) {
-        URL.revokeObjectURL(item.pngURL);
+    if(!busy) {
+
+        $("fileInput").click();
+
     }
-}
 
-function removeImage(index) {
-
-    if (busy) return;
-
-    releaseImage(images[index]);
-
-    images.splice(index, 1);
-
-    renderImages();
-
-    $("status").textContent = "";
-}
-
-$("clearBtn").onclick = () => {
-
-    if (busy) return;
-
-    images.forEach(releaseImage);
-
-    images = [];
-
-    renderImages();
-
-    $("status").textContent = "";
 };
+
+$("fileInput").onchange = event => {
+
+    const files = Array.from(event.target.files);
+
+    event.target.value = "";
+
+    addImages(files);
+
+};
+
+$("dropArea").ondragover = event => {
+
+    event.preventDefault();
+
+    if(!busy) {
+
+        $("dropArea").classList.add("active");
+
+    }
+
+};
+
+$("dropArea").ondragleave = () => {
+
+    $("dropArea").classList.remove("active");
+
+};
+
+$("dropArea").ondrop = event => {
+
+    event.preventDefault();
+
+    $("dropArea").classList.remove("active");
+
+    if(!busy) {
+
+        addImages(event.dataTransfer.files);
+
+    }
+
+};
+
+window.addEventListener("dragover",event => {
+
+    if(
+        event.dataTransfer &&
+        Array.from(event.dataTransfer.types)
+            .includes("Files")
+    ) {
+
+        event.preventDefault();
+
+    }
+
+});
+
+window.addEventListener("drop",event => {
+
+    if(
+        event.dataTransfer &&
+        event.dataTransfer.files.length
+    ) {
+
+        event.preventDefault();
+
+    }
+
+});
+
+/* Convert one image at original resolution */
 
 async function convertImage(item) {
 
-    const img = await loadImage(item.originalURL);
+    let img = null;
 
     const canvas = document.createElement("canvas");
 
     try {
 
+        img = await loadImage(item.originalURL);
+
         canvas.width = item.width;
+
         canvas.height = item.height;
 
         const ctx = canvas.getContext("2d");
 
-        if (!ctx) {
-            throw new Error("Canvas unavailable");
+        if(!ctx) {
+
+            throw new Error("Canvas unavailable.");
+
         }
 
-        ctx.drawImage(img, 0, 0);
+        ctx.drawImage(
+            img,
+            0,
+            0,
+            item.width,
+            item.height
+        );
 
-        const blob = await new Promise((resolve, reject) => {
+        const blob = await canvasToBlob(
+            canvas,
+            "image/png"
+        );
 
-            canvas.toBlob(result => {
+        if(
+            totalOutputSize() + blob.size >
+            MAX_TOTAL_OUTPUT
+        ) {
 
-                if (!result || result.type !== "image/png") {
-                    reject(new Error("Conversion failed"));
-                } else {
-                    resolve(result);
-                }
+            throw new Error(
+                "Output memory limit reached. " +
+                "Download and remove completed images first."
+            );
 
-            }, "image/png");
-        });
+        }
+
+        const url = URL.createObjectURL(blob);
 
         item.pngBlob = blob;
 
-        item.pngURL = URL.createObjectURL(blob);
+        item.pngURL = url;
 
-        item.error = false;
+        item.error = "";
 
     } finally {
 
         canvas.width = 0;
+
         canvas.height = 0;
+
+        if(img) {
+
+            img.removeAttribute("src");
+
+        }
+
     }
+
 }
+
+/* Batch conversion */
 
 $("convertBtn").onclick = async () => {
 
-    if (busy || !images.length) return;
+    if(busy || !images.length) return;
 
-    setBusy(true);
+    cancelRequested = false;
+
+    setBusy(true,"convert");
 
     let failed = 0;
 
+    let converted = 0;
+
     try {
 
-        for (let i = 0; i < images.length; i++) {
+        for(let i=0;i<images.length;i++) {
+
+            if(cancelRequested) break;
 
             const item = images[i];
 
-            if (item.pngBlob) continue;
+            if(item.pngBlob) continue;
 
-            $("status").textContent =
-                `Converting image ${i + 1} of ${images.length}...`;
+            item.error = "";
+
+            item.converting = true;
+
+            updateCard(item);
+
+            setStatus(
+                `Converting image ${i+1} ` +
+                `of ${images.length}: ${item.name}`
+            );
+
+            await waitForUI();
 
             try {
 
                 await convertImage(item);
 
-            } catch (error) {
+                converted++;
 
-                item.error = true;
+            } catch(error) {
+
+                item.error =
+                    error.message || "Conversion failed.";
 
                 failed++;
 
                 console.error(error);
+
+            } finally {
+
+                item.converting = false;
+
+                updateUI();
+
             }
 
-            renderImages();
+            await waitForUI();
 
-            await new Promise(resolve => {
-                setTimeout(resolve, 30);
-            });
         }
 
-        $("status").textContent = failed
-            ? `Conversion finished. ${failed} image(s) failed. You can retry.`
-            : "All images converted successfully. Download your PNG files.";
+        if(cancelRequested) {
+
+            setStatus(
+                "Conversion stopped. Completed PNG " +
+                "images remain available for download."
+            );
+
+        } else if(failed) {
+
+            setStatus(
+                `${converted} converted, ${failed} failed. ` +
+                "Check the error messages and retry.",
+                "error"
+            );
+
+        } else {
+
+            setStatus(
+                "All images converted successfully. " +
+                "Download individual PNG files or a ZIP.",
+                "success"
+            );
+
+        }
 
     } finally {
 
+        cancelRequested = false;
+
         setBusy(false);
+
     }
+
 };
 
-function downloadImage(item) {
+$("cancelBtn").onclick = () => {
 
-    if (!item.pngBlob || busy) return;
+    if(!busy || mode !== "convert") return;
+
+    cancelRequested = true;
+
+    $("cancelBtn").disabled = true;
+
+    setStatus(
+        "Stopping after the current image finishes..."
+    );
+
+};
+
+/* Safe download filenames */
+
+function safeFilename(name) {
+
+    let result = name.replace(/\.[^.]+$/,"");
+
+    result = result.replace(
+        /[<>:"/\\|?*\u0000-\u001f]/g,
+        "-"
+    );
+
+    result = result.trim();
+
+    result = result.replace(/[. ]+$/g,"");
+
+    if(
+        !result ||
+        /^(con|prn|aux|nul|com[1-9]|lpt[1-9])$/i
+            .test(result)
+    ) {
+
+        result = "Image-Editor-Pixel";
+
+    }
+
+    return result.slice(0,100) + ".png";
+
+}
+
+function triggerDownload(url,name) {
 
     const link = document.createElement("a");
 
-    link.href = item.pngURL;
+    link.href = url;
 
-    link.download =
-        item.name.replace(/\.(jpg|jpeg)$/i, "") + ".png";
+    link.download = name;
 
     document.body.appendChild(link);
 
-    link.click();
+    try {
 
-    link.remove();
+        link.click();
+
+    } finally {
+
+        link.remove();
+
+    }
+
 }
+
+function downloadImage(item) {
+
+    if(busy || !item.pngBlob || !item.pngURL) {
+
+        return;
+
+    }
+
+    triggerDownload(
+        item.pngURL,
+        safeFilename(item.name)
+    );
+
+    setStatus(
+        "PNG download requested. Check your downloads.",
+        "success"
+    );
+
+}
+
+/* Memory cleanup */
+
+function releaseImage(item) {
+
+    if(item.elements) {
+
+        item.elements.card.remove();
+
+    }
+
+    if(item.originalURL) {
+
+        URL.revokeObjectURL(item.originalURL);
+
+    }
+
+    if(item.thumbnailURL) {
+
+        URL.revokeObjectURL(item.thumbnailURL);
+
+    }
+
+    if(item.pngURL) {
+
+        URL.revokeObjectURL(item.pngURL);
+
+    }
+
+    item.pngBlob = null;
+
+    item.originalURL = null;
+
+    item.thumbnailURL = null;
+
+    item.pngURL = null;
+
+    item.elements = null;
+
+}
+
+function removeImage(id) {
+
+    if(busy) return;
+
+    const index = images.findIndex(
+        item => item.id === id
+    );
+
+    if(index === -1) return;
+
+    releaseImage(images[index]);
+
+    images.splice(index,1);
+
+    updateUI();
+
+    setStatus("Image removed.");
+
+    if(!images.length) {
+
+        $("chooseBtn").focus();
+
+    }
+
+}
+
+$("clearBtn").onclick = () => {
+
+    if(busy) return;
+
+    images.forEach(releaseImage);
+
+    images = [];
+
+    $("imageList").replaceChildren();
+
+    $("fileInput").value = "";
+
+    updateUI();
+
+    setStatus("All images cleared.");
+
+    $("chooseBtn").focus();
+
+};
+
+/*
+    ZIP archive generator.
+
+    PNG files already use compression.
+    Store them directly inside a standard ZIP archive.
+
+    No external JavaScript library is required.
+*/
+
+const crcTable = new Uint32Array(256);
+
+for(let n=0;n<256;n++) {
+
+    let c = n;
+
+    for(let k=0;k<8;k++) {
+
+        c = (c & 1)
+            ? 0xedb88320 ^ (c >>> 1)
+            : c >>> 1;
+
+    }
+
+    crcTable[n] = c >>> 0;
+
+}
+
+async function calculateCRC32(blob) {
+
+    let crc = 0xffffffff;
+
+    const chunkSize = 1024 * 1024;
+
+    for(
+        let offset=0;
+        offset<blob.size;
+        offset+=chunkSize
+    ) {
+
+        const bytes = new Uint8Array(
+
+            await blob.slice(
+                offset,
+                offset+chunkSize
+            ).arrayBuffer()
+
+        );
+
+        for(let i=0;i<bytes.length;i++) {
+
+            crc =
+                crcTable[(crc ^ bytes[i]) & 255] ^
+                (crc >>> 8);
+
+        }
+
+        await waitForUI();
+
+    }
+
+    return (crc ^ 0xffffffff) >>> 0;
+
+}
+
+function getDosDateTime() {
+
+    const date = new Date();
+
+    const year = Math.min(
+        2107,
+        Math.max(1980,date.getFullYear())
+    );
+
+    const dosTime =
+        (date.getHours() << 11) |
+        (date.getMinutes() << 5) |
+        Math.floor(date.getSeconds()/2);
+
+    const dosDate =
+        ((year-1980) << 9) |
+        ((date.getMonth()+1) << 5) |
+        date.getDate();
+
+    return {
+
+        time: dosTime,
+
+        date: dosDate
+
+    };
+
+}
+
+function uniqueZipName(name,usedNames) {
+
+    const safe = safeFilename(name);
+
+    const base = safe.slice(0,-4);
+
+    let result = safe;
+
+    let counter = 2;
+
+    while(
+        usedNames.has(
+            result.normalize("NFC").toLowerCase()
+        )
+    ) {
+
+        result = `${base}-${counter}.png`;
+
+        counter++;
+
+    }
+
+    usedNames.add(
+        result.normalize("NFC").toLowerCase()
+    );
+
+    return result;
+
+}
+
+async function createZIP(items) {
+
+    const encoder = new TextEncoder();
+
+    const localParts = [];
+
+    const centralParts = [];
+
+    const usedNames = new Set();
+
+    const stamp = getDosDateTime();
+
+    let offset = 0;
+
+    let centralSize = 0;
+
+    for(let i=0;i<items.length;i++) {
+
+        const item = items[i];
+
+        const blob = item.pngBlob;
+
+        const filename = uniqueZipName(
+            item.name,
+            usedNames
+        );
+
+        const nameBytes = encoder.encode(filename);
+
+        setStatus(
+            `Preparing ZIP: image ${i+1} of ${items.length}...`
+        );
+
+        const crc = await calculateCRC32(blob);
+
+        const localHeader = new Uint8Array(
+            30 + nameBytes.length
+        );
+
+        const local = new DataView(
+            localHeader.buffer
+        );
+
+        local.setUint32(0,0x04034b50,true);
+
+        local.setUint16(4,20,true);
+
+        local.setUint16(6,0x0800,true);
+
+        local.setUint16(8,0,true);
+
+        local.setUint16(10,stamp.time,true);
+
+        local.setUint16(12,stamp.date,true);
+
+        local.setUint32(14,crc,true);
+
+        local.setUint32(18,blob.size,true);
+
+        local.setUint32(22,blob.size,true);
+
+        local.setUint16(26,nameBytes.length,true);
+
+        local.setUint16(28,0,true);
+
+        localHeader.set(nameBytes,30);
+
+        localParts.push(
+            localHeader,
+            blob
+        );
+
+        const centralHeader = new Uint8Array(
+            46 + nameBytes.length
+        );
+
+        const central = new DataView(
+            centralHeader.buffer
+        );
+
+        central.setUint32(0,0x02014b50,true);
+
+        central.setUint16(4,20,true);
+
+        central.setUint16(6,20,true);
+
+        central.setUint16(8,0x0800,true);
+
+        central.setUint16(10,0,true);
+
+        central.setUint16(12,stamp.time,true);
+
+        central.setUint16(14,stamp.date,true);
+
+        central.setUint32(16,crc,true);
+
+        central.setUint32(20,blob.size,true);
+
+        central.setUint32(24,blob.size,true);
+
+        central.setUint16(28,nameBytes.length,true);
+
+        central.setUint16(30,0,true);
+
+        central.setUint16(32,0,true);
+
+        central.setUint16(34,0,true);
+
+        central.setUint16(36,0,true);
+
+        central.setUint32(38,0,true);
+
+        central.setUint32(42,offset,true);
+
+        centralHeader.set(nameBytes,46);
+
+        centralParts.push(centralHeader);
+
+        centralSize += centralHeader.length;
+
+        offset += localHeader.length + blob.size;
+
+    }
+
+    const endHeader = new Uint8Array(22);
+
+    const end = new DataView(endHeader.buffer);
+
+    end.setUint32(0,0x06054b50,true);
+
+    end.setUint16(4,0,true);
+
+    end.setUint16(6,0,true);
+
+    end.setUint16(8,items.length,true);
+
+    end.setUint16(10,items.length,true);
+
+    end.setUint32(12,centralSize,true);
+
+    end.setUint32(16,offset,true);
+
+    end.setUint16(20,0,true);
+
+    return new Blob(
+
+        [
+            ...localParts,
+            ...centralParts,
+            endHeader
+        ],
+
+        {
+            type:"application/zip"
+        }
+
+    );
+
+}
+
+/* Download all successful conversions */
+
+$("zipBtn").onclick = async () => {
+
+    if(busy) return;
+
+    const completed = images.filter(
+        item => item.pngBlob
+    );
+
+    if(!completed.length) return;
+
+    setBusy(true,"zip");
+
+    let url = null;
+
+    try {
+
+        const zip = await createZIP(completed);
+
+        url = URL.createObjectURL(zip);
+
+        triggerDownload(
+            url,
+            "Image-Editor-Pixel-PNG-Images.zip"
+        );
+
+        setStatus(
+
+            `ZIP ready with ${completed.length} PNG file(s). ` +
+            `Archive size: ${formatBytes(zip.size)}. ` +
+            "Check your browser downloads.",
+
+            "success"
+
+        );
+
+    } catch(error) {
+
+        console.error(error);
+
+        setStatus(
+
+            "Unable to create ZIP. " +
+            "Please download PNG images individually.",
+
+            "error"
+
+        );
+
+    } finally {
+
+        if(url) {
+
+            const downloadURL = url;
+
+            setTimeout(() => {
+
+                URL.revokeObjectURL(downloadURL);
+
+            },60000);
+
+        }
+
+        setBusy(false);
+
+    }
+
+};
+
+updateUI();
 
 </script>
 
