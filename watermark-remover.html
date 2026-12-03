@@ -5,68 +5,82 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-<title>Free Watermark Remover Online - Remove Text & Unwanted Marks</title>
-<meta name="description" content="Remove unwanted text, marks and small objects from your own photos online. Free image restoration with advanced brush editing, local processing and HD downloads.">
+<title>Free Watermark Remover Online - Remove Unwanted Marks from Photos</title>
+
+<meta name="description" content="Remove unwanted marks, text and small objects from your authorized photos online. Free texture-aware image restoration, advanced brush editing and HD downloads.">
+
 <meta name="robots" content="index, follow">
+
 <link rel="canonical" href="https://image-editor-pixel.pages.dev/watermark-remover">
 
 <meta property="og:type" content="website">
 <meta property="og:title" content="Free Watermark Remover - Image Editor Pixel">
-<meta property="og:description" content="Restore your authorized images with advanced brush editing and local image processing.">
+<meta property="og:description" content="Restore your photos with advanced brush tools and private local image processing.">
 <meta property="og:url" content="https://image-editor-pixel.pages.dev/watermark-remover">
 
 <meta name="twitter:card" content="summary">
 <meta name="twitter:title" content="Free Online Watermark Remover">
-<meta name="twitter:description" content="Remove unwanted marks from your own images and download high-resolution results.">
+<meta name="twitter:description" content="Remove unwanted marks from authorized images with texture-aware restoration.">
+
 <meta name="theme-color" content="#4f46e5">
 
 <script type="application/ld+json">
 {
-  "@context": "https://schema.org",
-  "@type": "WebApplication",
-  "name": "Watermark Remover",
-  "url": "https://image-editor-pixel.pages.dev/watermark-remover",
-  "description": "Browser-based image restoration for authorized photographs.",
-  "applicationCategory": "MultimediaApplication",
-  "operatingSystem": "Any",
-  "browserRequirements": "Modern browser with JavaScript and Canvas support",
-  "offers": {
-    "@type": "Offer",
-    "price": "0",
-    "priceCurrency": "USD"
-  }
+    "@context": "https://schema.org",
+    "@type": "WebApplication",
+    "name": "Watermark Remover",
+    "url": "https://image-editor-pixel.pages.dev/watermark-remover",
+    "description": "Free browser-based image restoration for authorized photographs.",
+    "applicationCategory": "MultimediaApplication",
+    "operatingSystem": "Any",
+    "browserRequirements": "Modern browser with JavaScript and Canvas support",
+    "offers": {
+        "@type": "Offer",
+        "price": "0",
+        "priceCurrency": "USD"
+    }
 }
 </script>
 
 <script type="application/ld+json">
 {
-  "@context": "https://schema.org",
-  "@type": "BreadcrumbList",
-  "itemListElement": [
-    {
-      "@type": "ListItem",
-      "position": 1,
-      "name": "Home",
-      "item": "https://image-editor-pixel.pages.dev/"
-    },
-    {
-      "@type": "ListItem",
-      "position": 2,
-      "name": "Watermark Remover",
-      "item": "https://image-editor-pixel.pages.dev/watermark-remover"
-    }
-  ]
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    "itemListElement": [
+        {
+            "@type": "ListItem",
+            "position": 1,
+            "name": "Home",
+            "item": "https://image-editor-pixel.pages.dev/"
+        },
+        {
+            "@type": "ListItem",
+            "position": 2,
+            "name": "Watermark Remover",
+            "item": "https://image-editor-pixel.pages.dev/watermark-remover"
+        }
+    ]
 }
 </script>
 
 <style>
+
 * {
     box-sizing: border-box;
 }
 
+:root {
+    --primary: #4f46e5;
+    --primary-light: #818cf8;
+    --dark: #111827;
+    --panel: #1e293b;
+    --border: #334155;
+    --success: #15803d;
+}
+
 body {
     margin: 0;
-    font-family: Arial,sans-serif;
+    font-family: Arial, Helvetica, sans-serif;
     background: #f8fafc;
     color: #172033;
     line-height: 1.6;
@@ -77,10 +91,12 @@ body {
 }
 
 a {
-    color: #4f46e5;
+    color: var(--primary);
 }
 
-button,input,select {
+button,
+input,
+select {
     font: inherit;
 }
 
@@ -88,10 +104,11 @@ button {
     border: 0;
     border-radius: 9px;
     padding: 11px 16px;
-    background: #4f46e5;
+    background: var(--primary);
     color: white;
     font-weight: 600;
     cursor: pointer;
+    transition: filter .15s;
 }
 
 button:hover:not(:disabled) {
@@ -104,7 +121,7 @@ button:disabled {
 }
 
 :focus-visible {
-    outline: 3px solid #818cf8;
+    outline: 3px solid var(--primary-light);
     outline-offset: 3px;
 }
 
@@ -112,8 +129,8 @@ header {
     background: white;
     padding: 18px 6%;
     display: flex;
-    justify-content: space-between;
     align-items: center;
+    justify-content: space-between;
     flex-wrap: wrap;
     gap: 15px;
     border-bottom: 1px solid #e2e8f0;
@@ -129,15 +146,19 @@ header a {
 }
 
 .hero {
-    padding: 42px 18px;
     text-align: center;
-    background: linear-gradient(135deg,#eef2ff,#fce7f3);
+    padding: 42px 18px;
+    background: linear-gradient(
+        135deg,
+        #eef2ff,
+        #fce7f3
+    );
 }
 
 .hero h1 {
+    margin: 0 0 15px;
     font-size: clamp(28px,5vw,44px);
     line-height: 1.2;
-    margin: 0 0 15px;
 }
 
 .hero p {
@@ -148,18 +169,18 @@ header a {
 
 .features {
     display: flex;
-    justify-content: center;
     flex-wrap: wrap;
+    justify-content: center;
     gap: 10px;
     margin-top: 20px;
 }
 
 .features span {
-    background: white;
     padding: 5px 12px;
-    border-radius: 20px;
-    font-size: 13px;
+    border-radius: 30px;
+    background: white;
     color: #4338ca;
+    font-size: 13px;
 }
 
 .container {
@@ -170,7 +191,7 @@ header a {
 
 .upload {
     background: white;
-    border: 2px dashed #818cf8;
+    border: 2px dashed var(--primary-light);
     border-radius: 18px;
     padding: 45px 15px;
     text-align: center;
@@ -182,11 +203,16 @@ header a {
 
 .upload-icon {
     font-size: 44px;
+    color: var(--primary);
+}
+
+#uploadStatus {
+    color: #b91c1c;
 }
 
 .studio {
-    background: #111827;
-    color: #f8fafc;
+    background: var(--dark);
+    color: white;
     padding: 18px;
     border-radius: 18px;
 }
@@ -210,7 +236,7 @@ header a {
 .selected {
     outline: 2px solid #a5b4fc;
     outline-offset: 2px;
-    background: #4f46e5;
+    background: var(--primary);
 }
 
 .engine {
@@ -226,16 +252,16 @@ header a {
 }
 
 .preview-card {
-    background: #1e293b;
-    border: 1px solid #334155;
-    border-radius: 12px;
-    padding: 10px;
     min-width: 0;
+    padding: 10px;
+    background: var(--panel);
+    border: 1px solid var(--border);
+    border-radius: 12px;
 }
 
 .preview-card h2 {
-    font-size: 15px;
     margin: 0 0 10px;
+    font-size: 15px;
     text-align: center;
 }
 
@@ -245,8 +271,10 @@ header a {
     border-radius: 7px;
     background-color: white;
     background-image: conic-gradient(
-        #ddd 25%,white 0 50%,
-        #ddd 0 75%,white 0
+        #ddd 25%,
+        white 0 50%,
+        #ddd 0 75%,
+        white 0
     );
     background-size: 20px 20px;
 }
@@ -266,14 +294,14 @@ header a {
 #maskCanvas {
     position: absolute;
     inset: 0;
-    opacity: .48;
+    opacity: .35;
     cursor: crosshair;
     touch-action: none;
 }
 
 .info {
-    color: #cbd5e1;
     font-size: 12px;
+    color: #cbd5e1;
     text-align: center;
     margin: 8px 0 0;
     overflow-wrap: anywhere;
@@ -297,8 +325,8 @@ header a {
 }
 
 .control-card {
-    background: #1e293b;
-    border: 1px solid #334155;
+    background: var(--panel);
+    border: 1px solid var(--border);
     border-radius: 12px;
     padding: 16px;
     margin-bottom: 12px;
@@ -310,8 +338,8 @@ header a {
 }
 
 .control-card p {
-    font-size: 13px;
     color: #cbd5e1;
+    font-size: 13px;
 }
 
 .control-grid {
@@ -326,7 +354,8 @@ label {
     margin-bottom: 6px;
 }
 
-select,input[type="text"] {
+select,
+input[type="text"] {
     width: 100%;
     min-width: 0;
     padding: 10px;
@@ -338,7 +367,7 @@ select,input[type="text"] {
 
 input[type="range"] {
     width: 100%;
-    accent-color: #818cf8;
+    accent-color: var(--primary-light);
 }
 
 .range-group {
@@ -362,7 +391,7 @@ input[type="range"] {
     width: 18px;
     height: 18px;
     flex-shrink: 0;
-    accent-color: #818cf8;
+    accent-color: var(--primary-light);
 }
 
 .permission label {
@@ -377,13 +406,13 @@ input[type="range"] {
 }
 
 #downloadBtn {
-    background: #15803d;
+    background: var(--success);
 }
 
 #cancelBtn {
-    background: #991b1b;
     width: 100%;
     margin-top: 10px;
+    background: #991b1b;
 }
 
 .progress-track {
@@ -397,7 +426,7 @@ input[type="range"] {
 #progressBar {
     height: 100%;
     width: 0;
-    background: #818cf8;
+    background: var(--primary-light);
     transition: width .15s;
 }
 
@@ -414,10 +443,6 @@ input[type="range"] {
 
 #status.success {
     color: #86efac;
-}
-
-#uploadStatus {
-    color: #b91c1c;
 }
 
 .notice {
@@ -438,7 +463,8 @@ input[type="range"] {
     line-height: 1.3;
 }
 
-.content p,.content li {
+.content p,
+.content li {
     color: #475569;
 }
 
@@ -457,7 +483,10 @@ summary {
 
 .related {
     display: grid;
-    grid-template-columns: repeat(auto-fit,minmax(190px,1fr));
+    grid-template-columns: repeat(
+        auto-fit,
+        minmax(190px,1fr)
+    );
     gap: 12px;
 }
 
@@ -471,8 +500,12 @@ summary {
     font-weight: bold;
 }
 
+.related a:hover {
+    border-color: var(--primary);
+}
+
 footer {
-    background: #111827;
+    background: var(--dark);
     color: #cbd5e1;
     padding: 30px 15px;
     text-align: center;
@@ -486,6 +519,7 @@ footer a {
 }
 
 @media(max-width:600px) {
+
     header {
         justify-content: center;
     }
@@ -510,7 +544,8 @@ footer a {
         height: clamp(130px,26vh,230px);
     }
 
-    .toolbar button,.zoom-bar button {
+    .toolbar button,
+    .zoom-bar button {
         font-size: 12px;
         padding: 9px 10px;
     }
@@ -532,257 +567,484 @@ footer a {
         font-size: 13px;
         padding: 12px 7px;
     }
+
 }
 
 @media(prefers-reduced-motion:reduce) {
+
+    button,
     #progressBar {
         transition: none;
     }
+
 }
+
 </style>
 </head>
 
 <body>
 
 <header>
-    <a class="logo" href="/">◈ Image Editor Pixel</a>
-    <a href="/#tools">← All Tools</a>
+    <a class="logo" href="/">
+        ◈ Image Editor Pixel
+    </a>
+
+    <a href="/#tools">
+        ← All Tools
+    </a>
 </header>
 
 <section class="hero">
+
     <h1>Free Online Watermark Remover</h1>
+
     <p>
         Remove unwanted marks, text and small imperfections
         from images you own or have permission to edit.
-        Restore your photos with advanced brush tools and
-        private browser-based processing.
+        Restore your photos using texture-aware processing
+        and advanced brush tools.
     </p>
 
     <div class="features">
-        <span>Fast Local Processing</span>
+        <span>Texture-Aware Restoration</span>
         <span>Advanced Brush</span>
         <span>HD Export</span>
+        <span>Private Processing</span>
         <span>No Sign-up</span>
-        <span>No Paid API</span>
     </div>
+
 </section>
 
 <main class="container">
 
-<input id="fileInput" type="file"
-       accept="image/jpeg,image/png,image/webp" hidden>
+<input
+    id="fileInput"
+    type="file"
+    accept="image/jpeg,image/png,image/webp"
+    hidden
+>
 
 <section class="upload" id="dropArea">
-    <div class="upload-icon" aria-hidden="true">✦</div>
+
+    <div class="upload-icon" aria-hidden="true">
+        ✦
+    </div>
+
     <h2>Upload Your Image</h2>
+
     <p>Drag and drop JPG, PNG or WebP images.</p>
+
     <p>Maximum file size: 20 MB</p>
-    <button id="chooseBtn">Select Image</button>
+
+    <button id="chooseBtn">
+        Select Image
+    </button>
+
     <p id="uploadStatus" role="status"></p>
+
 </section>
 
 <section class="studio" id="studio" hidden>
 
     <div class="toolbar">
-        <button id="newBtn" class="secondary">+ New Image</button>
-        <button id="clearImageBtn" class="danger">Remove Image</button>
-        <button id="undoBtn" class="secondary">Undo</button>
-        <button id="redoBtn" class="secondary">Redo</button>
-        <span id="engine" class="engine">Local Engine</span>
+
+        <button id="newBtn" class="secondary">
+            + New Image
+        </button>
+
+        <button id="clearImageBtn" class="danger">
+            Remove Image
+        </button>
+
+        <button id="undoBtn" class="secondary">
+            Undo
+        </button>
+
+        <button id="redoBtn" class="secondary">
+            Redo
+        </button>
+
+        <span id="engine" class="engine">
+            Local Restoration Engine
+        </span>
+
     </div>
 
     <div class="preview-grid">
 
         <div class="preview-card">
+
             <h2>Image / Selection</h2>
 
             <div class="preview-box" id="editBox">
+
                 <div class="stage" id="editStage">
-                    <canvas id="editCanvas"
-                            aria-label="Image being edited"></canvas>
-                    <canvas id="maskCanvas"
-                            aria-label="Paint the selected area"></canvas>
+
+                    <canvas
+                        id="editCanvas"
+                        aria-label="Image being edited"
+                    ></canvas>
+
+                    <canvas
+                        id="maskCanvas"
+                        aria-label="Paint the selected area"
+                    ></canvas>
+
                 </div>
+
             </div>
 
             <p id="imageInfo" class="info"></p>
+
         </div>
 
         <div class="preview-card">
-            <h2 id="resultTitle">Restored Image</h2>
+
+            <h2 id="resultTitle">
+                Restored Image
+            </h2>
 
             <div class="preview-box" id="resultBox">
+
                 <div class="stage" id="resultStage">
-                    <canvas id="resultCanvas"
-                            aria-label="Restoration preview"></canvas>
+
+                    <canvas
+                        id="resultCanvas"
+                        aria-label="Restoration preview"
+                    ></canvas>
+
                 </div>
+
             </div>
 
             <p id="resultInfo" class="info">
                 Waiting for restoration
             </p>
+
         </div>
 
     </div>
 
     <div class="zoom-bar">
-        <button id="compareBtn" class="secondary">Show Original</button>
-        <button id="zoomOut" class="secondary">−</button>
+
+        <button id="compareBtn" class="secondary">
+            Show Original
+        </button>
+
+        <button id="zoomOut" class="secondary">
+            −
+        </button>
+
         <span id="zoomValue">100%</span>
-        <button id="zoomIn" class="secondary">+</button>
-        <button id="zoomReset" class="secondary">Fit</button>
+
+        <button id="zoomIn" class="secondary">
+            +
+        </button>
+
+        <button id="zoomReset" class="secondary">
+            Fit
+        </button>
+
     </div>
 
     <div class="controls-scroll">
 
         <div class="control-card">
+
             <h3>Selection Tools</h3>
 
             <div class="toolbar">
-                <button data-tool="brush" class="selected">
+
+                <button
+                    data-tool="brush"
+                    class="selected"
+                >
                     Brush
                 </button>
-                <button data-tool="eraser" class="secondary">
+
+                <button
+                    data-tool="eraser"
+                    class="secondary"
+                >
                     Eraser
                 </button>
-                <button data-tool="view" class="secondary">
+
+                <button
+                    data-tool="view"
+                    class="secondary"
+                >
                     View / Scroll
                 </button>
-                <button id="clearSelection" class="secondary">
+
+                <button
+                    id="clearSelection"
+                    class="secondary"
+                >
                     Clear Selection
                 </button>
+
             </div>
 
             <div class="range-group">
+
                 <div class="range-label">
-                    <label for="brushSize">Brush Size</label>
-                    <span id="brushValue">30 px</span>
+
+                    <label for="brushSize">
+                        Brush Size
+                    </label>
+
+                    <span id="brushValue">
+                        15 px
+                    </span>
+
                 </div>
 
-                <input type="range" id="brushSize"
-                       min="5" max="150" value="30">
+                <input
+                    type="range"
+                    id="brushSize"
+                    min="2"
+                    max="150"
+                    value="15"
+                >
+
             </div>
 
             <div class="range-group">
+
                 <div class="range-label">
-                    <label for="maskOpacity">Selection Visibility</label>
-                    <span id="opacityValue">48%</span>
+
+                    <label for="maskOpacity">
+                        Selection Visibility
+                    </label>
+
+                    <span id="opacityValue">
+                        35%
+                    </span>
+
                 </div>
 
-                <input type="range" id="maskOpacity"
-                       min="15" max="85" value="48">
+                <input
+                    type="range"
+                    id="maskOpacity"
+                    min="10"
+                    max="85"
+                    value="35"
+                >
+
             </div>
 
             <p>
-                Paint over the entire unwanted mark, including
-                its edges. Do not select only the outline.
-                Use Eraser to correct your selection.
+                Paint precisely over the unwanted mark.
+                Avoid selecting clean image areas.
+                Zoom in for more accurate editing.
             </p>
 
-            <p id="selectionInfo">No area selected.</p>
+            <p id="selectionInfo">
+                No area selected.
+            </p>
+
         </div>
 
         <div class="control-card">
+
             <h3>Restoration Quality</h3>
 
-            <label for="qualityMode">Processing Mode</label>
+            <label for="qualityMode">
+                Processing Mode
+            </label>
 
             <select id="qualityMode">
-                <option value="fast">Fast Processing</option>
+
+                <option value="fast">
+                    Fast Processing
+                </option>
+
                 <option value="balanced" selected>
                     Balanced - Recommended
                 </option>
-                <option value="high">High Quality</option>
+
+                <option value="high">
+                    High Quality
+                </option>
+
             </select>
 
             <p id="qualityHelp">
-                Weighted pixel restoration with light smoothing.
+                Texture-aware restoration with nearby patch matching.
             </p>
 
-            <label for="edgePadding">Expand Selection</label>
+            <label for="edgePadding">
+                Expand Selection
+            </label>
 
             <select id="edgePadding">
-                <option value="0">None</option>
-                <option value="1" selected>1 Pixel</option>
-                <option value="2">2 Pixels</option>
-                <option value="4">4 Pixels</option>
+
+                <option value="0" selected>
+                    None - Preserve Surroundings
+                </option>
+
+                <option value="1">
+                    1 Pixel
+                </option>
+
+                <option value="2">
+                    2 Pixels
+                </option>
+
+                <option value="4">
+                    4 Pixels
+                </option>
+
             </select>
 
             <p>
-                A small expansion can help cover the remaining
-                edges of unwanted marks.
+                Keep expansion disabled for precise editing.
+                Increase it only when unwanted edges remain.
             </p>
 
-            <div class="toolbar">
-                <button id="resetImageBtn" class="secondary">
-                    Reset Original Image
-                </button>
-            </div>
+            <button
+                id="resetImageBtn"
+                class="secondary"
+            >
+                Reset Original Image
+            </button>
+
         </div>
 
         <div class="control-card">
+
             <h3>Export Settings</h3>
 
             <div class="control-grid">
+
                 <div>
-                    <label for="format">Image Format</label>
+
+                    <label for="format">
+                        Image Format
+                    </label>
 
                     <select id="format">
-                        <option value="image/png">PNG</option>
-                        <option value="image/jpeg">JPG</option>
-                        <option value="image/webp">WebP</option>
+
+                        <option value="image/png">
+                            PNG
+                        </option>
+
+                        <option value="image/jpeg">
+                            JPG
+                        </option>
+
+                        <option value="image/webp">
+                            WebP
+                        </option>
+
                     </select>
+
                 </div>
 
                 <div>
-                    <label for="resolution">Output Resolution</label>
+
+                    <label for="resolution">
+                        Output Resolution
+                    </label>
 
                     <select id="resolution">
-                        <option value="original">Working Resolution / HD</option>
-                        <option value="2048">Maximum 2048 px</option>
-                        <option value="1080">Maximum 1080 px</option>
-                        <option value="720">Maximum 720 px</option>
+
+                        <option value="original">
+                            Working Resolution / HD
+                        </option>
+
+                        <option value="2048">
+                            Maximum 2048 px
+                        </option>
+
+                        <option value="1080">
+                            Maximum 1080 px
+                        </option>
+
+                        <option value="720">
+                            Maximum 720 px
+                        </option>
+
                     </select>
+
                 </div>
+
             </div>
 
             <div class="range-group">
+
                 <div class="range-label">
-                    <label for="exportQuality">Export Quality</label>
-                    <span id="qualityValue">95%</span>
+
+                    <label for="exportQuality">
+                        Export Quality
+                    </label>
+
+                    <span id="qualityValue">
+                        95%
+                    </span>
+
                 </div>
 
-                <input type="range" id="exportQuality"
-                       min="10" max="100" value="95" disabled>
+                <input
+                    type="range"
+                    id="exportQuality"
+                    min="10"
+                    max="100"
+                    value="95"
+                    disabled
+                >
+
             </div>
 
-            <label for="filename">File Name</label>
+            <label for="filename">
+                File Name
+            </label>
 
-            <input id="filename" type="text"
-                   maxlength="100" value="Restored-Image">
+            <input
+                id="filename"
+                type="text"
+                maxlength="100"
+                value="Restored-Image"
+            >
 
             <p id="exportInfo"></p>
+
             <p id="formatNotice"></p>
+
         </div>
 
     </div>
 
     <div class="permission">
-        <input type="checkbox" id="permission">
+
+        <input
+            type="checkbox"
+            id="permission"
+        >
 
         <label for="permission">
-            I own this image or have permission to remove
-            the selected marks.
+            I own this image or have permission
+            to remove the selected marks.
         </label>
+
     </div>
 
-    <div id="progressTrack" class="progress-track" hidden>
+    <div
+        id="progressTrack"
+        class="progress-track"
+        hidden
+    >
         <div id="progressBar"></div>
     </div>
 
-    <p id="status" role="status" aria-live="polite"></p>
+    <p
+        id="status"
+        role="status"
+        aria-live="polite"
+    ></p>
 
     <div class="actions">
+
         <button id="removeBtn" disabled>
             Remove Selected Area
         </button>
@@ -790,15 +1052,17 @@ footer a {
         <button id="downloadBtn" disabled>
             Download Image
         </button>
+
     </div>
 
-    <button id="cancelBtn" hidden>Cancel Processing</button>
+    <button id="cancelBtn" hidden>
+        Cancel Processing
+    </button>
 
     <p class="notice">
-        Images are processed locally. This is a pixel-based
-        restoration tool, not generative AI. Best suited to
-        small marks and relatively simple backgrounds.
-        Only edit images you are authorized to modify.
+        This tool uses local texture matching, not generative AI.
+        Best suited to small unwanted marks and relatively
+        consistent backgrounds. Results depend on image complexity.
     </p>
 
 </section>
@@ -807,99 +1071,101 @@ footer a {
 
 <article class="content">
 
-<h2>Remove Watermarks from Your Own Images Online</h2>
+<h2>Free Online Watermark Remover for Authorized Images</h2>
 
 <p>
-Image Editor Pixel provides a free online image restoration
-tool for removing unwanted marks, text, scratches and small
-imperfections from photographs you are authorized to edit.
-No account or paid image processing service is required.
+Image Editor Pixel offers a browser-based photo restoration
+tool for removing unwanted text, marks, scratches and small
+imperfections from images you own or have permission to edit.
+No account or paid processing service is required.
 </p>
 
-<h2>How to Remove Unwanted Marks from a Photo</h2>
+<h2>How to Remove Unwanted Marks from Photos</h2>
 
 <ol>
-    <li>Upload a JPG, PNG or WebP image.</li>
-    <li>Select the brush and adjust its size.</li>
-    <li>Paint over the entire unwanted area.</li>
-    <li>Choose your preferred restoration quality.</li>
-    <li>Confirm that you have permission to edit the image.</li>
+    <li>Upload your JPG, PNG or WebP image.</li>
+    <li>Zoom in to locate the unwanted mark.</li>
+    <li>Adjust the brush size for precise selection.</li>
+    <li>Paint over the unwanted mark without covering clean areas.</li>
+    <li>Select your preferred restoration mode.</li>
+    <li>Confirm your permission to edit the image.</li>
     <li>Click Remove Selected Area.</li>
-    <li>Review the result and repeat for other small marks.</li>
-    <li>Download the restored image in your preferred format.</li>
+    <li>Review and download the restored photo.</li>
 </ol>
 
-<h2>Fast Browser-Based Image Restoration</h2>
+<h2>Texture-Aware Image Restoration</h2>
 
 <p>
-The restoration engine estimates missing pixel colors using
-nearby image information. Processing is concentrated on the
-selected region rather than applying restoration to the
-entire photograph.
+Instead of relying entirely on surrounding color averages,
+the restoration engine searches nearby clean image regions
+for matching pixel patterns. Matching image information
+is used to reconstruct selected areas.
 </p>
 
 <p>
-Supported browsers can run restoration calculations in a
-Web Worker, helping keep the interface responsive while
-processing takes place. No large AI model download is required.
+This technique can help preserve textures in suitable
+photographs. Complex objects, faces and detailed backgrounds
+may still produce visible restoration artifacts.
 </p>
 
-<h2>Fast, Balanced and High Quality Modes</h2>
+<h2>Fast, Balanced and High Quality Processing</h2>
 
 <p>
-Fast mode uses a smaller neighborhood of surrounding pixels.
-Balanced mode adds light smoothing to the restored region.
-High Quality mode uses a wider neighborhood and additional
-refinement passes.
+Fast mode uses a smaller texture search.
+Balanced mode searches a wider neighborhood.
+High Quality mode examines more surrounding image information
+when finding matching patterns.
 </p>
 
 <p>
-The best mode depends on the image and the selected area.
-Higher quality settings may require additional processing time
-and do not guarantee better results on every photograph.
+Higher quality settings may take longer and do not
+guarantee better results for every photograph.
+</p>
+
+<h2>Preserve Surrounding Image Details</h2>
+
+<p>
+With selection expansion disabled, the restoration engine
+changes only selected pixels at the working resolution.
+Use a small brush and zoom controls to avoid modifying
+unnecessary areas.
 </p>
 
 <h2>Advanced Brush and Eraser Tools</h2>
 
 <p>
-Adjust brush size, selection visibility and zoom to mark
-unwanted areas precisely. Use the eraser to correct a selection.
-Undo and redo support recent selection changes and restoration
-operations within available history memory.
+Adjust brush size, selection visibility and zoom.
+Use the eraser to correct your selection.
+Undo and redo support recent editing operations
+within the available history memory.
 </p>
 
-<h2>Remove Small Objects and Photo Imperfections</h2>
+<h2>High Resolution Image Downloads</h2>
 
 <p>
-The editor can help restore small blemishes, unwanted text,
-scratches and simple objects in authorized images. It works
-best when surrounding colors and textures are relatively
-consistent. Detailed faces, patterns and large missing areas
-may require a more advanced restoration technique.
-</p>
-
-<h2>High Resolution PNG, JPG and WebP Downloads</h2>
-
-<p>
-Images can retain their original dimensions within the
-working resolution limits of 4096 pixels per side and
-12 megapixels. Larger images are reduced proportionally
-to help manage browser memory usage.
+Download restored images in PNG, JPG or WebP format.
+Original image dimensions are retained within the
+supported working limits of 4096 pixels per side
+and 12 megapixels.
 </p>
 
 <p>
-PNG and supported WebP exports preserve transparency.
-JPG exports use a white background for transparent areas.
-Export quality controls are available for JPG and WebP.
+Larger images are resized proportionally.
+PNG is recommended when you want to avoid additional
+lossy image compression.
 </p>
 
-<h2>Private Image Processing</h2>
+<h2>Private Browser-Based Processing</h2>
 
 <p>
-The restoration engine processes image pixels locally in
-your browser without sending them to an external restoration
-API. Read our <a href="/privacy-policy">Privacy Policy</a>
-for additional information.
+Image restoration takes place locally in your browser.
+No external restoration API or large AI model
+download is required.
+</p>
+
+<p>
+Read our <a href="/privacy-policy">Privacy Policy</a>
+for more information.
 </p>
 
 <h2>Frequently Asked Questions</h2>
@@ -910,106 +1176,113 @@ for additional information.
 </details>
 
 <details>
-    <summary>Does this tool use AI?</summary>
-    <p>No. It uses a local pixel-based restoration algorithm
-    rather than generative artificial intelligence.</p>
+    <summary>Does this tool use generative AI?</summary>
+    <p>No. It uses local texture matching and pixel restoration.</p>
 </details>
 
 <details>
-    <summary>Which processing mode should I choose?</summary>
-    <p>Balanced is recommended as a starting point.
-    Try Fast or High Quality depending on the image.</p>
+    <summary>Which restoration mode is best?</summary>
+    <p>Balanced is a good starting point. Try High Quality for more detailed texture matching.</p>
 </details>
 
 <details>
-    <summary>Why does the restored area look blurry?</summary>
-    <p>The algorithm estimates missing colors from surrounding
-    pixels. Complex textures cannot always be reconstructed
-    accurately.</p>
+    <summary>Why does a restored area sometimes look unnatural?</summary>
+    <p>Missing image information is estimated from nearby clean pixels. Complex textures cannot always be reconstructed accurately.</p>
+</details>
+
+<details>
+    <summary>How can I improve restoration quality?</summary>
+    <p>Zoom in, use a small brush and select only the unwanted mark. Restore small sections separately.</p>
 </details>
 
 <details>
     <summary>Can I remove multiple unwanted marks?</summary>
-    <p>Yes. Restore one small area, then select another area
-    on the restored image and repeat the process.</p>
+    <p>Yes. Complete one restoration and then select another area.</p>
 </details>
 
 <details>
-    <summary>Can I undo a restoration?</summary>
-    <p>Yes. Recent editing operations can be undone and redone
-    within the editor's memory-limited history.</p>
+    <summary>Can I undo my edits?</summary>
+    <p>Yes. Undo and redo are available within the memory-limited editing history.</p>
 </details>
 
 <details>
     <summary>Can I cancel processing?</summary>
-    <p>Yes. When Web Worker processing is active, the Cancel
-    Processing button stops the current restoration.</p>
+    <p>Yes. Use Cancel Processing while restoration is running.</p>
 </details>
 
 <details>
-    <summary>Will my image resolution change?</summary>
-    <p>Original dimensions are retained within the supported
-    working resolution limits. Larger images are resized.</p>
+    <summary>Will the original image resolution change?</summary>
+    <p>Images within the working resolution limits retain their dimensions. Larger images are resized.</p>
 </details>
 
 <details>
-    <summary>Can I download a transparent PNG?</summary>
-    <p>Yes. PNG supports transparency. Unselected transparent
-    areas are preserved by the restoration engine.</p>
+    <summary>Can I download transparent PNG images?</summary>
+    <p>Yes. PNG supports transparency.</p>
 </details>
 
 <details>
-    <summary>Does the editor support mobile devices?</summary>
-    <p>It is designed for modern mobile browsers. Large images
-    may require more memory than some devices provide.</p>
+    <summary>Does this tool work on mobile?</summary>
+    <p>It is designed for modern mobile browsers. Large images may require more device memory.</p>
 </details>
 
 <details>
-    <summary>Are my images uploaded to a server?</summary>
-    <p>No external image upload is required by the restoration
-    engine. Pixel processing takes place locally.</p>
+    <summary>Are images uploaded to a server?</summary>
+    <p>No external image upload is required by the restoration engine.</p>
 </details>
 
 <details>
-    <summary>Can I remove every unwanted object perfectly?</summary>
-    <p>No. Large objects and detailed backgrounds may produce
-    visible restoration artifacts.</p>
+    <summary>Can every unwanted object be removed perfectly?</summary>
+    <p>No. Restoration quality depends on the image, selected area and surrounding texture.</p>
 </details>
 
 <details>
-    <summary>Can I remove copyright marks from any photo?</summary>
-    <p>Only edit images that you own or have explicit permission
-    to modify. Respect copyright and ownership rights.</p>
+    <summary>Can I remove copyright marks from any image?</summary>
+    <p>Only modify images you own or have explicit permission to edit.</p>
 </details>
 
 <details>
     <summary>Which image formats are supported?</summary>
-    <p>JPG, PNG and WebP are supported for image input and export
-    in compatible browsers.</p>
-</details>
-
-<details>
-    <summary>Why is my selection rejected?</summary>
-    <p>Very large selections are restricted to manage processing
-    time, memory usage and restoration quality. Try smaller
-    sections.</p>
+    <p>JPG, PNG and WebP are supported in compatible browsers.</p>
 </details>
 
 <h2>Related Free Image Tools</h2>
 
 <div class="related">
-    <a href="/background-remover">AI Background Remover</a>
-    <a href="/image-enhancer">HD Image Enhancer</a>
-    <a href="/image-compressor">Image Compressor</a>
-    <a href="/image-resizer">Image Resizer</a>
-    <a href="/image-to-pdf">Image to PDF</a>
-    <a href="/jpg-to-png">JPG to PNG</a>
-    <a href="/png-to-jpg">PNG to JPG</a>
+
+    <a href="/background-remover">
+        AI Background Remover
+    </a>
+
+    <a href="/image-enhancer">
+        HD Image Enhancer
+    </a>
+
+    <a href="/image-compressor">
+        Image Compressor
+    </a>
+
+    <a href="/image-resizer">
+        Image Resizer
+    </a>
+
+    <a href="/image-to-pdf">
+        Image to PDF
+    </a>
+
+    <a href="/jpg-to-png">
+        JPG to PNG
+    </a>
+
+    <a href="/png-to-jpg">
+        PNG to JPG
+    </a>
+
 </div>
 
 </article>
 
 <footer>
+
     <strong>Image Editor Pixel</strong>
 
     <div>
@@ -1021,10 +1294,14 @@ for additional information.
         <a href="/disclaimer">Disclaimer</a>
     </div>
 
-    <p>© 2026 Image Editor Pixel. All Rights Reserved.</p>
+    <p>
+        © 2026 Image Editor Pixel. All Rights Reserved.
+    </p>
+
 </footer>
 
 <script>
+
 "use strict";
 
 const $ = id => document.getElementById(id);
@@ -1033,8 +1310,8 @@ const MAX_FILE = 20 * 1024 * 1024;
 const MAX_INPUT_PIXELS = 40000000;
 const MAX_OUTPUT_PIXELS = 12000000;
 const MAX_DIMENSION = 4096;
-const MAX_SELECTION = 350000;
-const MAX_REGION_PIXELS = 4000000;
+const MAX_SELECTION = 150000;
+const MAX_REGION_PIXELS = 2000000;
 const HISTORY_LIMIT = 12;
 const HISTORY_BYTES = 48 * 1024 * 1024;
 
@@ -1046,14 +1323,15 @@ const originalCanvas = document.createElement("canvas");
 const workingCanvas = document.createElement("canvas");
 
 const editCtx = editCanvas.getContext("2d");
+
 const maskCtx = maskCanvas.getContext("2d", {
-    willReadFrequently:true
+    willReadFrequently: true
 });
 
 const resultCtx = resultCanvas.getContext("2d");
 
 const workingCtx = workingCanvas.getContext("2d", {
-    willReadFrequently:true
+    willReadFrequently: true
 });
 
 const originalCtx = originalCanvas.getContext("2d");
@@ -1075,49 +1353,59 @@ let bounds = null;
 let undoStack = [];
 let redoStack = [];
 
-let activeWorker = null;
 let cancelJob = null;
-
 let strokeBefore = null;
 let strokeBounds = null;
 
 function setStatus(message,type="") {
+
     $("status").textContent = message;
     $("status").className = type;
+
 }
 
 function setProgress(value) {
+
     $("progressBar").style.width =
         Math.max(0,Math.min(100,value)) + "%";
+
 }
 
 function formatBytes(bytes) {
-    if (bytes < 1024) return bytes + " B";
 
-    if (bytes < 1048576) {
-        return (bytes/1024).toFixed(1) + " KB";
+    if (bytes < 1024) {
+        return bytes + " B";
     }
 
-    return (bytes/1048576).toFixed(2) + " MB";
+    if (bytes < 1048576) {
+        return (bytes / 1024).toFixed(1) + " KB";
+    }
+
+    return (bytes / 1048576).toFixed(2) + " MB";
+
 }
 
 function dimensions(w,h,maxSide,maxPixels=Infinity) {
+
     const scale = Math.min(
         1,
-        maxSide/Math.max(w,h),
-        Math.sqrt(maxPixels/(w*h))
+        maxSide / Math.max(w,h),
+        Math.sqrt(maxPixels / (w*h))
     );
 
     return {
-        width:Math.max(1,Math.floor(w*scale)),
-        height:Math.max(1,Math.floor(h*scale))
+        width: Math.max(1,Math.floor(w*scale)),
+        height: Math.max(1,Math.floor(h*scale))
     };
+
 }
 
 function updateControls() {
+
     const locked = busy || drawing;
 
-    $("studio").querySelectorAll("button,input,select")
+    $("studio")
+        .querySelectorAll("button,input,select")
         .forEach(element => {
             element.disabled = locked;
         });
@@ -1147,24 +1435,33 @@ function updateControls() {
         locked || !selectionCount;
 
     $("exportQuality").disabled =
-        locked || $("format").value === "image/png";
+        locked ||
+        $("format").value === "image/png";
 
     $("cancelBtn").hidden = !cancelJob;
     $("cancelBtn").disabled = !cancelJob;
+
 }
 
 function setBusy(value) {
+
     busy = value;
+
     $("progressTrack").hidden = !value;
+
     updateControls();
+
 }
 
 function releaseCanvas(canvas) {
+
     canvas.width = 1;
     canvas.height = 1;
+
 }
 
 function unionRect(a,b) {
+
     if (!a) return b ? {...b} : null;
     if (!b) return {...a};
 
@@ -1174,16 +1471,20 @@ function unionRect(a,b) {
     return {
         x,
         y,
-        width:Math.max(
-            a.x+a.width,b.x+b.width
+        width: Math.max(
+            a.x+a.width,
+            b.x+b.width
         )-x,
-        height:Math.max(
-            a.y+a.height,b.y+b.height
+        height: Math.max(
+            a.y+a.height,
+            b.y+b.height
         )-y
     };
+
 }
 
 function clipRect(x,y,w,h) {
+
     const left = Math.max(0,Math.floor(x));
     const top = Math.max(0,Math.floor(y));
 
@@ -1197,7 +1498,9 @@ function clipRect(x,y,w,h) {
         Math.ceil(y+h)
     );
 
-    if (right <= left || bottom <= top) return null;
+    if (right <= left || bottom <= top) {
+        return null;
+    }
 
     return {
         x:left,
@@ -1205,66 +1508,90 @@ function clipRect(x,y,w,h) {
         width:right-left,
         height:bottom-top
     };
+
 }
 
 function historySize(entry) {
+
     let size = 0;
 
     for (const key of [
-        "before","after","maskBefore","maskAfter"
+        "before",
+        "after",
+        "maskBefore",
+        "maskAfter"
     ]) {
+
         if (entry[key]) {
             size += entry[key].data.byteLength;
         }
+
     }
 
     return size;
+
 }
 
 function trimHistory() {
+
     let size = undoStack.reduce(
-        (sum,entry) => sum+historySize(entry),0
+        (sum,entry) => sum+historySize(entry),
+        0
     );
 
     while (
         undoStack.length > HISTORY_LIMIT ||
         size > HISTORY_BYTES
     ) {
+
         const removed = undoStack.shift();
 
         if (!removed) break;
 
         size -= historySize(removed);
+
     }
+
 }
 
 function pushHistory(entry) {
+
     redoStack = [];
     undoStack.push(entry);
+
     trimHistory();
     updateControls();
+
 }
 
 function clearHistory() {
+
     undoStack = [];
     redoStack = [];
+
 }
 
 function updateSelection() {
+
     selectionCount = 0;
 
     if (!bounds) {
+
         $("selectionInfo").textContent =
             "No area selected.";
 
         updateControls();
         return;
+
     }
 
     const rect = bounds;
 
     const pixels = maskCtx.getImageData(
-        rect.x,rect.y,rect.width,rect.height
+        rect.x,
+        rect.y,
+        rect.width,
+        rect.height
     ).data;
 
     let minX = rect.width;
@@ -1273,6 +1600,7 @@ function updateSelection() {
     let maxY = -1;
 
     for (let i=0;i<pixels.length;i+=4) {
+
         if (pixels[i+3] <= 20) continue;
 
         selectionCount++;
@@ -1285,6 +1613,7 @@ function updateSelection() {
         if (y<minY) minY=y;
         if (x>maxX) maxX=x;
         if (y>maxY) maxY=y;
+
     }
 
     bounds = selectionCount ? {
@@ -1294,16 +1623,22 @@ function updateSelection() {
         height:maxY-minY+1
     } : null;
 
-    $("selectionInfo").textContent = selectionCount ?
-        selectionCount.toLocaleString()+" selected pixels" :
+    $("selectionInfo").textContent =
+        selectionCount ?
+        selectionCount.toLocaleString() +
+        " selected pixels" :
         "No area selected.";
 
     updateControls();
+
 }
 
 function clearMask() {
+
     maskCtx.clearRect(
-        0,0,maskCanvas.width,maskCanvas.height
+        0,0,
+        maskCanvas.width,
+        maskCanvas.height
     );
 
     bounds = null;
@@ -1311,23 +1646,30 @@ function clearMask() {
 
     $("selectionInfo").textContent =
         "No area selected.";
+
 }
 
 function renderImages() {
+
     if (!loaded) return;
 
     editCtx.clearRect(
-        0,0,editCanvas.width,editCanvas.height
+        0,0,
+        editCanvas.width,
+        editCanvas.height
     );
 
     editCtx.drawImage(workingCanvas,0,0);
 
     resultCtx.clearRect(
-        0,0,resultCanvas.width,resultCanvas.height
+        0,0,
+        resultCanvas.width,
+        resultCanvas.height
     );
 
     resultCtx.drawImage(
-        compare ? originalCanvas : workingCanvas,0,0
+        compare ? originalCanvas : workingCanvas,
+        0,0
     );
 
     $("resultTitle").textContent =
@@ -1342,9 +1684,11 @@ function renderImages() {
         edits+" restoration(s)";
 
     updateExportInfo();
+
 }
 
 function applyZoom() {
+
     if (!loaded) return;
 
     const w = workingCanvas.width;
@@ -1365,28 +1709,35 @@ function applyZoom() {
 
         stage.style.height =
             Math.max(1,h*fit*zoom)+"px";
+
     });
 
     $("zoomValue").textContent =
         Math.round(zoom*100)+"%";
+
 }
 
 function selectTool(value) {
+
     tool = value;
 
-    document.querySelectorAll("[data-tool]")
+    document
+        .querySelectorAll("[data-tool]")
         .forEach(button => {
 
             const selected =
                 button.dataset.tool === tool;
 
             button.classList.toggle(
-                "selected",selected
+                "selected",
+                selected
             );
 
             button.setAttribute(
-                "aria-pressed",String(selected)
+                "aria-pressed",
+                String(selected)
             );
+
         });
 
     maskCanvas.style.pointerEvents =
@@ -1394,32 +1745,45 @@ function selectTool(value) {
 
     maskCanvas.style.cursor =
         tool === "view" ? "default" : "crosshair";
+
 }
 
 function validateFile(file) {
+
     if (!file || !file.size) {
         throw new Error("Please select a valid image.");
     }
 
     const supported = [
-        "image/jpeg","image/png","image/webp"
+        "image/jpeg",
+        "image/png",
+        "image/webp"
     ];
 
     if (
         !supported.includes(file.type) &&
-        !(file.type === "" &&
-          /\.(jpe?g|png|webp)$/i.test(file.name))
+        !(
+            file.type === "" &&
+            /\.(jpe?g|png|webp)$/i.test(file.name)
+        )
     ) {
-        throw new Error("Only JPG, PNG and WebP are supported.");
+        throw new Error(
+            "Only JPG, PNG and WebP are supported."
+        );
     }
 
     if (file.size > MAX_FILE) {
-        throw new Error("Maximum file size is 20 MB.");
+        throw new Error(
+            "Maximum file size is 20 MB."
+        );
     }
+
 }
 
 function decodeImage(url) {
+
     return new Promise((resolve,reject) => {
+
         const image = new Image();
 
         image.onload = () => resolve(image);
@@ -1429,15 +1793,20 @@ function decodeImage(url) {
         );
 
         image.src = url;
+
     });
+
 }
 
 async function loadImage(file) {
+
     if (!file || busy || drawing) return;
 
     let url = null;
+    let image = null;
 
     try {
+
         validateFile(file);
 
         setBusy(true);
@@ -1450,19 +1819,46 @@ async function loadImage(file) {
 
         url = URL.createObjectURL(file);
 
-        const image = await decodeImage(url);
+        image = await decodeImage(url);
 
         const w = image.naturalWidth;
         const h = image.naturalHeight;
 
         if (!w || !h || w*h > MAX_INPUT_PIXELS) {
+
             throw new Error(
                 "Image resolution is too large. Resize it first."
             );
+
         }
 
         const size = dimensions(
-            w,h,MAX_DIMENSION,MAX_OUTPUT_PIXELS
+            w,
+            h,
+            MAX_DIMENSION,
+            MAX_OUTPUT_PIXELS
+        );
+
+        const temporary =
+            document.createElement("canvas");
+
+        temporary.width = size.width;
+        temporary.height = size.height;
+
+        const temporaryCtx =
+            temporary.getContext("2d");
+
+        if (!temporaryCtx) {
+            throw new Error("Image canvas unavailable.");
+        }
+
+        temporaryCtx.imageSmoothingQuality = "high";
+
+        temporaryCtx.drawImage(
+            image,
+            0,0,
+            size.width,
+            size.height
         );
 
         [
@@ -1472,17 +1868,17 @@ async function loadImage(file) {
             maskCanvas,
             resultCanvas
         ].forEach(canvas => {
+
             canvas.width = size.width;
             canvas.height = size.height;
+
         });
 
-        originalCtx.imageSmoothingQuality = "high";
-
-        originalCtx.drawImage(
-            image,0,0,size.width,size.height
-        );
+        originalCtx.drawImage(temporary,0,0);
 
         workingCtx.drawImage(originalCanvas,0,0);
+
+        releaseCanvas(temporary);
 
         loaded = true;
         edits = 0;
@@ -1504,9 +1900,14 @@ async function loadImage(file) {
 
         $("studio").hidden = false;
         $("dropArea").hidden = true;
+
         $("uploadStatus").textContent = "";
 
+        $("engine").textContent =
+            "Local Restoration Engine";
+
         selectTool("brush");
+
         renderImages();
         applyZoom();
 
@@ -1514,25 +1915,36 @@ async function loadImage(file) {
 
         setStatus(
             size.width !== w || size.height !== h ?
-            "Image resized for safe processing. Paint over a small unwanted area." :
-            "Image ready. Paint over the entire unwanted mark.",
+            "Image resized for safe processing. Select a small unwanted area." :
+            "Image ready. Use a small brush for precise restoration.",
             "success"
         );
 
-        image.removeAttribute("src");
-
     } catch (error) {
-        $("uploadStatus").textContent = error.message;
+
+        $("uploadStatus").textContent =
+            error.message;
+
         setStatus(error.message,"error");
 
     } finally {
-        if (url) URL.revokeObjectURL(url);
+
+        if (image) {
+            image.removeAttribute("src");
+        }
+
+        if (url) {
+            URL.revokeObjectURL(url);
+        }
 
         setBusy(false);
+
     }
+
 }
 
 function clearImage() {
+
     if (busy || drawing) return;
 
     loaded = false;
@@ -1552,33 +1964,47 @@ function clearImage() {
     ].forEach(releaseCanvas);
 
     $("permission").checked = false;
+
     $("studio").hidden = true;
     $("dropArea").hidden = false;
     $("uploadStatus").textContent = "";
 
     updateControls();
+
 }
 
 function pointFromEvent(event) {
-    const rect = maskCanvas.getBoundingClientRect();
+
+    const rect =
+        maskCanvas.getBoundingClientRect();
 
     return {
+
         x:(event.clientX-rect.left)*
-            maskCanvas.width/rect.width,
+            maskCanvas.width/
+            Math.max(1,rect.width),
 
         y:(event.clientY-rect.top)*
-            maskCanvas.height/rect.height
+            maskCanvas.height/
+            Math.max(1,rect.height)
+
     };
+
 }
 
 function brushWidth() {
-    const rect = maskCanvas.getBoundingClientRect();
+
+    const rect =
+        maskCanvas.getBoundingClientRect();
 
     return Number($("brushSize").value)*
-        maskCanvas.width/Math.max(1,rect.width);
+        maskCanvas.width/
+        Math.max(1,rect.width);
+
 }
 
 function paint(from,to) {
+
     const size = brushWidth();
     const radius = size/2+3;
 
@@ -1589,18 +2015,27 @@ function paint(from,to) {
         Math.abs(to.y-from.y)+radius*2
     );
 
-    strokeBounds = unionRect(strokeBounds,rect);
+    if (!rect) return;
+
+    strokeBounds = unionRect(
+        strokeBounds,
+        rect
+    );
 
     if (tool === "brush") {
+
         bounds = unionRect(bounds,rect);
+
     }
 
     maskCtx.globalCompositeOperation =
         tool === "eraser" ?
-        "destination-out" : "source-over";
+        "destination-out" :
+        "source-over";
 
     maskCtx.strokeStyle = "#ef4444";
     maskCtx.fillStyle = "#ef4444";
+
     maskCtx.lineWidth = size;
     maskCtx.lineCap = "round";
     maskCtx.lineJoin = "round";
@@ -1611,65 +2046,97 @@ function paint(from,to) {
     maskCtx.stroke();
 
     maskCtx.beginPath();
-    maskCtx.arc(to.x,to.y,size/2,0,Math.PI*2);
+    maskCtx.arc(
+        to.x,
+        to.y,
+        size/2,
+        0,
+        Math.PI*2
+    );
+
     maskCtx.fill();
 
-    maskCtx.globalCompositeOperation = "source-over";
+    maskCtx.globalCompositeOperation =
+        "source-over";
+
 }
 
-maskCanvas.addEventListener("pointerdown",event => {
-    if (
-        !loaded || busy || drawing ||
-        tool === "view" ||
-        !event.isPrimary ||
-        event.button !== 0
-    ) return;
+maskCanvas.addEventListener(
+    "pointerdown",
+    event => {
 
-    event.preventDefault();
+        if (
+            !loaded ||
+            busy ||
+            drawing ||
+            tool === "view" ||
+            !event.isPrimary ||
+            event.button !== 0
+        ) return;
 
-    try {
-        strokeBefore = maskCtx.getImageData(
-            0,0,maskCanvas.width,maskCanvas.height
-        );
+        event.preventDefault();
 
-        strokeBounds = null;
-        drawing = true;
-        pointerId = event.pointerId;
+        try {
 
-        maskCanvas.setPointerCapture(pointerId);
+            strokeBefore = maskCtx.getImageData(
+                0,0,
+                maskCanvas.width,
+                maskCanvas.height
+            );
 
-        lastPoint = pointFromEvent(event);
+            strokeBounds = null;
+            drawing = true;
+            pointerId = event.pointerId;
 
-        paint(lastPoint,lastPoint);
-        updateControls();
+            maskCanvas.setPointerCapture(
+                pointerId
+            );
 
-    } catch (error) {
-        drawing = false;
-        pointerId = null;
-        strokeBefore = null;
+            lastPoint = pointFromEvent(event);
 
-        setStatus(
-            "Unable to start editing. Try a smaller image.",
-            "error"
-        );
+            paint(lastPoint,lastPoint);
 
-        updateControls();
+            updateControls();
+
+        } catch (error) {
+
+            drawing = false;
+            pointerId = null;
+            strokeBefore = null;
+
+            setStatus(
+                "Unable to start editing. Try a smaller image.",
+                "error"
+            );
+
+            updateControls();
+
+        }
+
     }
-});
+);
 
-maskCanvas.addEventListener("pointermove",event => {
-    if (
-        !drawing || busy ||
-        event.pointerId !== pointerId
-    ) return;
+maskCanvas.addEventListener(
+    "pointermove",
+    event => {
 
-    const point = pointFromEvent(event);
+        if (
+            !drawing ||
+            busy ||
+            event.pointerId !== pointerId
+        ) return;
 
-    paint(lastPoint,point);
-    lastPoint = point;
-});
+        const point = pointFromEvent(event);
+
+        paint(lastPoint,point);
+
+        lastPoint = point;
+
+    }
+);
 
 function finishStroke(event) {
+
     if (
         !drawing ||
         event.pointerId !== pointerId
@@ -1680,28 +2147,38 @@ function finishStroke(event) {
     lastPoint = null;
 
     try {
+
         if (strokeBounds && strokeBefore) {
+
             const r = strokeBounds;
 
-            const before = maskCtx.createImageData(
-                r.width,r.height
-            );
+            const before =
+                maskCtx.createImageData(
+                    r.width,
+                    r.height
+                );
 
             for (let y=0;y<r.height;y++) {
+
                 const start = (
                     (r.y+y)*maskCanvas.width+r.x
                 )*4;
 
                 before.data.set(
                     strokeBefore.data.subarray(
-                        start,start+r.width*4
+                        start,
+                        start+r.width*4
                     ),
                     y*r.width*4
                 );
+
             }
 
             const after = maskCtx.getImageData(
-                r.x,r.y,r.width,r.height
+                r.x,
+                r.y,
+                r.width,
+                r.height
             );
 
             pushHistory({
@@ -1710,11 +2187,13 @@ function finishStroke(event) {
                 before,
                 after
             });
+
         }
 
         updateSelection();
 
     } catch (error) {
+
         clearMask();
         clearHistory();
 
@@ -1724,72 +2203,115 @@ function finishStroke(event) {
         );
 
     } finally {
+
         strokeBefore = null;
         strokeBounds = null;
 
         updateControls();
+
     }
+
 }
 
-maskCanvas.addEventListener("pointerup",finishStroke);
-maskCanvas.addEventListener("pointercancel",finishStroke);
-maskCanvas.addEventListener("lostpointercapture",finishStroke);
+maskCanvas.addEventListener(
+    "pointerup",
+    finishStroke
+);
+
+maskCanvas.addEventListener(
+    "pointercancel",
+    finishStroke
+);
+
+maskCanvas.addEventListener(
+    "lostpointercapture",
+    finishStroke
+);
 
 function applyHistory(entry,forward) {
+
     const r = entry.rect;
 
     if (entry.type === "mask") {
+
         maskCtx.putImageData(
-            forward ? entry.after : entry.before,
+            forward ?
+            entry.after :
+            entry.before,
             r.x,r.y
         );
 
     } else {
+
         workingCtx.putImageData(
-            forward ? entry.after : entry.before,
+            forward ?
+            entry.after :
+            entry.before,
             r.x,r.y
         );
 
         maskCtx.putImageData(
-            forward ? entry.maskAfter : entry.maskBefore,
+            forward ?
+            entry.maskAfter :
+            entry.maskBefore,
             r.x,r.y
         );
 
         edits = forward ?
-            entry.editsAfter : entry.editsBefore;
+            entry.editsAfter :
+            entry.editsBefore;
+
     }
 
     bounds = unionRect(bounds,r);
 
     updateSelection();
     renderImages();
+
 }
 
 $("undoBtn").onclick = () => {
-    if (busy || drawing || !undoStack.length) return;
+
+    if (
+        busy ||
+        drawing ||
+        !undoStack.length
+    ) return;
 
     const entry = undoStack.pop();
 
     applyHistory(entry,false);
+
     redoStack.push(entry);
 
     updateControls();
+
     setStatus("Last operation undone.");
+
 };
 
 $("redoBtn").onclick = () => {
-    if (busy || drawing || !redoStack.length) return;
+
+    if (
+        busy ||
+        drawing ||
+        !redoStack.length
+    ) return;
 
     const entry = redoStack.pop();
 
     applyHistory(entry,true);
+
     undoStack.push(entry);
 
     updateControls();
+
     setStatus("Operation restored.");
+
 };
 
 $("clearSelection").onclick = () => {
+
     if (busy || drawing || !bounds) return;
 
     const r = {...bounds};
@@ -1812,9 +2334,11 @@ $("clearSelection").onclick = () => {
     });
 
     setStatus("Selection cleared.");
+
 };
 
 $("resetImageBtn").onclick = () => {
+
     if (busy || drawing || !loaded) return;
 
     if (!window.confirm(
@@ -1822,10 +2346,15 @@ $("resetImageBtn").onclick = () => {
     )) return;
 
     workingCtx.clearRect(
-        0,0,workingCanvas.width,workingCanvas.height
+        0,0,
+        workingCanvas.width,
+        workingCanvas.height
     );
 
-    workingCtx.drawImage(originalCanvas,0,0);
+    workingCtx.drawImage(
+        originalCanvas,
+        0,0
+    );
 
     clearMask();
     clearHistory();
@@ -1838,82 +2367,132 @@ $("resetImageBtn").onclick = () => {
     applyZoom();
     updateControls();
 
-    setStatus("Original image restored.","success");
+    setStatus(
+        "Original image restored.",
+        "success"
+    );
+
 };
 
-/*
-    LOCAL RESTORATION ENGINE
+/* ==========================================
+   TEXTURE-AWARE RESTORATION ENGINE
+   ========================================== */
 
-    The engine runs in a Web Worker when supported.
-    It fills selected pixels from known boundary pixels
-    toward the interior, then optionally refines them.
-*/
-
-async function restorePixels(job,report,yieldTask) {
+async function restorePixels(
+    job,
+    report,
+    yieldTask
+) {
 
     const w = job.width;
     const h = job.height;
     const total = w*h;
 
-    const data = new Uint8ClampedArray(job.pixels);
-    const mask = new Uint8Array(job.mask);
+    const data =
+        new Uint8ClampedArray(job.pixels);
 
-    const radius =
-        job.mode === "fast" ? 1 :
-        job.mode === "balanced" ? 2 : 3;
+    const source =
+        new Uint8ClampedArray(data);
 
-    const passes =
-        job.mode === "fast" ? 0 :
-        job.mode === "balanced" ? 2 : 4;
+    const mask =
+        new Uint8Array(job.mask);
 
-    const known = new Uint8Array(total);
-    const queued = new Uint8Array(total);
-    const queue = new Int32Array(total);
+    const known =
+        new Uint8Array(total);
+
+    const queued =
+        new Uint8Array(total);
+
+    const queue =
+        new Int32Array(total);
+
+    const matches =
+        new Int32Array(total);
+
+    matches.fill(-1);
+
+    const mode = job.mode;
+
+    const patchRadius =
+        mode === "fast" ? 1 :
+        mode === "balanced" ? 2 : 3;
+
+    const searchRadius =
+        mode === "fast" ? 12 :
+        mode === "balanced" ? 24 : 40;
+
+    const searchStep =
+        mode === "fast" ? 5 :
+        mode === "balanced" ? 6 : 7;
 
     let selectedCount = 0;
 
     for (let i=0;i<total;i++) {
+
         if (mask[i]) {
+
             selectedCount++;
+
         } else {
+
             known[i] = 1;
+
         }
+
     }
 
     if (!selectedCount) {
+
         throw new Error("No area selected.");
+
     }
 
     if (selectedCount > job.maxSelection) {
+
         throw new Error(
-            "Selection is too large. Restore smaller areas."
+            "Selection is too large. Edit smaller areas."
         );
+
     }
 
-    const selected = new Int32Array(selectedCount);
+    const selected =
+        new Int32Array(selectedCount);
 
     let selectedIndex = 0;
 
     for (let i=0;i<total;i++) {
-        if (mask[i]) selected[selectedIndex++] = i;
+
+        if (mask[i]) {
+
+            selected[selectedIndex++] = i;
+
+        }
+
     }
 
     let head = 0;
     let tail = 0;
 
-    function enqueue(index) {
+    function enqueue(i) {
+
         if (
-            index>=0 &&
-            index<total &&
-            !known[index] &&
-            !queued[index]
+            i >= 0 &&
+            i < total &&
+            mask[i] &&
+            !known[i] &&
+            !queued[i]
         ) {
-            queued[index] = 1;
-            queue[tail++] = index;
+
+            queued[i] = 1;
+
+            queue[tail++] = i;
+
         }
+
     }
 
     for (let k=0;k<selectedCount;k++) {
+
         const i = selected[k];
 
         const x = i%w;
@@ -1925,91 +2504,401 @@ async function restorePixels(job,report,yieldTask) {
             (y>0 && known[i-w]) ||
             (y<h-1 && known[i+w])
         ) {
+
             enqueue(i);
+
         }
+
     }
 
     if (!tail) {
+
         throw new Error(
-            "Not enough surrounding pixels. Select a smaller area."
+            "Not enough surrounding image information."
         );
+
     }
 
-    // Precompute weights instead of repeatedly dividing.
+    /*
+        Build reusable patch sample offsets.
+        This avoids creating many objects per pixel.
+    */
+
     const offsets = [];
 
-    for (let dy=-radius;dy<=radius;dy++) {
-        for (let dx=-radius;dx<=radius;dx++) {
+    for (
+        let dy=-patchRadius;
+        dy<=patchRadius;
+        dy++
+    ) {
+
+        for (
+            let dx=-patchRadius;
+            dx<=patchRadius;
+            dx++
+        ) {
+
             if (!dx && !dy) continue;
 
             offsets.push({
                 dx,
                 dy,
-                offset:dy*w+dx,
-                weight:1/(dx*dx+dy*dy)
+                offset:dy*w+dx
             });
+
         }
+
     }
 
-    while (head<tail) {
-        const i = queue[head++];
+    const sampleDX =
+        new Int16Array(offsets.length);
 
-        const x = i%w;
-        const y = Math.floor(i/w);
+    const sampleDY =
+        new Int16Array(offsets.length);
 
-        let red=0;
-        let green=0;
-        let blue=0;
-        let alpha=0;
+    const samplePixel =
+        new Int32Array(offsets.length);
 
-        let colorWeight=0;
-        let weightSum=0;
+    const sampleWeight =
+        new Float32Array(offsets.length);
+
+    function findPatch(i,x,y) {
+
+        let count = 0;
 
         for (let k=0;k<offsets.length;k++) {
+
             const o = offsets[k];
 
             const nx = x+o.dx;
             const ny = y+o.dy;
 
             if (
-                nx<0 || nx>=w ||
-                ny<0 || ny>=h
+                nx<0 ||
+                nx>=w ||
+                ny<0 ||
+                ny>=h
             ) continue;
 
-            const n = i+o.offset;
+            const index = i+o.offset;
 
-            if (!known[n]) continue;
+            if (!known[index]) continue;
 
-            const weight =
-                o.weight*(mask[n] ? 1 : 1.5);
+            sampleDX[count] = o.dx;
+            sampleDY[count] = o.dy;
+            samplePixel[count] = index*4;
 
-            const p = n*4;
-            const a = data[p+3]/255;
-            const cw = weight*a;
+            sampleWeight[count] =
+                mask[index] ? .5 : 1;
 
-            red += data[p]*cw;
-            green += data[p+1]*cw;
-            blue += data[p+2]*cw;
+            count++;
 
-            alpha += data[p+3]*weight;
+        }
 
-            colorWeight += cw;
-            weightSum += weight;
+        if (!count) return -1;
+
+        let best = -1;
+        let bestScore = Infinity;
+
+        function evaluate(cx,cy) {
+
+            if (
+                cx<0 ||
+                cx>=w ||
+                cy<0 ||
+                cy>=h
+            ) return;
+
+            const center = cy*w+cx;
+
+            if (mask[center]) return;
+
+            let error = 0;
+            let weightSum = 0;
+
+            for (let k=0;k<count;k++) {
+
+                const sx = cx+sampleDX[k];
+                const sy = cy+sampleDY[k];
+
+                if (
+                    sx<0 ||
+                    sx>=w ||
+                    sy<0 ||
+                    sy>=h
+                ) return;
+
+                const index = sy*w+sx;
+
+                if (mask[index]) return;
+
+                const p = samplePixel[k];
+                const q = index*4;
+
+                const dr =
+                    data[p]-source[q];
+
+                const dg =
+                    data[p+1]-source[q+1];
+
+                const db =
+                    data[p+2]-source[q+2];
+
+                const da =
+                    data[p+3]-source[q+3];
+
+                const weight =
+                    sampleWeight[k];
+
+                error += (
+                    dr*dr*.299 +
+                    dg*dg*.587 +
+                    db*db*.114 +
+                    da*da
+                )*weight;
+
+                weightSum += weight;
+
+            }
+
+            const distance =
+                (cx-x)*(cx-x)+
+                (cy-y)*(cy-y);
+
+            const score =
+                error/Math.max(weightSum,.01)+
+                distance*.035;
+
+            if (score<bestScore) {
+
+                bestScore = score;
+                best = center;
+
+            }
+
+        }
+
+        /*
+            Reuse matching offsets from previously
+            restored neighbors to encourage coherent
+            texture reconstruction.
+        */
+
+        function propagate(neighbor,dx,dy) {
+
+            if (
+                neighbor<0 ||
+                neighbor>=total
+            ) return;
+
+            const match = matches[neighbor];
+
+            if (match<0) return;
+
+            evaluate(
+                match%w+dx,
+                Math.floor(match/w)+dy
+            );
+
+        }
+
+        if (x>0) {
+            propagate(i-1,1,0);
+        }
+
+        if (x<w-1) {
+            propagate(i+1,-1,0);
+        }
+
+        if (y>0) {
+            propagate(i-w,0,1);
+        }
+
+        if (y<h-1) {
+            propagate(i+w,0,-1);
+        }
+
+        /*
+            Search nearby clean image regions.
+        */
+
+        if (bestScore>8 || best<0) {
+
+            for (
+                let dy=-searchRadius;
+                dy<=searchRadius;
+                dy+=searchStep
+            ) {
+
+                for (
+                    let dx=-searchRadius;
+                    dx<=searchRadius;
+                    dx+=searchStep
+                ) {
+
+                    evaluate(x+dx,y+dy);
+
+                }
+
+            }
+
+        }
+
+        /*
+            Refine the best texture match.
+        */
+
+        if (best>=0) {
+
+            const bx = best%w;
+            const by = Math.floor(best/w);
+
+            const refine =
+                mode === "fast" ? 1 : 2;
+
+            for (
+                let dy=-refine;
+                dy<=refine;
+                dy++
+            ) {
+
+                for (
+                    let dx=-refine;
+                    dx<=refine;
+                    dx++
+                ) {
+
+                    evaluate(bx+dx,by+dy);
+
+                }
+
+            }
+
+        }
+
+        return best;
+
+    }
+
+    /*
+        Compatibility fallback for pixels where
+        no suitable clean texture patch exists.
+    */
+
+    function fallbackPixel(i,x,y) {
+
+        let red = 0;
+        let green = 0;
+        let blue = 0;
+        let alpha = 0;
+
+        let colorWeight = 0;
+        let weightSum = 0;
+
+        for (let dy=-2;dy<=2;dy++) {
+
+            for (let dx=-2;dx<=2;dx++) {
+
+                if (!dx && !dy) continue;
+
+                const nx = x+dx;
+                const ny = y+dy;
+
+                if (
+                    nx<0 ||
+                    nx>=w ||
+                    ny<0 ||
+                    ny>=h
+                ) continue;
+
+                const n = ny*w+nx;
+
+                if (!known[n]) continue;
+
+                const p = n*4;
+
+                const weight =
+                    1/(dx*dx+dy*dy);
+
+                const cw =
+                    weight*data[p+3]/255;
+
+                red += data[p]*cw;
+                green += data[p+1]*cw;
+                blue += data[p+2]*cw;
+
+                alpha += data[p+3]*weight;
+
+                colorWeight += cw;
+                weightSum += weight;
+
+            }
+
+        }
+
+        if (!weightSum) {
+
+            throw new Error(
+                "Unable to reconstruct selected pixels."
+            );
+
         }
 
         const p = i*4;
 
-        if (weightSum>0) {
-            data[p] = colorWeight ?
-                red/colorWeight : 0;
+        data[p] =
+            colorWeight ?
+            red/colorWeight : 0;
 
-            data[p+1] = colorWeight ?
-                green/colorWeight : 0;
+        data[p+1] =
+            colorWeight ?
+            green/colorWeight : 0;
 
-            data[p+2] = colorWeight ?
-                blue/colorWeight : 0;
+        data[p+2] =
+            colorWeight ?
+            blue/colorWeight : 0;
 
-            data[p+3] = alpha/weightSum;
+        data[p+3] =
+            alpha/weightSum;
+
+    }
+
+    report(10);
+
+    let fallbackCount = 0;
+
+    /*
+        Restore boundary pixels first and
+        gradually move toward the interior.
+    */
+
+    while (head<tail) {
+
+        const i = queue[head++];
+
+        const x = i%w;
+        const y = Math.floor(i/w);
+
+        const match = findPatch(i,x,y);
+
+        if (match>=0) {
+
+            const p = i*4;
+            const q = match*4;
+
+            data[p] = source[q];
+            data[p+1] = source[q+1];
+            data[p+2] = source[q+2];
+            data[p+3] = source[q+3];
+
+            matches[i] = match;
+
+        } else {
+
+            fallbackPixel(i,x,y);
+
+            fallbackCount++;
+
         }
 
         known[i] = 1;
@@ -2019,144 +2908,109 @@ async function restorePixels(job,report,yieldTask) {
         if (y>0) enqueue(i-w);
         if (y<h-1) enqueue(i+w);
 
-        if (head%20000===0) {
-            report(10+head/selectedCount*65);
+        if (head%250===0) {
 
-            if (yieldTask) await yieldTask();
+            report(
+                10+
+                head/selectedCount*80
+            );
+
+            if (yieldTask) {
+
+                await yieldTask();
+
+            }
+
         }
+
     }
 
     if (head!==selectedCount) {
+
         throw new Error(
-            "Unable to restore the complete selected area."
-        );
-    }
-
-    report(75);
-
-    if (passes>0) {
-        const smooth = new Uint8ClampedArray(
-            selectedCount*4
+            "Unable to restore the complete selection."
         );
 
-        for (let pass=0;pass<passes;pass++) {
-
-            for (let k=0;k<selectedCount;k++) {
-                const i = selected[k];
-                const x = i%w;
-                const y = Math.floor(i/w);
-                const p = i*4;
-
-                let weightSum = 3;
-                let alpha = data[p+3]*3;
-
-                let cw = 3*data[p+3]/255;
-
-                let red = data[p]*cw;
-                let green = data[p+1]*cw;
-                let blue = data[p+2]*cw;
-
-                let colorWeight = cw;
-
-                for (let dy=-1;dy<=1;dy++) {
-                    for (let dx=-1;dx<=1;dx++) {
-                        if (!dx && !dy) continue;
-
-                        const nx=x+dx;
-                        const ny=y+dy;
-
-                        if (
-                            nx<0 || nx>=w ||
-                            ny<0 || ny>=h
-                        ) continue;
-
-                        const n=(ny*w+nx)*4;
-
-                        const weight =
-                            dx && dy ? .5 : 1;
-
-                        cw = weight*data[n+3]/255;
-
-                        red += data[n]*cw;
-                        green += data[n+1]*cw;
-                        blue += data[n+2]*cw;
-
-                        alpha += data[n+3]*weight;
-
-                        colorWeight += cw;
-                        weightSum += weight;
-                    }
-                }
-
-                smooth[k*4] = colorWeight ?
-                    red/colorWeight : 0;
-
-                smooth[k*4+1] = colorWeight ?
-                    green/colorWeight : 0;
-
-                smooth[k*4+2] = colorWeight ?
-                    blue/colorWeight : 0;
-
-                smooth[k*4+3] = alpha/weightSum;
-
-                if (
-                    yieldTask &&
-                    k>0 &&
-                    k%30000===0
-                ) {
-                    await yieldTask();
-                }
-            }
-
-            for (let k=0;k<selectedCount;k++) {
-                const p = selected[k]*4;
-
-                data[p] = smooth[k*4];
-                data[p+1] = smooth[k*4+1];
-                data[p+2] = smooth[k*4+2];
-                data[p+3] = smooth[k*4+3];
-            }
-
-            report(75+(pass+1)/passes*20);
-
-            if (yieldTask) await yieldTask();
-        }
     }
+
+    /*
+        No heavy smoothing passes.
+
+        Only selected pixels are modified.
+        Clean pixels remain unchanged.
+    */
 
     report(95);
 
-    return data;
+    return {
+        pixels:data,
+        fallbackCount,
+        selectedCount
+    };
+
 }
 
+/* ==========================================
+   WEB WORKER PROCESSING
+   ========================================== */
+
 function runWorker(job) {
+
     return new Promise((resolve,reject) => {
 
         const source = `
-            const restorePixels = ${restorePixels.toString()};
+
+            const restorePixels =
+                ${restorePixels.toString()};
 
             self.onmessage = async event => {
+
                 try {
-                    const result = await restorePixels(
-                        event.data,
-                        progress => self.postMessage({
-                            type:"progress",
-                            progress
-                        }),
-                        null
-                    );
+
+                    const result =
+                        await restorePixels(
+                            event.data,
+
+                            progress =>
+                                self.postMessage({
+                                    type:"progress",
+                                    progress
+                                }),
+
+                            null
+                        );
 
                     self.postMessage({
+
                         type:"done",
-                        buffer:result.buffer
-                    },[result.buffer]);
+
+                        buffer:
+                            result.pixels.buffer,
+
+                        fallbackCount:
+                            result.fallbackCount,
+
+                        selectedCount:
+                            result.selectedCount
+
+                    },[
+                        result.pixels.buffer
+                    ]);
 
                 } catch(error) {
+
                     self.postMessage({
+
                         type:"error",
+
                         message:error.message
+
                     });
+
                 }
+
             };
+
         `;
 
         let url = null;
@@ -2165,26 +3019,39 @@ function runWorker(job) {
         let finished = false;
 
         function cleanup() {
-            if (timer) clearTimeout(timer);
 
-            if (worker) worker.terminate();
-            if (url) URL.revokeObjectURL(url);
+            if (timer) {
+                clearTimeout(timer);
+            }
 
-            activeWorker = null;
+            if (worker) {
+                worker.terminate();
+            }
+
+            if (url) {
+                URL.revokeObjectURL(url);
+            }
+
             cancelJob = null;
 
             updateControls();
+
         }
 
         function fail(error) {
+
             if (finished) return;
 
             finished = true;
+
             cleanup();
+
             reject(error);
+
         }
 
         try {
+
             url = URL.createObjectURL(
                 new Blob([source],{
                     type:"text/javascript"
@@ -2192,213 +3059,351 @@ function runWorker(job) {
             );
 
             worker = new Worker(url);
-            activeWorker = worker;
 
         } catch (error) {
+
             cleanup();
 
             const failure = new Error(
                 "Worker initialization unavailable."
             );
 
-            failure.code = "WORKER_UNAVAILABLE";
+            failure.code =
+                "WORKER_UNAVAILABLE";
 
             reject(failure);
+
             return;
+
         }
 
         cancelJob = () => {
-            const error = new Error("Processing cancelled.");
+
+            const error = new Error(
+                "Processing cancelled."
+            );
+
             error.code = "CANCELLED";
+
             fail(error);
+
         };
 
         updateControls();
 
         timer = setTimeout(() => {
+
             fail(new Error(
-                "Processing timed out. Try a smaller selection."
+                "Processing timed out. Try a smaller selection or Fast mode."
             ));
+
         },120000);
 
         worker.onmessage = event => {
+
             if (finished) return;
 
             const message = event.data;
 
             if (message.type === "progress") {
+
                 setProgress(message.progress);
 
                 setStatus(
-                    "Restoring selected area: "+
-                    Math.round(message.progress)+"%"
+                    "Restoring selected texture: "+
+                    Math.round(message.progress)+
+                    "%"
                 );
 
-            } else if (message.type === "done") {
+            } else if (
+                message.type === "done"
+            ) {
+
                 finished = true;
 
-                const result = new Uint8ClampedArray(
-                    message.buffer
-                );
+                const result = {
+
+                    pixels:
+                        new Uint8ClampedArray(
+                            message.buffer
+                        ),
+
+                    fallbackCount:
+                        message.fallbackCount,
+
+                    selectedCount:
+                        message.selectedCount
+
+                };
 
                 cleanup();
+
                 resolve(result);
 
-            } else if (message.type === "error") {
+            } else if (
+                message.type === "error"
+            ) {
+
                 fail(new Error(message.message));
+
             }
+
         };
 
         worker.onerror = () => {
+
             const error = new Error(
                 "Worker processing unavailable."
             );
 
-            error.code = "WORKER_UNAVAILABLE";
+            error.code =
+                "WORKER_UNAVAILABLE";
+
             fail(error);
+
         };
 
         try {
-            // Preserve original buffers for compatibility fallback.
+
             worker.postMessage(job);
 
         } catch (error) {
+
             fail(error);
+
         }
+
     });
+
 }
 
 async function processJob(job) {
+
     if (typeof Worker !== "undefined") {
+
         try {
+
             $("engine").textContent =
-                "Web Worker Processing";
+                "Texture Engine • Web Worker";
 
             return await runWorker(job);
 
         } catch (error) {
-            if (error.code !== "WORKER_UNAVAILABLE") {
+
+            if (
+                error.code !==
+                "WORKER_UNAVAILABLE"
+            ) {
+
                 throw error;
+
             }
+
         }
+
     }
 
-    $("engine").textContent = "Compatibility Mode";
+    $("engine").textContent =
+        "Compatibility Mode";
 
     let cancelled = false;
 
+    const deadline =
+        performance.now()+120000;
+
     cancelJob = () => {
+
         cancelled = true;
+
     };
 
     updateControls();
 
     try {
+
         return await restorePixels(
+
             job,
 
             progress => {
+
                 setProgress(progress);
 
                 setStatus(
-                    "Restoring selected area: "+
+                    "Restoring selected texture: "+
                     Math.round(progress)+"%"
                 );
+
             },
 
             async () => {
+
                 await new Promise(
-                    resolve => setTimeout(resolve,0)
+                    resolve =>
+                        setTimeout(resolve,0)
                 );
 
                 if (cancelled) {
+
                     const error = new Error(
                         "Processing cancelled."
                     );
 
                     error.code = "CANCELLED";
+
                     throw error;
+
                 }
+
+                if (
+                    performance.now()>deadline
+                ) {
+
+                    throw new Error(
+                        "Processing timed out. Try a smaller selection."
+                    );
+
+                }
+
             }
+
         );
 
     } finally {
+
         cancelJob = null;
+
         updateControls();
+
     }
+
 }
 
+/* ==========================================
+   SELECTION EXPANSION
+   ========================================== */
+
 function expandMask(mask,w,h,radius) {
+
     if (!radius) return mask;
 
-    // Separable expansion avoids a full square
-    // neighborhood search for every selected pixel.
+    const horizontal =
+        new Uint8Array(mask.length);
 
-    const horizontal = new Uint8Array(mask.length);
-    const output = new Uint8Array(mask.length);
+    const output =
+        new Uint8Array(mask.length);
 
     for (let y=0;y<h;y++) {
+
         let count = 0;
 
-        for (let x=0;x<=radius && x<w;x++) {
+        for (
+            let x=0;
+            x<=radius && x<w;
+            x++
+        ) {
+
             count += mask[y*w+x];
+
         }
 
         for (let x=0;x<w;x++) {
-            horizontal[y*w+x] = count>0 ? 1 : 0;
+
+            horizontal[y*w+x] =
+                count>0 ? 1 : 0;
 
             const remove = x-radius;
             const add = x+radius+1;
 
-            if (remove>=0) count -= mask[y*w+remove];
-            if (add<w) count += mask[y*w+add];
+            if (remove>=0) {
+
+                count -= mask[y*w+remove];
+
+            }
+
+            if (add<w) {
+
+                count += mask[y*w+add];
+
+            }
+
         }
+
     }
 
     for (let x=0;x<w;x++) {
+
         let count = 0;
 
-        for (let y=0;y<=radius && y<h;y++) {
+        for (
+            let y=0;
+            y<=radius && y<h;
+            y++
+        ) {
+
             count += horizontal[y*w+x];
+
         }
 
         for (let y=0;y<h;y++) {
-            output[y*w+x] = count>0 ? 1 : 0;
+
+            output[y*w+x] =
+                count>0 ? 1 : 0;
 
             const remove = y-radius;
             const add = y+radius+1;
 
             if (remove>=0) {
-                count -= horizontal[remove*w+x];
+
+                count -=
+                    horizontal[remove*w+x];
+
             }
 
             if (add<h) {
-                count += horizontal[add*w+x];
+
+                count +=
+                    horizontal[add*w+x];
+
             }
+
         }
+
     }
 
     return output;
+
 }
 
+/* ==========================================
+   RESTORE SELECTED AREA
+   ========================================== */
+
 async function removeSelectedArea() {
+
     if (
-        busy || drawing || !loaded ||
-        !bounds || !selectionCount ||
+        busy ||
+        drawing ||
+        !loaded ||
+        !bounds ||
+        !selectionCount ||
         !$("permission").checked
     ) return;
 
     if (
         selectionCount>MAX_SELECTION ||
         selectionCount>
-            workingCanvas.width*workingCanvas.height*.25
+            workingCanvas.width*
+            workingCanvas.height*.25
     ) {
+
         setStatus(
-            "Selection is too large. Restore smaller areas.",
+            "Selection is too large. Use a smaller brush or restore one section at a time.",
             "error"
         );
 
         return;
+
     }
 
     const start = performance.now();
@@ -2407,114 +3412,210 @@ async function removeSelectedArea() {
     setProgress(5);
 
     try {
-        setStatus("Preparing selected region...");
+
+        setStatus(
+            "Preparing selected region..."
+        );
 
         await new Promise(
-            resolve => setTimeout(resolve,20)
+            resolve =>
+                setTimeout(resolve,20)
         );
 
         const expansion = Number(
             $("edgePadding").value
         );
 
-        const padding = 16+expansion;
+        const mode =
+            $("qualityMode").value;
+
+        /*
+            Include sufficient surrounding texture
+            for each restoration mode.
+        */
+
+        const padding = (
+            mode === "fast" ? 18 :
+            mode === "balanced" ? 32 : 48
+        )+expansion;
 
         const region = clipRect(
+
             bounds.x-padding,
+
             bounds.y-padding,
+
             bounds.width+padding*2,
+
             bounds.height+padding*2
+
         );
 
-        const total = region.width*region.height;
+        if (!region) {
 
-        if (total>MAX_REGION_PIXELS) {
             throw new Error(
-                "Selected regions are too far apart or too large. Edit one area at a time."
+                "Invalid selected region."
             );
+
         }
 
-        const before = workingCtx.getImageData(
-            region.x,region.y,
-            region.width,region.height
-        );
+        const total =
+            region.width*region.height;
 
-        const maskBefore = maskCtx.getImageData(
-            region.x,region.y,
-            region.width,region.height
-        );
+        if (total>MAX_REGION_PIXELS) {
 
-        let mask = new Uint8Array(total);
+            throw new Error(
+                "Selected areas are too far apart. Restore one small area at a time."
+            );
+
+        }
+
+        const before =
+            workingCtx.getImageData(
+
+                region.x,
+                region.y,
+                region.width,
+                region.height
+
+            );
+
+        const maskBefore =
+            maskCtx.getImageData(
+
+                region.x,
+                region.y,
+                region.width,
+                region.height
+
+            );
+
+        let mask =
+            new Uint8Array(total);
 
         for (let i=0;i<total;i++) {
+
             mask[i] =
-                maskBefore.data[i*4+3]>20 ? 1 : 0;
+                maskBefore.data[i*4+3]>20 ?
+                1 : 0;
+
         }
 
         mask = expandMask(
-            mask,region.width,region.height,expansion
+
+            mask,
+            region.width,
+            region.height,
+            expansion
+
         );
 
         let expandedCount = 0;
 
         for (let i=0;i<mask.length;i++) {
+
             expandedCount += mask[i];
+
         }
 
         if (
             expandedCount>MAX_SELECTION ||
             expandedCount>
-                workingCanvas.width*workingCanvas.height*.25
+                workingCanvas.width*
+                workingCanvas.height*.25
         ) {
+
             throw new Error(
                 "Expanded selection is too large. Reduce the selected area."
             );
+
         }
 
         setProgress(10);
 
-        const restored = await processJob({
-            width:region.width,
-            height:region.height,
-            pixels:before.data.slice().buffer,
-            mask:mask.buffer,
-            mode:$("qualityMode").value,
-            maxSelection:MAX_SELECTION
-        });
+        const restored =
+            await processJob({
+
+                width:region.width,
+
+                height:region.height,
+
+                pixels:
+                    before.data.slice().buffer,
+
+                mask:mask.buffer,
+
+                mode,
+
+                maxSelection:MAX_SELECTION
+
+            });
 
         const after = new ImageData(
-            restored,
+
+            restored.pixels,
+
             region.width,
+
             region.height
+
         );
 
-        const maskAfter = maskCtx.createImageData(
-            region.width,region.height
-        );
+        const maskAfter =
+            maskCtx.createImageData(
+
+                region.width,
+
+                region.height
+
+            );
 
         workingCtx.putImageData(
-            after,region.x,region.y
+
+            after,
+
+            region.x,
+
+            region.y
+
         );
 
         maskCtx.clearRect(
-            region.x,region.y,
-            region.width,region.height
+
+            region.x,
+
+            region.y,
+
+            region.width,
+
+            region.height
+
         );
 
         const editsBefore = edits;
 
         edits++;
+
         compare = false;
 
         pushHistory({
+
             type:"restore",
+
             rect:region,
+
             before,
+
             after,
+
             maskBefore,
+
             maskAfter,
+
             editsBefore,
+
             editsAfter:edits
+
         });
 
         bounds = null;
@@ -2530,88 +3631,151 @@ async function removeSelectedArea() {
         ).toFixed(2);
 
         $("engine").textContent =
-            "Local Engine • "+seconds+"s";
+            "Texture Engine • "+seconds+"s";
 
-        setStatus(
-            "Restoration completed in "+seconds+
-            " seconds. Review the result or select another area.",
-            "success"
-        );
+        const fallbackRatio =
+            restored.fallbackCount/
+            Math.max(1,restored.selectedCount);
+
+        if (fallbackRatio>.25) {
+
+            setStatus(
+                "Restored in "+seconds+
+                "s. Some pixels required basic restoration. Try a smaller selection if the texture looks unnatural."
+            );
+
+        } else {
+
+            setStatus(
+                "Restoration completed in "+
+                seconds+
+                " seconds. Review the restored area.",
+                "success"
+            );
+
+        }
 
     } catch (error) {
+
         console.error(error);
 
         setStatus(
-            error.message || "Restoration failed.",
-            error.code === "CANCELLED" ? "" : "error"
+
+            error.message ||
+            "Restoration failed.",
+
+            error.code === "CANCELLED" ?
+            "" : "error"
+
         );
 
-        $("engine").textContent = "Local Engine";
+        $("engine").textContent =
+            "Local Restoration Engine";
 
     } finally {
+
         setBusy(false);
+
     }
+
 }
 
+/* ==========================================
+   IMAGE EXPORT
+   ========================================== */
+
 function exportDimensions() {
-    const value = $("resolution").value;
+
+    const value =
+        $("resolution").value;
 
     return dimensions(
+
         workingCanvas.width,
+
         workingCanvas.height,
+
         value === "original" ?
-            MAX_DIMENSION : Number(value),
+            MAX_DIMENSION :
+            Number(value),
+
         MAX_OUTPUT_PIXELS
+
     );
+
 }
 
 function updateExportInfo() {
+
     if (!loaded) return;
 
     const size = exportDimensions();
 
     $("exportInfo").textContent =
-        "Output: "+size.width+" × "+
-        size.height+" pixels";
+
+        "Output: "+size.width+
+        " × "+size.height+
+        " pixels";
 
     $("formatNotice").textContent =
+
         $("format").value === "image/jpeg" ?
+
         "Transparent areas will be filled with white." :
+
         "Transparency is supported.";
+
 }
 
 function canvasBlob(canvas,type,quality) {
+
     return new Promise((resolve,reject) => {
+
         canvas.toBlob(blob => {
+
             if (!blob || blob.type!==type) {
+
                 reject(new Error(
                     "Selected export format is unavailable."
                 ));
 
                 return;
+
             }
 
             resolve(blob);
+
         },type,quality);
+
     });
+
 }
 
 async function downloadImage() {
+
     if (
-        busy || drawing || !loaded || !edits ||
+        busy ||
+        drawing ||
+        !loaded ||
+        !edits ||
         !$("permission").checked
     ) return;
 
     setBusy(true);
     setProgress(20);
 
-    const output = document.createElement("canvas");
+    const output =
+        document.createElement("canvas");
 
     try {
-        setStatus("Preparing high-resolution image...");
+
+        setStatus(
+            "Preparing high-resolution image..."
+        );
 
         await new Promise(
-            resolve => setTimeout(resolve,20)
+            resolve =>
+                setTimeout(resolve,20)
         );
 
         const size = exportDimensions();
@@ -2622,82 +3786,150 @@ async function downloadImage() {
         const ctx = output.getContext("2d");
 
         if (!ctx) {
-            throw new Error("Export canvas unavailable.");
+
+            throw new Error(
+                "Export canvas unavailable."
+            );
+
         }
 
         const type = $("format").value;
 
         if (type === "image/jpeg") {
+
             ctx.fillStyle = "#ffffff";
 
             ctx.fillRect(
-                0,0,size.width,size.height
+                0,0,
+                size.width,
+                size.height
             );
+
         }
 
         ctx.imageSmoothingQuality = "high";
 
         ctx.drawImage(
+
             workingCanvas,
-            0,0,size.width,size.height
+
+            0,0,
+
+            size.width,
+
+            size.height
+
         );
 
         setProgress(70);
 
         const blob = await canvasBlob(
+
             output,
+
             type,
-            Number($("exportQuality").value)/100
+
+            Number(
+                $("exportQuality").value
+            )/100
+
         );
 
         const extension =
             type === "image/jpeg" ?
-            "jpg" : type.split("/")[1];
+            "jpg" :
+            type.split("/")[1];
 
-        const name = $("filename").value
-            .replace(/[\\/:*?"<>|\u0000-\u001f]/g,"-")
+        let name = $("filename").value
+
+            .replace(
+                /[\\/:*?"<>|\u0000-\u001f]/g,
+                "-"
+            )
+
+            .replace(
+                /\.(png|jpe?g|webp)$/i,
+                ""
+            )
+
             .trim()
+
             .replace(/[. ]+$/,"")
-            .slice(0,100) || "Restored-Image";
 
-        const url = URL.createObjectURL(blob);
+            .slice(0,100);
 
-        const link = document.createElement("a");
+        if (
+            !name ||
+            /^(con|prn|aux|nul|com[1-9]|lpt[1-9])$/i
+                .test(name)
+        ) {
+
+            name = "Restored-Image";
+
+        }
+
+        const url =
+            URL.createObjectURL(blob);
+
+        const link =
+            document.createElement("a");
 
         link.href = url;
-        link.download = name+"."+extension;
+
+        link.download =
+            name+"."+extension;
 
         document.body.appendChild(link);
+
         link.click();
+
         link.remove();
 
         setTimeout(
+
             () => URL.revokeObjectURL(url),
+
             60000
+
         );
 
         setProgress(100);
 
         setStatus(
+
             "Download requested • "+
-            size.width+" × "+size.height+
-            " • "+formatBytes(blob.size),
+            size.width+" × "+
+            size.height+" • "+
+            formatBytes(blob.size),
+
             "success"
+
         );
 
     } catch (error) {
+
         setStatus(
-            error.message || "Image export failed.",
+
+            error.message ||
+            "Image export failed.",
+
             "error"
+
         );
 
     } finally {
+
         releaseCanvas(output);
+
         setBusy(false);
+
     }
+
 }
 
-/* EVENT HANDLERS */
+/* ==========================================
+   EVENT HANDLERS
+   ========================================== */
 
 $("chooseBtn").onclick =
     () => $("fileInput").click();
@@ -2705,144 +3937,242 @@ $("chooseBtn").onclick =
 $("newBtn").onclick =
     () => $("fileInput").click();
 
-$("clearImageBtn").onclick = clearImage;
+$("clearImageBtn").onclick =
+    clearImage;
 
 $("fileInput").onchange = event => {
+
     const file = event.target.files[0];
 
     event.target.value = "";
 
     loadImage(file);
+
 };
 
 $("dropArea").ondragover = event => {
+
     event.preventDefault();
 
     if (!busy) {
-        $("dropArea").classList.add("active");
+
+        $("dropArea")
+            .classList.add("active");
+
     }
+
 };
 
 $("dropArea").ondragleave = () => {
-    $("dropArea").classList.remove("active");
+
+    $("dropArea")
+        .classList.remove("active");
+
 };
 
 $("dropArea").ondrop = event => {
+
     event.preventDefault();
 
-    $("dropArea").classList.remove("active");
+    $("dropArea")
+        .classList.remove("active");
 
     if (!busy) {
-        loadImage(event.dataTransfer.files[0]);
+
+        loadImage(
+            event.dataTransfer.files[0]
+        );
+
     }
+
 };
 
-window.addEventListener("dragover",event => {
-    if (
-        event.dataTransfer &&
-        Array.from(event.dataTransfer.types)
-            .includes("Files")
-    ) {
-        event.preventDefault();
-    }
-});
+window.addEventListener(
+    "dragover",
+    event => {
 
-window.addEventListener("drop",event => {
-    if (
-        event.dataTransfer &&
-        event.dataTransfer.files.length
-    ) {
-        event.preventDefault();
-    }
-});
+        if (
+            event.dataTransfer &&
+            Array.from(
+                event.dataTransfer.types
+            ).includes("Files")
+        ) {
 
-document.querySelectorAll("[data-tool]")
+            event.preventDefault();
+
+        }
+
+    }
+);
+
+window.addEventListener(
+    "drop",
+    event => {
+
+        if (
+            event.dataTransfer &&
+            event.dataTransfer.files.length
+        ) {
+
+            event.preventDefault();
+
+        }
+
+    }
+);
+
+document
+    .querySelectorAll("[data-tool]")
     .forEach(button => {
+
         button.onclick = () => {
-            selectTool(button.dataset.tool);
+
+            selectTool(
+                button.dataset.tool
+            );
+
         };
+
     });
 
 $("brushSize").oninput = () => {
+
     $("brushValue").textContent =
+
         $("brushSize").value+" px";
+
 };
 
 $("maskOpacity").oninput = () => {
-    const value = $("maskOpacity").value;
 
-    $("opacityValue").textContent = value+"%";
-    maskCanvas.style.opacity = Number(value)/100;
+    const value =
+        $("maskOpacity").value;
+
+    $("opacityValue").textContent =
+        value+"%";
+
+    maskCanvas.style.opacity =
+        Number(value)/100;
+
 };
 
 $("qualityMode").onchange = () => {
+
     const descriptions = {
-        fast:"Smaller pixel neighborhood without additional smoothing.",
-        balanced:"Weighted pixel restoration with light smoothing.",
-        high:"Wider pixel neighborhood and additional refinement passes."
+
+        fast:
+            "Quick texture matching for small marks.",
+
+        balanced:
+            "Texture-aware restoration with nearby patch matching.",
+
+        high:
+            "Wider texture search for detailed restoration. Processing may take longer."
+
     };
 
     $("qualityHelp").textContent =
-        descriptions[$("qualityMode").value];
+
+        descriptions[
+            $("qualityMode").value
+        ];
+
 };
 
 $("zoomIn").onclick = () => {
+
     zoom = Math.min(4,zoom+.25);
+
     applyZoom();
+
 };
 
 $("zoomOut").onclick = () => {
+
     zoom = Math.max(1,zoom-.25);
+
     applyZoom();
+
 };
 
 $("zoomReset").onclick = () => {
+
     zoom = 1;
+
     applyZoom();
 
     $("editBox").scrollTo(0,0);
     $("resultBox").scrollTo(0,0);
+
 };
 
 $("compareBtn").onclick = () => {
+
     compare = !compare;
+
     renderImages();
+
 };
 
-$("permission").onchange = updateControls;
+$("permission").onchange =
+    updateControls;
 
-$("removeBtn").onclick = removeSelectedArea;
+$("removeBtn").onclick =
+    removeSelectedArea;
 
-$("downloadBtn").onclick = downloadImage;
+$("downloadBtn").onclick =
+    downloadImage;
 
 $("cancelBtn").onclick = () => {
-    if (cancelJob) cancelJob();
+
+    if (cancelJob) {
+
+        cancelJob();
+
+    }
+
 };
 
 $("format").onchange = () => {
+
     updateExportInfo();
+
     updateControls();
+
 };
 
-$("resolution").onchange = updateExportInfo;
+$("resolution").onchange =
+    updateExportInfo;
 
 $("exportQuality").oninput = () => {
+
     $("qualityValue").textContent =
+
         $("exportQuality").value+"%";
+
 };
 
-window.addEventListener("resize",applyZoom);
+window.addEventListener(
+    "resize",
+    applyZoom
+);
 
 if (typeof ResizeObserver !== "undefined") {
-    const observer = new ResizeObserver(() => {
-        applyZoom();
-    });
+
+    const observer =
+        new ResizeObserver(() => {
+
+            applyZoom();
+
+        });
 
     observer.observe($("editBox"));
     observer.observe($("resultBox"));
+
 }
 
 selectTool("brush");
+
 updateControls();
 
 </script>
