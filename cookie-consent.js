@@ -2,9 +2,9 @@
 (function () {
     "use strict";
 
-    // ==========================================
-    // IMAGE EDITOR PIXEL - COOKIE CONSENT SYSTEM
-    // ==========================================
+    // IMAGE EDITOR PIXEL
+    // COOKIE CONSENT SYSTEM V2
+    // No automatic page reload
 
     const CONFIG = {
         measurementId: "G-Y4V50CDGWZ",
@@ -13,14 +13,18 @@
         privacyUrl: "/privacy-policy"
     };
 
-    let analyticsLoaded = false;
-    let currentConsent = null;
-    let banner = null;
-    let settingsButton = null;
+    if (window.IEPCookieConsent) return;
 
     const disableKey = "ga-disable-" + CONFIG.measurementId;
 
-    // Disable analytics until permission is granted
+    let currentConsent = null;
+    let analyticsLoaded = false;
+    let analyticsLoading = false;
+    let analyticsInitialized = false;
+    let analyticsEnabled = false;
+    let banner = null;
+    let settingsButton = null;
+
     window[disableKey] = true;
 
     // ==========================================
@@ -46,11 +50,9 @@
             const maxAge =
                 CONFIG.consentDays * 24 * 60 * 60 * 1000;
 
-            if (
-                Date.now() - data.timestamp > maxAge ||
-                data.timestamp > Date.now()
-            ) {
-                localStorage.removeItem(CONFIG.storageKey);
+            const age = Date.now() - data.timestamp;
+
+            if (age < 0 || age >= maxAge) {
                 return null;
             }
 
@@ -74,26 +76,45 @@
                 JSON.stringify(currentConsent)
             );
         } catch (error) {
-            // Continue without persistent storage
+            // Continue with consent for current page
         }
+    }
 
-        return currentConsent;
+    function hasConsent() {
+
+        if (!currentConsent) return false;
+
+        const age = Date.now() - currentConsent.timestamp;
+
+        return (
+            currentConsent.analytics === true &&
+            age >= 0 &&
+            age < CONFIG.consentDays * 86400000
+        );
     }
 
     // ==========================================
     // GOOGLE ANALYTICS
     // ==========================================
 
+    function consentState(allowed) {
+        return {
+            analytics_storage: allowed ? "granted" : "denied",
+            ad_storage: "denied",
+            ad_user_data: "denied",
+            ad_personalization: "denied"
+        };
+    }
+
     function loadAnalytics() {
 
-        if (
-            !currentConsent ||
-            currentConsent.analytics !== true
-        ) {
-            return;
-        }
+        if (!hasConsent()) return;
+
+        const wasEnabled = analyticsEnabled;
 
         window[disableKey] = false;
+
+        analyticsEnabled = true;
 
         window.dataLayer = window.dataLayer || [];
 
@@ -101,25 +122,44 @@
             window.dataLayer.push(arguments);
         };
 
-        if (analyticsLoaded) {
+        // Resume analytics after permission is granted again
+
+        if (analyticsInitialized) {
+
+            if (!wasEnabled) {
+                window.gtag(
+                    "consent",
+                    "update",
+                    consentState(true)
+                );
+            }
+
+        } else {
+
+            window.gtag(
+                "consent",
+                "default",
+                consentState(true)
+            );
+
+            window.gtag("js", new Date());
+
+            window.gtag("config", CONFIG.measurementId, {
+                allow_google_signals: false,
+                allow_ad_personalization_signals: false,
+                send_page_view: true
+            });
+
+            analyticsInitialized = true;
+        }
+
+        // Prevent duplicate Google Analytics scripts
+
+        if (analyticsLoaded || analyticsLoading) {
             return;
         }
 
-        analyticsLoaded = true;
-
-        window.gtag("consent", "default", {
-            analytics_storage: "granted",
-            ad_storage: "denied",
-            ad_user_data: "denied",
-            ad_personalization: "denied"
-        });
-
-        window.gtag("js", new Date());
-
-        window.gtag("config", CONFIG.measurementId, {
-            allow_google_signals: false,
-            allow_ad_personalization_signals: false
-        });
+        analyticsLoading = true;
 
         const script = document.createElement("script");
 
@@ -130,9 +170,26 @@
             "https://www.googletagmanager.com/gtag/js?id=" +
             encodeURIComponent(CONFIG.measurementId);
 
+        script.onload = function () {
+
+            analyticsLoading = false;
+            analyticsLoaded = true;
+
+            if (!hasConsent()) {
+                disableAnalytics();
+            }
+        };
+
         script.onerror = function () {
+
+            analyticsLoading = false;
             analyticsLoaded = false;
+
             script.remove();
+
+            console.warn(
+                "Image Editor Pixel: Analytics could not load."
+            );
         };
 
         document.head.appendChild(script);
@@ -144,44 +201,46 @@
 
     function removeAnalyticsCookies() {
 
-        const cookies = document.cookie.split(";");
+        try {
 
-        const hostname = window.location.hostname;
+            const cookies = document.cookie.split(";");
+            const hostname = window.location.hostname;
 
-        const paths = ["/"];
+            const paths = new Set(["/"]);
 
-        const segments = window.location.pathname.split("/");
+            let path = "";
 
-        let path = "";
+            window.location.pathname
+                .split("/")
+                .filter(Boolean)
+                .forEach(function (segment) {
 
-        for (const segment of segments) {
+                    path += "/" + segment;
 
-            if (!segment) continue;
+                    paths.add(path);
+                    paths.add(path + "/");
+                });
 
-            path += "/" + segment;
+            cookies.forEach(function (cookie) {
 
-            paths.push(path);
-            paths.push(path + "/");
-        }
+                const name = cookie.split("=")[0].trim();
 
-        cookies.forEach(function (cookie) {
+                const isAnalyticsCookie =
+                    name === "_ga" ||
+                    name.startsWith("_ga_") ||
+                    name === "_gid" ||
+                    name === "_gat" ||
+                    name.startsWith("_gat_");
 
-            const name = cookie.split("=")[0].trim();
-
-            if (
-                name === "_ga" ||
-                name.startsWith("_ga_") ||
-                name === "_gid" ||
-                name === "_gat" ||
-                name.startsWith("_gat_")
-            ) {
+                if (!isAnalyticsCookie) return;
 
                 paths.forEach(function (cookiePath) {
 
                     const expired =
                         name +
-                        "=; Max-Age=0; expires=Thu, 01 Jan 1970 00:00:00 GMT; path=" +
-                        cookiePath +
+                        "=; Max-Age=0;" +
+                        " expires=Thu, 01 Jan 1970 00:00:00 GMT;" +
+                        " path=" + cookiePath +
                         "; SameSite=Lax; Secure";
 
                     document.cookie = expired;
@@ -192,25 +251,43 @@
                     document.cookie =
                         expired + "; domain=." + hostname;
                 });
-            }
-        });
+            });
+
+        } catch (error) {
+            // Cookie access may be restricted by browser
+        }
     }
+
+    // ==========================================
+    // DISABLE ANALYTICS WITHOUT REFRESH
+    // ==========================================
 
     function disableAnalytics() {
 
+        // Disable Google Analytics tracking immediately
+
         window[disableKey] = true;
 
-        if (analyticsLoaded && typeof window.gtag === "function") {
+        const wasEnabled = analyticsEnabled;
 
-            window.gtag("consent", "update", {
-                analytics_storage: "denied",
-                ad_storage: "denied",
-                ad_user_data: "denied",
-                ad_personalization: "denied"
-            });
+        analyticsEnabled = false;
+
+        if (
+            analyticsInitialized &&
+            wasEnabled &&
+            typeof window.gtag === "function"
+        ) {
+            window.gtag(
+                "consent",
+                "update",
+                consentState(false)
+            );
         }
 
         removeAnalyticsCookies();
+
+        // No page reload
+        // Existing image editing work remains in place
     }
 
     // ==========================================
@@ -257,18 +334,19 @@
         }
 
         #iep-cookie-banner[hidden],
-        #iep-cookie-settings[hidden] {
+        #iep-cookie-settings[hidden],
+        #iep-cookie-preferences[hidden] {
             display: none !important;
         }
 
-        .iep-cookie-heading {
+        #iep-cookie-banner .iep-cookie-heading {
             display: flex;
             align-items: center;
             gap: 12px;
             margin-bottom: 12px;
         }
 
-        .iep-cookie-icon {
+        #iep-cookie-banner .iep-cookie-icon {
             font-size: 28px;
         }
 
@@ -292,7 +370,7 @@
             text-decoration: underline;
         }
 
-        .iep-cookie-actions {
+        #iep-cookie-banner .iep-cookie-actions {
             display: grid;
             grid-template-columns: 1fr 1fr;
             gap: 10px;
@@ -309,28 +387,29 @@
             cursor: pointer;
             line-height: 1.4;
             transition: background .15s;
+            margin: 0;
         }
 
-        #iep-cookie-accept,
-        #iep-cookie-reject {
+        #iep-cookie-banner #iep-cookie-accept,
+        #iep-cookie-banner #iep-cookie-reject {
             background: #4f46e5;
             color: #ffffff;
             border: 1px solid #4f46e5;
         }
 
-        #iep-cookie-accept:hover,
-        #iep-cookie-reject:hover {
+        #iep-cookie-banner #iep-cookie-accept:hover,
+        #iep-cookie-banner #iep-cookie-reject:hover {
             background: #4338ca;
         }
 
-        #iep-cookie-customize {
+        #iep-cookie-banner #iep-cookie-customize {
             grid-column: 1 / -1;
             background: #ffffff;
             border: 1px solid #cbd5e1;
             color: #334155;
         }
 
-        #iep-cookie-customize:hover {
+        #iep-cookie-banner #iep-cookie-customize:hover {
             background: #f1f5f9;
         }
 
@@ -342,11 +421,7 @@
             border-radius: 12px;
         }
 
-        #iep-cookie-preferences[hidden] {
-            display: none !important;
-        }
-
-        .iep-cookie-option {
+        #iep-cookie-banner .iep-cookie-option {
             display: flex;
             align-items: center;
             justify-content: space-between;
@@ -355,7 +430,7 @@
             font-size: 14px;
         }
 
-        .iep-cookie-required {
+        #iep-cookie-banner .iep-cookie-required {
             color: #047857;
             font-size: 12px;
             font-weight: 600;
@@ -367,16 +442,17 @@
             accent-color: #4f46e5;
             cursor: pointer;
             flex-shrink: 0;
+            appearance: auto;
         }
 
-        #iep-cookie-save {
+        #iep-cookie-banner #iep-cookie-save {
             width: 100%;
             background: #4f46e5;
-            color: white;
+            color: #ffffff;
             border: 1px solid #4f46e5;
         }
 
-        #iep-cookie-save:hover {
+        #iep-cookie-banner #iep-cookie-save:hover {
             background: #4338ca;
         }
 
@@ -386,6 +462,7 @@
             left: 12px;
             z-index: 2147482999;
             min-height: 36px;
+            width: auto;
             background: #ffffff;
             color: #334155;
             border: 1px solid #cbd5e1;
@@ -525,8 +602,8 @@
             </div>
 
             <p>
-                Required for basic website operation,
-                security and remembering privacy choices.
+                Used for basic website operation
+                and remembering your privacy choices.
             </p>
 
             <div class="iep-cookie-option">
@@ -560,7 +637,6 @@
         ).addEventListener("click", function () {
 
             applyConsent(true);
-
         });
 
         document.getElementById(
@@ -568,7 +644,6 @@
         ).addEventListener("click", function () {
 
             applyConsent(false);
-
         });
 
         document.getElementById(
@@ -585,7 +660,6 @@
                 "aria-expanded",
                 String(!preferences.hidden)
             );
-
         });
 
         document.getElementById(
@@ -597,7 +671,16 @@
             ).checked;
 
             applyConsent(allowed);
+        });
 
+        banner.addEventListener("keydown", function (event) {
+
+            if (
+                event.key === "Escape" &&
+                currentConsent
+            ) {
+                hideBanner(true);
+            }
         });
     }
 
@@ -632,9 +715,7 @@
         settingsButton.addEventListener(
             "click",
             function () {
-
                 showBanner(true);
-
             }
         );
 
@@ -642,7 +723,7 @@
     }
 
     // ==========================================
-    // SHOW AND HIDE BANNER
+    // SHOW AND HIDE COOKIE BANNER
     // ==========================================
 
     function showBanner(moveFocus) {
@@ -653,16 +734,11 @@
             "iep-cookie-analytics"
         );
 
-        checkbox.checked = Boolean(
-            currentConsent &&
-            currentConsent.analytics
-        );
+        checkbox.checked = hasConsent();
 
-        const preferences = document.getElementById(
+        document.getElementById(
             "iep-cookie-preferences"
-        );
-
-        preferences.hidden = true;
+        ).hidden = true;
 
         document.getElementById(
             "iep-cookie-customize"
@@ -715,44 +791,17 @@
 
     function applyConsent(allowed) {
 
-        const wasLoaded = analyticsLoaded;
-
         saveConsent(allowed);
 
         if (allowed) {
-
             loadAnalytics();
-
         } else {
-
             disableAnalytics();
-
         }
 
         hideBanner(true);
 
-        // Reload after withdrawal to unload analytics
-        // and prevent continued use of the loaded tag.
-
-        if (!allowed && wasLoaded) {
-
-            let saved = false;
-
-            try {
-                const stored = getConsent();
-
-                saved = Boolean(
-                    stored && stored.analytics === false
-                );
-
-            } catch (error) {
-                saved = false;
-            }
-
-            if (saved) {
-                window.location.reload();
-            }
-        }
+        // No automatic refresh
     }
 
     // ==========================================
@@ -767,11 +816,10 @@
 
         getConsent: function () {
 
-            return currentConsent
-                ? currentConsent.analytics
-                : null;
-        }
+            if (!currentConsent) return null;
 
+            return hasConsent();
+        }
     };
 
     // ==========================================
@@ -789,37 +837,82 @@
 
         currentConsent = getConsent();
 
-        if (
-            currentConsent &&
-            currentConsent.analytics === true
-        ) {
+        if (hasConsent()) {
 
             loadAnalytics();
             hideBanner(false);
 
         } else {
 
-            const wasLoaded = analyticsLoaded;
+            disableAnalytics();
+
+            if (currentConsent) {
+                hideBanner(false);
+            } else {
+                showBanner(false);
+            }
+        }
+
+        // Never refresh another browser tab
+    });
+
+    // ==========================================
+    // CHECK CONSENT EXPIRATION
+    // ==========================================
+
+    function checkExpiration() {
+
+        if (!currentConsent) return;
+
+        const age = Date.now() - currentConsent.timestamp;
+
+        if (
+            age < 0 ||
+            age >= CONFIG.consentDays * 86400000
+        ) {
+            currentConsent = null;
 
             disableAnalytics();
 
-            if (wasLoaded) {
+            showBanner(false);
+        }
+    }
 
-                window.location.reload();
+    document.addEventListener(
+        "visibilitychange",
+        function () {
 
-            } else if (currentConsent) {
+            if (!document.hidden) {
+                checkExpiration();
+            }
+        }
+    );
 
+    window.addEventListener("pageshow", function (event) {
+
+        if (!event.persisted) return;
+
+        currentConsent = getConsent();
+
+        if (hasConsent()) {
+
+            loadAnalytics();
+            hideBanner(false);
+
+        } else {
+
+            disableAnalytics();
+
+            if (currentConsent) {
                 hideBanner(false);
-
             } else {
-
                 showBanner(false);
             }
         }
     });
 
     // ==========================================
-    // INITIALIZE SYSTEM
+    // INITIALIZE COOKIE CONSENT SYSTEM
     // ==========================================
 
     function initialize() {
@@ -842,19 +935,20 @@
 
             showBanner(false);
 
-            return;
-        }
-
-        if (currentConsent.analytics === true) {
-
-            loadAnalytics();
-
         } else {
 
-            disableAnalytics();
+            if (hasConsent()) {
+                loadAnalytics();
+            } else {
+                disableAnalytics();
+            }
+
+            hideBanner(false);
         }
 
-        hideBanner(false);
+        // Check expiration periodically without refreshing
+
+        window.setInterval(checkExpiration, 60000);
     }
 
     if (document.readyState === "loading") {
